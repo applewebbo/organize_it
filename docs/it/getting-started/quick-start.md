@@ -65,7 +65,7 @@ Gli **Eventi** sono le attività nel tuo itinerario. Ci sono quattro tipi:
    - Destinazione (es. "Roma, Italia")
    - Data inizio
    - Data fine
-   - Opzionale: Aggiungi immagine di copertina o cerca su Unsplash
+   - Opzionale: Aggiungi immagine di copertina o cerca su Unsplash / Wikimedia Commons
 3. Clicca su **Salva**
 
 I giorni verranno creati automaticamente per ogni data del viaggio!
@@ -89,14 +89,13 @@ I giorni verranno creati automaticamente per ogni data del viaggio!
 ### Passo 3: Aggiungi un Alloggio
 
 1. Vai al tuo viaggio
-2. Clicca su un giorno
-3. Clicca su **Aggiungi Alloggio**
-4. Inserisci i dettagli dell'alloggio:
+2. Nel riquadro **Dove Dormire**, clicca **+ Soggiorno** (puoi anche cercare su Stay22)
+3. Inserisci i dettagli dell'alloggio:
    - Nome (es. "Hotel Colosseo")
    - Indirizzo
    - Orario check-in
    - Orario check-out
-5. Clicca su **Salva**
+4. Clicca su **Salva**
 
 !!! tip
     Gli alloggi possono coprire più giorni consecutivi. Basta impostare i giorni di inizio e fine!
@@ -119,12 +118,10 @@ Ripeti per pasti e altre attività!
 
 ### Passo 5: Aggiungi Trasporti
 
-1. Clicca su **Aggiungi Trasferimento**
+1. Nel riquadro **Come Arrivare**, clicca **+ Aggiungi**
 2. Scegli il tipo di trasferimento:
    - **Arrivo** - Per raggiungere il primo alloggio
    - **Partenza** - Per lasciare l'ultimo alloggio
-   - **Trasferimento tra Alloggi** - Spostamento tra sistemazioni
-   - **Trasferimento Semplice** - Spostamento tra eventi
 3. Compila i dettagli:
    - Mezzo di trasporto (volo, treno, auto, ecc.)
    - Orari di partenza e arrivo
@@ -135,10 +132,10 @@ Ripeti per pasti e altre attività!
 
 Il tuo viaggio è ora organizzato! Puoi:
 
-- Visualizzare tutti gli eventi in una timeline
-- Vedere gli eventi organizzati per giorno
-- Cliccare su qualsiasi evento per vedere i dettagli completi
-- Modificare o eliminare eventi secondo necessità
+- Visualizzare tutti gli eventi nella scheda **Elenco** o **Mappa** (con filtri per giorno e tipo, clustering e selezione bidirezionale dei pin)
+- Aprire **Eventi** nella barra laterale per la mappa a schermo intero con ricerca luoghi e suggerimenti AI
+- Vedere gli eventi organizzati per giorno e cliccare su qualsiasi evento per i dettagli completi
+- Modificare, riordinare o eliminare eventi secondo necessità
 - Contrassegnare i viaggi preferiti con una stella
 
 ## Cosa Fare Dopo?
@@ -154,8 +151,8 @@ Ora che hai configurato il tuo primo viaggio, esplora:
 !!! tip "Usa Google Places"
     Abilita l'API Google Places per compilare automaticamente i dettagli di ristoranti e attrazioni
 
-!!! tip "Integrazione Unsplash"
-    Cerca su Unsplash immagini di copertina bellissime direttamente dal modulo viaggio
+!!! tip "Ricerca Immagine di Copertina"
+    Cerca su Unsplash (con fallback su Wikimedia Commons) immagini di copertina direttamente dal modulo viaggio
 
 !!! tip "Stati del Viaggio"
     I viaggi aggiornano automaticamente il loro stato in base alle date:

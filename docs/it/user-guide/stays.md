@@ -174,7 +174,7 @@ Questo abilita:
 
 Gli alloggi vengono visualizzati sulle mappe in:
 - Vista dettaglio giorno
-- Mappa panoramica viaggio (se implementata)
+- Mappa panoramica del viaggio (scheda Mappa nella pagina dettaglio viaggio)
 - Timeline eventi con marcatori posizione
 
 !!! info "Precisione Geocodifica"

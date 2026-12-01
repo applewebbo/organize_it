@@ -59,7 +59,7 @@ Un **Viaggio** è un contenitore per tutta la tua pianificazione di viaggio. Ogn
 
 - **Immagine di Copertina**: Rappresentazione visiva
   - Carica la tua immagine (max 2MB, orientamento orizzontale consigliato)
-  - Oppure cerca e usa foto Unsplash direttamente
+  - Oppure cerca e usa foto direttamente da **Unsplash** (con fallback su **Wikimedia Commons**, cercate automaticamente mentre digiti la destinazione)
 
 ## Stati del Viaggio
 
@@ -236,6 +236,9 @@ Link utili da aggiungere:
 
 ## Pagina Panoramica Viaggio
 
+![Dettaglio Viaggio](../assets/screenshots/trip-detail.png)
+*La pagina dettaglio del viaggio*
+
 La pagina dettaglio viaggio mostra:
 
 ### Sezione Intestazione
@@ -265,6 +268,23 @@ La pagina dettaglio viaggio mostra:
 ### Sezione Eventi Non Associati
 - Eventi non assegnati ad alcun giorno
 - Possono essere assegnati successivamente
+
+### Vista Mappa del Viaggio
+
+Nella sezione **Cose da Fare**, passa dalla scheda **Elenco** alla scheda **Mappa** per esplorare geograficamente il tuo itinerario:
+
+![Vista Mappa Dettaglio Viaggio](../assets/screenshots/trip-detail-map.png)
+*La vista mappa nel dettaglio viaggio con clustering, filtri per giorno e tipo, e griglia compatta degli eventi*
+
+- **Clustering Interattivo**: Basato su Leaflet 2.0 e MarkerCluster — i pin vicini vengono raggruppati in cluster numerati e si aprono a raggiera quando fai zoom.
+- **Filtri per Giorno e Tipo**: Filtra i marker e la lista sottostante per giorno (`Tutti`, `Giorno 1…N`, `Non assegnati`) e per tipo (`Tutti`, `Alloggi`, `Esperienze`, `Pasti`).
+- **Selezione Bidirezionale**: Clicca un marker sulla mappa per evidenziare e scorrere fino alla sua scheda nella griglia compatta, oppure clicca una scheda nella griglia per centrare la mappa su quel pin e aprire il popup.
+- **Controlli Rapidi**: Usa **Pianifica giornata** (quando i suggerimenti AI sono attivi) o **Aggiungi evento** direttamente dai pulsanti in alto a destra sopra la mappa, e clicca il pulsante di modifica su ogni elemento per aprirne i dettagli.
+
+Per cercare nuovi luoghi o generare suggerimenti AI direttamente su una mappa a schermo intero, clicca **Eventi** nella barra laterale:
+
+![Mappa Viaggio a Schermo Intero](../assets/screenshots/trip-map.png)
+*La mappa viaggio a schermo intero con il pannello laterale Cerca e Suggerimenti AI*
 
 ## Best Practice
 

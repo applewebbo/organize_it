@@ -174,7 +174,7 @@ This enables:
 
 Stays are displayed on maps in:
 - Day detail view
-- Trip overview map (if implemented)
+- Trip overview map (Map tab on the trip detail page)
 - Event timeline with location markers
 
 !!! info "Geocoding Accuracy"

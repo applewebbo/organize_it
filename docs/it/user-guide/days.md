@@ -140,7 +140,7 @@ Alloggio: Hotel Forum Roma (Check-in: 15:00)
 
 ### Vista Mappa
 
-Passa alla vista mappa per vedere tutti gli eventi e l'alloggio su una mappa interattiva. Usa il pulsante di cambio vista nell'angolo in alto a destra, oppure imposta la preferenza predefinita nelle impostazioni del profilo.
+Passa alla vista mappa per vedere tutti gli eventi, l'alloggio e gli eventuali marker dei trasferimenti di arrivo/partenza su una mappa interattiva Leaflet con popup tematici. Usa il pulsante di cambio vista nell'angolo in alto a destra, oppure imposta la preferenza predefinita nelle impostazioni del profilo.
 
 ### Riordinare gli Eventi
 

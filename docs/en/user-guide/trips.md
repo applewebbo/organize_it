@@ -59,7 +59,7 @@ A **Trip** is a container for all your travel planning. Each trip includes:
 
 - **Cover Image**: Visual representation
   - Upload your own image (max 2MB, landscape orientation recommended)
-  - Or search and use Unsplash photos directly
+  - Or search and use photos directly from **Unsplash** (with **Wikimedia Commons** fallback, auto-searched as you type the destination)
 
 ## Trip Statuses
 
@@ -268,6 +268,23 @@ The trip detail page shows:
 ### Unpaired Events Section
 - Events not assigned to any day
 - Can be assigned later
+
+### Trip Map View
+
+In the **Things to Do** section, switch from the **List** tab to the **Map** tab to explore your itinerary geographically:
+
+![Trip Detail Map View](../assets/screenshots/trip-detail-map.png)
+*The trip-detail map view with clustering, day and type filters, and the compact event grid*
+
+- **Interactive Clustering**: Powered by Leaflet 2.0 and MarkerCluster — nearby pins are grouped into numbered clusters and spiderfy when zoomed in.
+- **Day & Type Filters**: Filter markers and the list below by day (`All`, `Day 1…N`, `Unassigned`) and by item type (`All`, `Stays`, `Experiences`, `Meals`).
+- **Bidirectional Selection**: Click a marker on the map to highlight and scroll to its card in the compact grid below, or click any card in the grid to pan/zoom the map to that pin and open its themed popup.
+- **Quick Controls**: Use **Plan day** (when AI suggestions are enabled) or **Add event** directly from the top-right controls above the map, and click the edit button on any grid item to open its details.
+
+For searching new places or generating AI suggestions directly on a full-screen map, click **Events** in the sidebar:
+
+![Full-screen Trip Map](../assets/screenshots/trip-map.png)
+*The full-screen trip map with Search and AI suggestions side panel*
 
 ## Best Practices
 
