@@ -140,7 +140,7 @@ Stay: Hotel Forum Roma (Check-in: 15:00)
 
 ### Map View
 
-Switch to map view to see all events and your accommodation plotted on an interactive map. Use the view toggle in the top-right corner of the day detail page, or set your preferred default in your profile settings.
+Switch to map view to see all events, your accommodation, and any arrival/departure transfer markers plotted on an interactive Leaflet map with themed popups. Use the view toggle in the top-right corner of the day detail page, or set your preferred default in your profile settings.
 
 ### Reordering Events
 

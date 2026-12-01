@@ -105,7 +105,7 @@ Organize It is built with modern web technologies:
 - **Backend**: Django 6.0+, Python 3.14+
 - **Frontend**: TailwindCSS, HTMX, Alpine.js
 - **Database**: PostgreSQL (production), SQLite (development)
-- **Maps**: Mapbox, Folium
+- **Maps**: Mapbox, Leaflet
 - **Images**: Unsplash API integration
 
 ## Get Started in 5 Minutes

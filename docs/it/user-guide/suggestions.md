@@ -146,9 +146,9 @@ Ogni proposta viene confrontata con **Google Places** per associare indirizzo, c
 
 Oltre a suggerire singoli luoghi, Organize It può proporre un **itinerario completo per un singolo giorno** — un insieme ordinato di tappe (esperienze, pasti) che si incastrano tra loro.
 
-1. In un viaggio, apri il giorno da pianificare e premi **Pianifica giornata** (il pulsante nell'intestazione del giorno).
+1. In un viaggio, apri il giorno da pianificare e premi **Pianifica giornata** (disponibile nell'intestazione del giorno, nella scheda **Elenco** e nei controlli della scheda **Mappa** del viaggio).
 2. Nel modale, aggiungi facoltativamente delle **note per questo giorno**, poi premi **Pianifica giornata** per generare.
-3. Esamina le **tappe** proposte. Ognuna ha una casella — deseleziona ciò che non vuoi.
+3. Esamina le **tappe** proposte (con link rapidi di anteprima). Ognuna ha una casella — deseleziona ciò che non vuoi. La bozza generata viene salvata automaticamente, così puoi chiudere e riaprire il modale senza perderla, oppure premere **Rigenera** per una nuova proposta.
 4. Premi **Applica giornata** per aggiungere le tappe selezionate al giorno.
 
 ![Modale Pianifica la giornata](../assets/screenshots/plan-day-modal.png)

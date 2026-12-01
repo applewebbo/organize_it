@@ -146,9 +146,9 @@ Every proposal is matched against **Google Places** to attach a real address, co
 
 Besides suggesting individual places, Organize It can propose a **full itinerary for a single day** — an ordered set of stops (experiences, meals) that fit together.
 
-1. On a trip, open the day you want to plan and press **Plan day** (the button on the day header).
+1. On a trip, open the day you want to plan and press **Plan day** (available on the day header, in the trip's **List** tab, and in the **Map** tab controls).
 2. In the modal, optionally add **notes for this day**, then press **Plan day** to generate.
-3. Review the proposed **stops**. Each one has a checkbox — untick anything you don't want.
+3. Review the proposed **stops** (with quick preview links). Each one has a checkbox — untick anything you don't want. Your generated draft is saved automatically, so you can close and reopen the modal without losing it, or press **Regenerate** for a fresh proposal.
 4. Press **Apply day** to add the selected stops to the day.
 
 ![Plan the day modal](../assets/screenshots/plan-day-modal.png)

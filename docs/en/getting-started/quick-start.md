@@ -32,7 +32,7 @@ A **Trip** is the main container for your travel plans. Each trip has:
 
 ### Events
 
-**Events** are the activities in your itinerary. There are three types:
+**Events** are the activities in your itinerary. There are four types:
 
 1. **Stays** - Hotels, apartments, hostels
 2. **Experiences** - Museums, tours, walks, attractions
@@ -65,7 +65,7 @@ A **Trip** is the main container for your travel plans. Each trip has:
    - Destination (e.g., "Rome, Italy")
    - Start date
    - End date
-   - Optional: Add a cover image or search Unsplash
+   - Optional: Add a cover image or search Unsplash / Wikimedia Commons
 3. Click **Save**
 
 Days will be automatically created for each date in your trip!
@@ -89,14 +89,13 @@ Days will be automatically created for each date in your trip!
 ### Step 3: Add a Stay
 
 1. Navigate to your trip
-2. Click on a day
-3. Click **Add Stay**
-4. Enter accommodation details:
+2. In the **Where to Sleep** card, click **+ Stay** (you can also search on Stay22)
+3. Enter accommodation details:
    - Name (e.g., "Hotel Colosseo")
    - Address
    - Check-in time
    - Check-out time
-5. Click **Save**
+4. Click **Save**
 
 !!! tip
     Stays can span multiple consecutive days. Just set the start and end days!
@@ -119,7 +118,7 @@ Repeat for meals and other activities!
 
 ### Step 5: Add Transportation
 
-1. Click **Add Transfer**
+1. In the **How to Get There** card, click **+ Add**
 2. Choose the transfer type:
    - **Arrival** - Getting to your first stay
    - **Departure** - Leaving your last stay
@@ -133,10 +132,10 @@ Repeat for meals and other activities!
 
 Your trip is now organized! You can:
 
-- View all events in a timeline
-- See events organized by day
-- Click on any event to view full details
-- Edit or delete events as needed
+- View all events in the **List** or **Map** tab (with day/type filters, clustering, and bidirectional pin selection)
+- Open **Events** in the sidebar for the full-screen trip map with place search and AI suggestions
+- See events organized by day and click any event to view full details
+- Edit, reorder, or delete events as needed
 - Mark favorite trips with a star
 
 ## What's Next?
@@ -152,8 +151,8 @@ Now that you have your first trip set up, explore:
 !!! tip "Use Google Places"
     Enable Google Places API to auto-fill restaurant and attraction details
 
-!!! tip "Unsplash Integration"
-    Search Unsplash for beautiful cover images directly from the trip form
+!!! tip "Cover Image Search"
+    Search Unsplash (with Wikimedia Commons fallback) for cover images directly from the trip form
 
 !!! tip "Trip Statuses"
     Trips automatically update their status based on dates:

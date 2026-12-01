@@ -105,7 +105,7 @@ Organize It è costruito con tecnologie web moderne:
 - **Backend**: Django 6.0+, Python 3.14+
 - **Frontend**: TailwindCSS, HTMX, Alpine.js
 - **Database**: PostgreSQL (produzione), SQLite (sviluppo)
-- **Mappe**: Mapbox, Folium
+- **Mappe**: Mapbox, Leaflet
 - **Immagini**: Integrazione API Unsplash
 
 ## Inizia in 5 Minuti
