@@ -5,6 +5,7 @@ dev = [
   "django-crawl>=1.1.0",
   "django-devbar>=0.7.0",
   "django-test-plus>=2.2.4",
+  "django-types>=0.20.0",
   "django-watchfiles>=1.4.0",
   "djade>=1.9.0",
   "djlint>=1.43.0",
@@ -16,7 +17,8 @@ dev = [
   "pytest-mock>=3.14.0",
   "pytest-xdist>=3.6.1",
   "ruff>=0.9.6",
-  "time-machine>=3.2.0"
+  "time-machine>=3.2.0",
+  "ty>=1.0.0"
 ]
 docs = [
   "mkdocs>=1.5",
@@ -110,3 +112,9 @@ target-version = "py314"
 [tool.ruff.lint]
 ignore = ["E501", "E741", "F405"]
 select = ["E", "F", "B", "I"]
+
+[tool.ty.src]
+exclude = [
+  "**/migrations/**",
+  "tests/**"
+]

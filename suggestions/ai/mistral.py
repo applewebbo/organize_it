@@ -73,7 +73,8 @@ class MistralProvider:
             logger.warning("Mistral chat.parse failed (kind=%s): %s", kind, exc)
             raise AISuggestionError(str(exc), kind=kind) from exc
 
-        parsed = response.choices[0].message.parsed if response.choices else None
+        message = response.choices[0].message if response.choices else None
+        parsed = message.parsed if message else None
         suggestions = parsed.suggestions if parsed else None
         if not suggestions:
             raise AISuggestionError("The AI provider returned no suggestions")
@@ -98,7 +99,8 @@ class MistralProvider:
             logger.warning("Mistral day itinerary failed (kind=%s): %s", kind, exc)
             raise AISuggestionError(str(exc), kind=kind) from exc
 
-        parsed = response.choices[0].message.parsed if response.choices else None
+        message = response.choices[0].message if response.choices else None
+        parsed = message.parsed if message else None
         if not parsed or not parsed.stops:
             raise AISuggestionError("The AI provider returned no itinerary")
         return parsed
@@ -121,7 +123,8 @@ class MistralProvider:
             logger.warning("Mistral trip itinerary failed (kind=%s): %s", kind, exc)
             raise AISuggestionError(str(exc), kind=kind) from exc
 
-        parsed = response.choices[0].message.parsed if response.choices else None
+        message = response.choices[0].message if response.choices else None
+        parsed = message.parsed if message else None
         if not parsed or not parsed.days:
             raise AISuggestionError("The AI provider returned no itinerary")
         return parsed

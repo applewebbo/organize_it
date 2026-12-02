@@ -83,3 +83,12 @@ repos:
   - id: bandit
     args: [-c, pyproject.toml]
     additional_dependencies: [toml==0.10.2]
+
+- repo: local
+  hooks:
+  - id: ty
+    name: ty type checker
+    language: system
+    entry: uv run ty check --baseline .ty-baseline.json
+    types: [python]
+    pass_filenames: false

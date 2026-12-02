@@ -277,7 +277,7 @@ def merge_preferences(
 
 
 def _ground(
-    suggestion: Suggestion,
+    suggestion: Suggestion | ItineraryStop,
     context: TripContext,
     client: GooglePlacesClient,
     radius: int = _GROUNDING_RADIUS,

@@ -37,6 +37,9 @@ jobs:
     - name: Install dependencies
       run: uv sync
 
+    - name: Type check with ty
+      run: uv run ty check --baseline .ty-baseline.json
+
     - name: Compile translations
       run: uv run python manage.py compilemessages -l it -l en
 

@@ -76,7 +76,7 @@ class GeminiProvider:
             raise AISuggestionError(str(exc), kind=kind) from exc
 
         suggestions = response.parsed
-        if not suggestions:
+        if not isinstance(suggestions, list) or not suggestions:
             raise AISuggestionError("The AI provider returned no suggestions")
         return suggestions
 
@@ -104,7 +104,7 @@ class GeminiProvider:
             raise AISuggestionError(str(exc), kind=kind) from exc
 
         itinerary = response.parsed
-        if not itinerary or not itinerary.stops:
+        if not isinstance(itinerary, DayItinerary) or not itinerary.stops:
             raise AISuggestionError("The AI provider returned no itinerary")
         return itinerary
 
@@ -131,6 +131,6 @@ class GeminiProvider:
             raise AISuggestionError(str(exc), kind=kind) from exc
 
         itinerary = response.parsed
-        if not itinerary or not itinerary.days:
+        if not isinstance(itinerary, TripItinerary) or not itinerary.days:
             raise AISuggestionError("The AI provider returned no itinerary")
         return itinerary
