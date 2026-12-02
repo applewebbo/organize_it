@@ -125,7 +125,7 @@ update_js:
 # Remove temporary files
 [group('setup')]
 clean:
-    rm -rf .venv .pytest_cache .mypy_cache .ruff_cache .coverage htmlcov .django_tailwind_cli
+    rm -rf .venv .pytest_cache .ruff_cache .coverage htmlcov .django_tailwind_cli
     find . -type d -name "__pycache__" -exec rm -r {} +
 
 # Recreate project virtualenv from nothing
@@ -236,6 +236,11 @@ lint:
 
 _pre-commit *args:
     uvx prek {{ args }}
+
+# Run static type checking with ty
+[group('utility')]
+typecheck *args:
+    uv run ty check --baseline .ty-baseline.json {{ args }}
 
 # Check for unsecured dependencies
 [group('utility')]
