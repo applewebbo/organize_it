@@ -52,6 +52,9 @@ def global_search(request):
                 "event_matches": event_matches,
                 "stay_matches": stay_matches,
                 "has_results": bool(trip_matches or event_matches or stay_matches),
+                # The full results page always shows the parent trip; the
+                # dropdown does too when the user opted for details (full=1).
+                "with_details": bool(request.GET.get("full")),
                 "truncated": bool(
                     request.htmx
                     and (

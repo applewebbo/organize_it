@@ -13,12 +13,20 @@
             <span class="badge badge-outline badge-sm badge-info ms-1 align-sub {% if event.category == 2 %}hidden sm:inline-flex{% endif %}">{{ event.tag|capfirst }}</span>
         {% endif %}
     </div>
-    <button type="button"
-            class="btn btn-ghost btn-circle btn-sm"
-            x-on:click="openModal = false">
-        <i class="ph-bold ph-x i-md"></i>
-        <span class="sr-only">Close modal</span>
-    </button>
+    <div class="flex items-center gap-2">
+        <a href="{% url 'trips:trip-detail' event.trip.pk %}"
+           class="btn btn-ghost btn-sm gap-1"
+           x-on:click="openModal = false">
+            <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>
+            <span class="hidden sm:inline">{{ event.trip.title|truncatechars:24 }}</span>
+        </a>
+        <button type="button"
+                class="btn btn-ghost btn-circle btn-sm"
+                x-on:click="openModal = false">
+            <i class="ph-bold ph-x i-md"></i>
+            <span class="sr-only">Close modal</span>
+        </button>
+    </div>
 </div>
 <div id="event-details">
     <div class="relative">

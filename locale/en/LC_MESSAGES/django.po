@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:33+0100\n"
+"POT-Creation-Date: 2026-12-03 16:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -419,7 +419,7 @@ msgstr "Search area"
 msgid "Number of suggestions"
 msgstr "Number of suggestions"
 
-#: suggestions/forms.py:114 templates/trips/event-detail.html:78
+#: suggestions/forms.py:114 templates/trips/event-detail.html:86
 #: templates/trips/main-transfer-connection-create.html:89
 #: templates/trips/main-transfer-connection-edit.html:65
 #: trips/forms/event.py:369 trips/forms/stay.py:184 trips/forms/transfer.py:37
@@ -1111,7 +1111,7 @@ msgstr ""
 msgid "Other Trips"
 msgstr ""
 
-#: templates/includes/auth-index.html:72 templates/trips/event-detail.html:86
+#: templates/includes/auth-index.html:72 templates/trips/event-detail.html:94
 #: templates/trips/includes/_expense-cost-row.html:12
 #: templates/trips/includes/events-map-fragment.html:162
 #: templates/trips/includes/events-map-fragment.html:210
@@ -1120,7 +1120,7 @@ msgstr ""
 #: templates/trips/index.html:48
 #: templates/trips/main-transfer-connection-modal.html:38
 #: templates/trips/main-transfer-detail.html:52
-#: templates/trips/stay-detail.html:89 templates/trips/trip-detail.html:38
+#: templates/trips/stay-detail.html:99 templates/trips/trip-detail.html:38
 #: templates/trips/trip-detail.html:45 templates/trips/trip-list.html:195
 #: templates/trips/trip-list.html:287
 msgid "Edit"
@@ -1198,8 +1198,8 @@ msgstr ""
 msgid "Search in trips…"
 msgstr "Search a place…"
 
-#: templates/includes/global-search.html:17
-#: templates/trips/global-search-page.html:12
+#: templates/includes/global-search.html:18
+#: templates/trips/global-search-page.html:16
 msgid "Global search"
 msgstr ""
 
@@ -1209,7 +1209,7 @@ msgstr ""
 #: templates/suggestions/suggestion-modal.html:8
 #: templates/trips/attachments/preview-modal.html:15
 #: templates/trips/attachments/upload-modal.html:15
-#: templates/trips/event-detail.html:100 templates/trips/event-notes.html:33
+#: templates/trips/event-detail.html:108 templates/trips/event-notes.html:33
 #: templates/trips/expense-create.html:12
 #: templates/trips/expense-modify.html:12
 #: templates/trips/expense-settings.html:8
@@ -1223,7 +1223,7 @@ msgstr ""
 #: templates/trips/includes/trip-destinations-modal.html:8
 #: templates/trips/main-transfer-detail.html:66
 #: templates/trips/move-event-day-modal.html:8
-#: templates/trips/note-modify.html:25 templates/trips/stay-detail.html:103
+#: templates/trips/note-modify.html:25 templates/trips/stay-detail.html:113
 #: templates/trips/stay-note-modify.html:30 templates/trips/stay-notes.html:33
 #: templates/trips/swap-event-order-modal.html:8 trips/forms/event.py:171
 msgid "Close"
@@ -1518,7 +1518,7 @@ msgstr ""
 #: templates/trips/event-modal.html:8 templates/trips/event-notes.html:14
 #: templates/trips/main-transfer-detail.html:10
 #: templates/trips/share-link-created.html:9
-#: templates/trips/share-link-modal.html:9 templates/trips/stay-detail.html:9
+#: templates/trips/share-link-modal.html:9 templates/trips/stay-detail.html:18
 #: templates/trips/stay-notes.html:14
 msgid "Close modal"
 msgstr ""
@@ -2005,17 +2005,18 @@ msgstr ""
 msgid "Weather Forecast for your trip: %(title)s"
 msgstr ""
 
-#: templates/trips/event-detail.html:69 templates/trips/stay-detail.html:80
+#: templates/trips/event-detail.html:77 templates/trips/stay-detail.html:90
 msgid "Enrich"
 msgstr ""
 
-#: templates/trips/event-detail.html:94 templates/trips/event-modal.html:3
+#: templates/trips/event-detail.html:102 templates/trips/event-modal.html:3
 #: templates/trips/expense-modify.html:30 templates/trips/includes/note.html:14
 #: templates/trips/main-transfer-connection-modal.html:46
 #: templates/trips/main-transfer-detail.html:60
-#: templates/trips/stay-detail.html:97 templates/trips/stay-note-modify.html:27
-#: templates/trips/trip-list.html:221 templates/trips/trip-list.html:222
-#: templates/trips/trip-list.html:353 templates/trips/trip-list.html:354
+#: templates/trips/stay-detail.html:107
+#: templates/trips/stay-note-modify.html:27 templates/trips/trip-list.html:221
+#: templates/trips/trip-list.html:222 templates/trips/trip-list.html:353
+#: templates/trips/trip-list.html:354
 msgid "Delete"
 msgstr ""
 
