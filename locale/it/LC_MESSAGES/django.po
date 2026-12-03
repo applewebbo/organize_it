@@ -2349,8 +2349,6 @@ msgid "nights"
 msgstr "notti"
 
 #: templates/trips/global-search-page.html:16
-#, fuzzy
-#| msgid "Search in trips…"
 msgid "Search in your trips"
 msgstr "Cerca nei tuoi viaggi"
 
@@ -2360,7 +2358,6 @@ msgstr "Prova a cercare:"
 
 #: templates/trips/global-search-results.html:23
 #, fuzzy
-#| msgid "No events yet"
 msgid "No dates yet"
 msgstr "Date da definire"
 
@@ -2661,7 +2658,6 @@ msgstr ""
 
 #: templates/trips/includes/events-map-fragment.html:105
 #, fuzzy
-#| msgid "Vehicle type"
 msgid "Filter by type"
 msgstr "Tipo di mezzo"
 
@@ -3526,7 +3522,6 @@ msgstr "Previsioni meteo"
 
 #: templates/trips/trip-list.html:192
 #, fuzzy
-#| msgid "Are you sure you want to delete this connection?"
 msgid "Are you sure you want to archive this trip?"
 msgstr "Sei sicuro di voler archiviare questo viaggio?"
 
@@ -3549,7 +3544,6 @@ msgstr "Vedi"
 
 #: templates/trips/trip-list.html:324
 #, fuzzy
-#| msgid "Are you sure you want to delete this connection?"
 msgid "Are you sure you want to unarchive this trip?"
 msgstr "Sei sicuro di voler riaprire questo viaggio?"
 
@@ -4364,22 +4358,16 @@ msgid "Expense settings saved"
 msgstr "Impostazioni spese salvate"
 
 #: trips/views/global_search.py:13
-#, fuzzy
-#| msgid "Hotels & Stays"
 msgid "Hotels"
-msgstr "Hotel e soggiorni"
+msgstr "Hotel"
 
 #: trips/views/global_search.py:13
-#, fuzzy
-#| msgid "Museum"
 msgid "Museums"
-msgstr "Museo"
+msgstr "Musei"
 
 #: trips/views/global_search.py:13
-#, fuzzy
-#| msgid "Experiences & Restaurants"
 msgid "Restaurants"
-msgstr "Esperienze e Ristoranti"
+msgstr "Ristoranti"
 
 #: trips/views/maps.py:613
 msgid "Event added to trip."
