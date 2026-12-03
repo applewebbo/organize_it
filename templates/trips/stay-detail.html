@@ -2,12 +2,22 @@
 <div class="border-base-300 flex items-center justify-between rounded-t border-b p-4 md:px-5 md:py-2.5">
     <h3 id="stay-title"
         class="text-xl font-semibold text-gray-900 dark:text-white">{{ stay.name }}</h3>
-    <button type="button"
-            class="btn btn-ghost btn-circle btn-sm"
-            x-on:click="openModal = false{% if modified %}; location.reload(){% endif %}">
-        <i class="ph-bold ph-x i-md"></i>
-        <span class="sr-only">{% translate 'Close modal' %}</span>
-    </button>
+    <div class="flex items-center gap-2">
+        {% if stay.days.all %}
+            <a href="{% url 'trips:trip-detail' stay.days.first.trip.pk %}"
+               class="btn btn-ghost btn-sm gap-1"
+               x-on:click="openModal = false{% if modified %}; location.reload(){% endif %}">
+                <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>
+                <span class="hidden sm:inline">{{ stay.days.first.trip.title|truncatechars:24 }}</span>
+            </a>
+        {% endif %}
+        <button type="button"
+                class="btn btn-ghost btn-circle btn-sm"
+                x-on:click="openModal = false{% if modified %}; location.reload(){% endif %}">
+            <i class="ph-bold ph-x i-md"></i>
+            <span class="sr-only">{% translate 'Close modal' %}</span>
+        </button>
+    </div>
 </div>
 <div id="stay-details">
     <div class="relative">
