@@ -11,6 +11,6 @@
     <section class="mx-auto max-w-3xl">
         <h1 class="mb-4 text-2xl font-semibold">{% translate "Global search" %}</h1>
         {% include "includes/global-search.html" with dom_id="gs-results-page" %}
-        <div id="gs-results-page" class="mt-4">{% include "trips/global-search-results.html" %}</div>
+        <div id="gs-results-page" class="mt-4">{% include "trips/global-search-results.html" with with_details=True %}</div>
     </section>
 {% endblock content %}

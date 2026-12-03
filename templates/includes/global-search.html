@@ -7,7 +7,7 @@
         <input type="search"
                name="q"
                value="{{ query|default:'' }}"
-               placeholder="{% translate 'Search trips, events, stays…' %}"
+               placeholder="{% translate 'Search in trips…' %}"
                class="grow"
                autocomplete="off"
                hx-get="{% url 'trips:global-search' %}"
