@@ -1,0 +1,19 @@
+{% load i18n %}
+{# Global search input. `dom_id` identifies the results container so the bar can #}
+{# appear both in the sidebar (desktop) and at the bottom of the page (mobile). #}
+<div class="w-full">
+    <label class="input input-sm input-bordered flex w-full items-center gap-2">
+        <i class="ph-bold ph-magnifying-glass i-sm text-base-content/50" aria-hidden="true"></i>
+        <input type="search"
+               name="q"
+               value="{{ query|default:'' }}"
+               placeholder="{% translate 'Search trips, events, stays…' %}"
+               class="grow"
+               autocomplete="off"
+               hx-get="{% url 'trips:global-search' %}"
+               hx-trigger="input changed delay:300ms, search"
+               hx-target="#{{ dom_id }}"
+               hx-swap="innerHTML"
+               aria-label="{% translate 'Global search' %}" />
+    </label>
+</div>
