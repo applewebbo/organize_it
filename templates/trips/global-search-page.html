@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}
+    {% translate "Search" %}
+{% endblock page_title %}
+
+{% block sidebar_actions %}{% endblock %}
+
+{% block content %}
+    <section class="mx-auto max-w-3xl">
+        <h1 class="mb-4 text-2xl font-semibold">{% translate "Global search" %}</h1>
+        {% include "includes/global-search.html" with dom_id="gs-results-page" %}
+        <div id="gs-results-page" class="mt-4">{% include "trips/global-search-results.html" %}</div>
+    </section>
+{% endblock content %}
