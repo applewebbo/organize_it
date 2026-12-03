@@ -49,26 +49,6 @@
             <span x-show="!collapsed" x-cloak>{% translate 'Create new' %}</span>
         </button>
     {% endif %}
-
-    {% if user.is_authenticated %}
-        {# Global search: sidebar on large screens #}
-        <div x-show="!collapsed" x-cloak x-collapse.duration.200>
-            <div class="mt-4">
-                {% include "includes/global-search.html" with dom_id="gs-results-sidebar" %}
-            </div>
-            <div id="gs-results-sidebar"
-                 class="mt-2 max-h-96 overflow-y-auto">{% include "trips/global-search-results.html" %}</div>
-        </div>
-        <button type="button"
-                class="btn btn-sm btn-ghost mt-4 w-full justify-center"
-                x-show="collapsed"
-                x-cloak
-                data-tip="{% translate 'Search' %}"
-                aria-label="{% translate 'Search' %}"
-                x-on:click="toggle()">
-            <i class="ph-bold ph-magnifying-glass i-md" aria-hidden="true"></i>
-        </button>
-    {% endif %}
 {% endblock sidebar_actions %}
 
 {% block content %}
@@ -366,15 +346,6 @@
             <div hx-swap-oob="innerHTML:#messages">{% include "includes/messages.html" %}</div>
         {% endif %}
     {% endpartialdef trip-list %}
-
-    {# Global search: bottom of page on mobile #}
-    {% if user.is_authenticated %}
-        <div class="mx-auto mb-8 block max-w-3xl md:hidden">
-            {% include "includes/global-search.html" with dom_id="gs-results-mobile" %}
-            <div id="gs-results-mobile"
-                 class="bg-base-100 rounded-box border-base-300 mt-2 border shadow">{% include "trips/global-search-results.html" %}</div>
-        </div>
-    {% endif %}
 {% endblock content %}
 
 {% block script %}

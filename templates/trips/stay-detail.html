@@ -7,7 +7,7 @@
             <a href="{% url 'trips:trip-detail' stay.days.first.trip.pk %}"
                class="btn btn-ghost btn-sm gap-1"
                x-on:click="openModal = false{% if modified %}; location.reload(){% endif %}">
-                <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>
+                <i class="ph-bold ph-arrow-right i-sm" aria-hidden="true"></i>
                 <span class="hidden sm:inline">{{ stay.days.first.trip.title|truncatechars:24 }}</span>
             </a>
         {% endif %}

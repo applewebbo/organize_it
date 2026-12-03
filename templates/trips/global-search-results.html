@@ -12,14 +12,14 @@
                         <span class="text-primary bg-primary/10 flex size-9 shrink-0 items-center justify-center rounded-lg">
                             <i class="ph-bold ph-suitcase-simple" aria-hidden="true"></i>
                         </span>
-                        <span class="min-w-0 flex-1">
+                        <span class="min-w-0 flex-1 text-start">
                             <span class="block truncate font-medium">{{ trip.title }}</span>
                             <span class="text-base-content/60 block truncate text-xs">
                                 {% if trip.destination %}{{ trip.destination }} · {% endif %}
                                 {% if trip.start_date %}{{ trip.start_date|date:"SHORT_DATE_FORMAT" }}{% if trip.end_date %} – {{ trip.end_date|date:"SHORT_DATE_FORMAT" }}{% endif %}{% else %}{% translate "No dates yet" %}{% endif %}
                             </span>
                         </span>
-                        {% if trip.status == 5 %}<span class="badge badge-ghost badge-sm">{% translate "Archived" %}</span>{% endif %}
+                        {% if trip.status == 5 %}<span class="badge badge-ghost badge-sm shrink-0">{% translate "Archived" %}</span>{% endif %}
                     </a>
                 </li>
             {% endfor %}
@@ -41,15 +41,12 @@
                         <span class="{{ event|event_bg_color }} flex size-9 shrink-0 items-center justify-center rounded-lg">
                             <i class="ph-bold ph-{{ event|event_icon }} {{ event|event_icon_color }}" aria-hidden="true"></i>
                         </span>
-                        <span class="min-w-0 flex-1">
+                        <span class="min-w-0 flex-1 text-start">
                             <span class="block truncate font-medium">{{ event.name }}</span>
                             <span class="text-base-content/60 block truncate text-xs">
-                                {% if with_details %}
-                                    {% if event.day %}{{ event.day.date|date:"SHORT_DATE_FORMAT" }} · {% endif %}{{ event.trip.title }}
-                                {% endif %}
+                                {% if event.day %}{{ event.day.date|date:"SHORT_DATE_FORMAT" }} · {% endif %}{{ event.trip.title }}
                             </span>
                         </span>
-                        {% if event|meal_type_label %}<span class="badge badge-outline badge-warning badge-sm shrink-0">{{ event|meal_type_label }}</span>{% endif %}
                     </button>
                 </li>
             {% endfor %}
@@ -71,12 +68,10 @@
                         <span class="text-secondary bg-secondary/10 flex size-9 shrink-0 items-center justify-center rounded-lg">
                             <i class="ph-bold ph-bed" aria-hidden="true"></i>
                         </span>
-                        <span class="min-w-0 flex-1">
+                        <span class="min-w-0 flex-1 text-start">
                             <span class="block truncate font-medium">{{ stay.name }}</span>
                             <span class="text-base-content/60 block truncate text-xs">
-                                {% if with_details %}
-                                    {% if stay.first_day_date %}{{ stay.first_day_date|date:"SHORT_DATE_FORMAT" }}{% if stay.last_day_date %} – {{ stay.last_day_date|date:"SHORT_DATE_FORMAT" }}{% endif %} · {% endif %}{% if stay.days.all %}{{ stay.days.all.0.trip.title }}{% endif %}
-                                {% endif %}
+                                {% if stay.first_day_date %}{{ stay.first_day_date|date:"SHORT_DATE_FORMAT" }}{% if stay.last_day_date %} – {{ stay.last_day_date|date:"SHORT_DATE_FORMAT" }}{% endif %} · {% endif %}{% if stay.days.all %}{{ stay.days.all.0.trip.title }}{% endif %}
                             </span>
                         </span>
                         {% if stay.city %}<span class="text-base-content/50 hidden shrink-0 text-xs sm:block">{{ stay.city }}</span>{% endif %}
@@ -84,10 +79,6 @@
                 </li>
             {% endfor %}
         </ul>
-    {% endif %}
-    {% if truncated %}
-        <a class="btn btn-soft btn-primary btn-sm mt-3 w-full"
-           href="{% url 'trips:global-search' %}?q={{ query|urlencode }}">{% translate "View all results" %}</a>
     {% endif %}
 {% elif query %}
     <div class="text-base-content/50 flex flex-col items-center gap-2 py-8 text-center">

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:48+0100\n"
+"POT-Creation-Date: 2026-12-03 17:05+0100\n"
 "PO-Revision-Date: 2026-01-27 15:19+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -284,7 +284,7 @@ msgstr "Statistiche"
 
 #: core/settings.py:183 core/settings.py:188
 #: templates/admin/stats_dashboard.html:56 templates/cotton/quick_guide.html:18
-#: templates/includes/footer.html:39 templates/includes/navbar.html:52
+#: templates/includes/footer.html:39 templates/includes/navbar.html:57
 #: templates/includes/sidebar-nav.html:23
 #: templates/includes/sidebar-nav.html:26
 #: templates/trips/global-search-results.html:5
@@ -310,7 +310,7 @@ msgstr "Pasti"
 
 #: core/settings.py:208 templates/cotton/quick_guide.html:46
 #: templates/suggestions/ai-kind-filter.html:29
-#: templates/trips/global-search-results.html:60
+#: templates/trips/global-search-results.html:57
 #: templates/trips/includes/events-map-fragment.html:118
 #: templates/trips/includes/events-map-fragment.html:140
 #: templates/trips/trip-pdf.html:229
@@ -1174,8 +1174,8 @@ msgstr "Altri Viaggi"
 #: templates/trips/main-transfer-connection-modal.html:38
 #: templates/trips/main-transfer-detail.html:52
 #: templates/trips/stay-detail.html:99 templates/trips/trip-detail.html:38
-#: templates/trips/trip-detail.html:45 templates/trips/trip-list.html:195
-#: templates/trips/trip-list.html:287
+#: templates/trips/trip-detail.html:45 templates/trips/trip-list.html:175
+#: templates/trips/trip-list.html:267
 msgid "Edit"
 msgstr "Modifica"
 
@@ -1218,20 +1218,20 @@ msgstr "Menu"
 msgid "Home"
 msgstr "Home"
 
-#: templates/includes/footer.html:46 templates/includes/navbar.html:57
-#: templates/includes/sidebar-nav.html:33
-#: templates/includes/sidebar-nav.html:36
+#: templates/includes/footer.html:46 templates/includes/navbar.html:67
+#: templates/includes/sidebar-nav.html:42
+#: templates/includes/sidebar-nav.html:45
 #: templates/trips/includes/expenses-card.html:15
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: templates/includes/footer.html:54 templates/includes/navbar.html:23
+#: templates/includes/footer.html:54 templates/includes/navbar.html:28
 #: templates/includes/sidebar-footer.html:24
 #: templates/includes/sidebar-footer.html:26
 msgid "Logout"
 msgstr "Esci"
 
-#: templates/includes/footer.html:62 templates/includes/navbar.html:26
+#: templates/includes/footer.html:62 templates/includes/navbar.html:31
 #: templates/includes/sidebar-footer.html:33
 #: templates/includes/sidebar-footer.html:35
 msgid "Login"
@@ -1245,12 +1245,11 @@ msgstr "Documentazione"
 msgid "Source code"
 msgstr "Codice del progetto"
 
-#: templates/includes/global-search.html:10
+#: templates/includes/global-search.html:9
 msgid "Search in trips…"
 msgstr "Cerca nei viaggi…"
 
-#: templates/includes/global-search.html:18
-#: templates/trips/global-search-page.html:16
+#: templates/includes/global-search.html:16
 msgid "Global search"
 msgstr "Ricerca globale"
 
@@ -1280,12 +1279,22 @@ msgstr "Ricerca globale"
 msgid "Close"
 msgstr "Chiudi"
 
-#: templates/includes/navbar.html:33
+#: templates/includes/navbar.html:21 templates/includes/navbar.html:62
+#: templates/includes/sidebar-nav.html:32
+#: templates/includes/sidebar-nav.html:35
+#: templates/trips/experience-create.html:32
+#: templates/trips/global-search-page.html:5
+#: templates/trips/meal-create.html:32 templates/trips/stay-create.html:32
+#: templates/trips/trip-map.html:49 templates/trips/wizard/stays-step.html:30
+msgid "Search"
+msgstr "Cerca"
+
+#: templates/includes/navbar.html:38
 msgid "Open main menu"
 msgstr "Apri il menu principale"
 
-#: templates/includes/navbar.html:62 templates/includes/sidebar-nav.html:43
-#: templates/includes/sidebar-nav.html:45
+#: templates/includes/navbar.html:72 templates/includes/sidebar-nav.html:52
+#: templates/includes/sidebar-nav.html:54
 msgid "Admin"
 msgstr "Admin"
 
@@ -2102,9 +2111,9 @@ msgstr "Arricchisci"
 #: templates/trips/main-transfer-connection-modal.html:46
 #: templates/trips/main-transfer-detail.html:60
 #: templates/trips/stay-detail.html:107
-#: templates/trips/stay-note-modify.html:27 templates/trips/trip-list.html:221
-#: templates/trips/trip-list.html:222 templates/trips/trip-list.html:353
-#: templates/trips/trip-list.html:354
+#: templates/trips/stay-note-modify.html:27 templates/trips/trip-list.html:201
+#: templates/trips/trip-list.html:202 templates/trips/trip-list.html:333
+#: templates/trips/trip-list.html:334
 msgid "Delete"
 msgstr "Elimina"
 
@@ -2287,14 +2296,6 @@ msgstr "Google Maps"
 msgid "Paste a Google Maps link to auto-fill"
 msgstr "Incolla un link Google Maps per precompilare"
 
-#: templates/trips/experience-create.html:32
-#: templates/trips/global-search-page.html:5
-#: templates/trips/meal-create.html:32 templates/trips/stay-create.html:32
-#: templates/trips/trip-list.html:66 templates/trips/trip-list.html:67
-#: templates/trips/trip-map.html:49 templates/trips/wizard/stays-step.html:30
-msgid "Search"
-msgstr "Cerca"
-
 #: templates/trips/experience-create.html:40
 msgid "Unpaired Experiences"
 msgstr "Esperienze non abbinate"
@@ -2347,6 +2348,12 @@ msgstr "notte"
 msgid "nights"
 msgstr "notti"
 
+#: templates/trips/global-search-page.html:16
+#, fuzzy
+#| msgid "Search in trips…"
+msgid "Search in your trips"
+msgstr "Cerca nei tuoi viaggi"
+
 #: templates/trips/global-search-results.html:19
 #, fuzzy
 #| msgid "No events yet"
@@ -2357,11 +2364,7 @@ msgstr "Date da definire"
 msgid "Archived"
 msgstr "Archiviata"
 
-#: templates/trips/global-search-results.html:90
-msgid "View all results"
-msgstr "Vedi tutti i risultati"
-
-#: templates/trips/global-search-results.html:95
+#: templates/trips/global-search-results.html:86
 msgid "No results found."
 msgstr "Nessun risultato trovato."
 
@@ -3061,17 +3064,17 @@ msgid "Destination:"
 msgstr "Destinazione:"
 
 #: templates/trips/includes/wizard-draft-card.html:5
-#: templates/trips/trip-list.html:114
+#: templates/trips/trip-list.html:94
 msgid "Draft"
 msgstr "Bozza"
 
 #: templates/trips/includes/wizard-draft-card.html:20
-#: templates/trips/trip-list.html:132
+#: templates/trips/trip-list.html:112
 msgid "Discard"
 msgstr "Scarta"
 
 #: templates/trips/includes/wizard-draft-card.html:23
-#: templates/trips/trip-list.html:138
+#: templates/trips/trip-list.html:118
 msgid "Continue"
 msgstr "Continua"
 
@@ -3080,7 +3083,7 @@ msgid "Add events"
 msgstr "Aggiungi eventi"
 
 #: templates/trips/index.html:59 templates/trips/trip-detail.html:56
-#: templates/trips/trip-list.html:203 templates/trips/trip-list.html:204
+#: templates/trips/trip-list.html:183 templates/trips/trip-list.html:184
 msgctxt "trip action"
 msgid "Share"
 msgstr "Condividi"
@@ -3491,8 +3494,8 @@ msgstr ""
 msgid "This trip is archived and cannot be modified."
 msgstr "Questo viaggio è stato archiviato e non può essere modificato."
 
-#: templates/trips/trip-detail.html:130 templates/trips/trip-list.html:345
-#: templates/trips/trip-list.html:346
+#: templates/trips/trip-detail.html:130 templates/trips/trip-list.html:325
+#: templates/trips/trip-list.html:326
 msgid "Unarchive"
 msgstr "Riapri"
 
@@ -3505,42 +3508,42 @@ msgstr "Lista dei Viaggi"
 msgid "Create new"
 msgstr "Crea Nuovo"
 
-#: templates/trips/trip-list.html:86
+#: templates/trips/trip-list.html:66
 msgid "My Trips"
 msgstr "Viaggi Personali"
 
-#: templates/trips/trip-list.html:107 templates/trips/trip-list.html:108
+#: templates/trips/trip-list.html:87 templates/trips/trip-list.html:88
 msgid "AI-generated trip"
 msgstr "Viaggio generato dall'AI"
 
-#: templates/trips/trip-list.html:165
+#: templates/trips/trip-list.html:145
 msgid "Weather forecast"
 msgstr "Previsioni meteo"
 
-#: templates/trips/trip-list.html:212
+#: templates/trips/trip-list.html:192
 #, fuzzy
 #| msgid "Are you sure you want to delete this connection?"
 msgid "Are you sure you want to archive this trip?"
 msgstr "Sei sicuro di voler archiviare questo viaggio?"
 
-#: templates/trips/trip-list.html:213 templates/trips/trip-list.html:214
+#: templates/trips/trip-list.html:193 templates/trips/trip-list.html:194
 msgid "Archive"
 msgstr "Archivia"
 
-#: templates/trips/trip-list.html:245
+#: templates/trips/trip-list.html:225
 msgid "Shared with me"
 msgstr "Condivise con me"
 
-#: templates/trips/trip-list.html:302
+#: templates/trips/trip-list.html:282
 msgid "Archived Trips"
 msgstr "Viaggi Archiviati"
 
-#: templates/trips/trip-list.html:335 templates/trips/trip-list.html:336
-#: templates/trips/trip-list.html:338
+#: templates/trips/trip-list.html:315 templates/trips/trip-list.html:316
+#: templates/trips/trip-list.html:318
 msgid "View"
 msgstr "Vedi"
 
-#: templates/trips/trip-list.html:344
+#: templates/trips/trip-list.html:324
 #, fuzzy
 #| msgid "Are you sure you want to delete this connection?"
 msgid "Are you sure you want to unarchive this trip?"
@@ -4459,6 +4462,9 @@ msgstr "Per favore compila prima il campo destinazione"
 #, python-brace-format
 msgid "No images found for '{query}'"
 msgstr "Nessuna immagine trovata per '{query}'"
+
+#~ msgid "View all results"
+#~ msgstr "Vedi tutti i risultati"
 
 #~ msgid "Search trips, events, stays…"
 #~ msgstr "Cerca viaggi, eventi, soggiorni…"

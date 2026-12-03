@@ -13,11 +13,11 @@
             <div class="card-body gap-4">
                 <h1 class="card-title flex items-center gap-2 text-2xl font-semibold">
                     <i class="ph-bold ph-magnifying-glass i-md" aria-hidden="true"></i>
-                    {% translate "Global search" %}
+                    {% translate "Search in your trips" %}
                 </h1>
-                {% include "includes/global-search.html" with dom_id="gs-results-page" hx_vals="full=1" %}
+                {% include "includes/global-search.html" with dom_id="gs-results-page" %}
                 <div id="gs-results-page"
-                     class="mt-1">{% include "trips/global-search-results.html" with with_details=True %}</div>
+                     class="mt-1">{% include "trips/global-search-results.html" %}</div>
             </div>
         </div>
     </section>

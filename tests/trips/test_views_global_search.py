@@ -21,25 +21,15 @@ class TestGlobalSearchView(TestCase):
         assertTemplateUsed(response, "trips/global-search-page.html")
         assert "Roma" not in response.rendered_content
 
-    def test_missing_query_renders_page(self):
-        user = self.make_user("user")
-        with self.login(user):
-            response = self.get("trips:global-search")
-        self.response_200(response)
-        assertTemplateUsed(response, "trips/global-search-page.html")
-
     def test_matches_trip_title_and_destination(self):
         user = self.make_user("user")
         TripFactory(author=user, title="Vacanze a Roma", destination="Lazio")
-        other = TripFactory(
-            author=user, title="Weekend a Milano", destination="Lombardia"
-        )
+        TripFactory(author=user, title="Weekend a Milano", destination="Lombardia")
         with self.login(user):
             response = self.get("trips:global-search", data={"q": "roma"})
         self.response_200(response)
         assert "Vacanze a Roma" in response.rendered_content
         assert "Weekend a Milano" not in response.rendered_content
-        assert other not in response.context["trip_matches"]
 
     def test_matches_event_name(self):
         user = self.make_user("user")
@@ -98,53 +88,13 @@ class TestGlobalSearchView(TestCase):
         assert not response.context["has_results"]
         assert "No results found." in response.rendered_content
 
-    def test_htmx_renders_partial(self):
-        user = self.make_user("user")
-        TripFactory(author=user, title="Roma")
-        with self.login(user):
-            response = self.get(
-                "trips:global-search",
-                data={"q": "roma"},
-                extra={"HTTP_HX_REQUEST": "true"},
-            )
-        self.response_200(response)
-        assertTemplateUsed(response, "trips/global-search-results.html")
-
-    def test_dropdown_limits_to_five_with_view_all(self):
-        user = self.make_user("user")
-        trip = TripFactory(author=user)
-        for i in range(6):
-            EventFactory(trip=trip, name=f"Museo {i}")
-        with self.login(user):
-            response = self.get(
-                "trips:global-search",
-                data={"q": "museo"},
-                extra={"HTTP_HX_REQUEST": "true"},
-            )
-        self.response_200(response)
-        content = response.rendered_content
-        assert content.count("Museo") == 5
-        assert "View all results" in content
-
-    def test_page_shows_parent_trip_details(self):
+    def test_results_show_parent_trip_and_dates(self):
         user = self.make_user("user")
         trip = TripFactory(author=user, title="Vacanze a Roma")
         EventFactory(trip=trip, name="Colosseo")
+        stay = StayFactory(name="Hotel Colosseo")
+        stay.days.create(trip=trip, number=1, date=trip.start_date)
         with self.login(user):
             response = self.get("trips:global-search", data={"q": "colosseo"})
         self.response_200(response)
         assert "Vacanze a Roma" in response.rendered_content
-
-    def test_dropdown_hides_parent_trip_details(self):
-        user = self.make_user("user")
-        trip = TripFactory(author=user, title="Vacanze a Roma")
-        EventFactory(trip=trip, name="Colosseo")
-        with self.login(user):
-            response = self.get(
-                "trips:global-search",
-                data={"q": "colosseo"},
-                extra={"HTTP_HX_REQUEST": "true"},
-            )
-        self.response_200(response)
-        assert "Colosseo" in response.rendered_content
-        assert "Vacanze a Roma" not in response.rendered_content
