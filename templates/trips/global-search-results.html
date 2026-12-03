@@ -1,63 +1,97 @@
-{% load i18n %}
+{% load i18n trip_tags %}
 {% if has_results %}
     {% if trip_matches %}
-        <h4 class="text-base-content/60 px-1 pt-2 text-xs font-semibold tracking-wide uppercase">{% translate "Trips" %}</h4>
-        <ul class="menu w-full p-0">
+        <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-2 text-xs font-semibold tracking-wide uppercase">
+            <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>{% translate "Trips" %}
+        </h4>
+        <ul class="mt-1 flex w-full flex-col gap-1">
             {% for trip in trip_matches %}
                 <li>
-                    <a href="{% url 'trips:trip-detail' trip.pk %}">
-                        <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>
-                        <span class="truncate">{{ trip.title }}</span>
-                        {% if trip.status == 5 %}<span class="badge badge-ghost badge-xs">{% translate "Archived" %}</span>{% endif %}
+                    <a href="{% url 'trips:trip-detail' trip.pk %}"
+                       class="hover:bg-base-200 flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start">
+                        <span class="text-primary bg-primary/10 flex size-9 shrink-0 items-center justify-center rounded-lg">
+                            <i class="ph-bold ph-suitcase-simple" aria-hidden="true"></i>
+                        </span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate font-medium">{{ trip.title }}</span>
+                            <span class="text-base-content/60 block truncate text-xs">
+                                {% if trip.destination %}{{ trip.destination }} · {% endif %}
+                                {% if trip.start_date %}{{ trip.start_date|date:"SHORT_DATE_FORMAT" }}{% if trip.end_date %} – {{ trip.end_date|date:"SHORT_DATE_FORMAT" }}{% endif %}{% else %}{% translate "No dates yet" %}{% endif %}
+                            </span>
+                        </span>
+                        {% if trip.status == 5 %}<span class="badge badge-ghost badge-sm">{% translate "Archived" %}</span>{% endif %}
                     </a>
                 </li>
             {% endfor %}
         </ul>
     {% endif %}
     {% if event_matches %}
-        <h4 class="text-base-content/60 px-1 pt-2 text-xs font-semibold tracking-wide uppercase">{% translate "Events" %}</h4>
-        <ul class="menu w-full p-0">
+        <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-3 text-xs font-semibold tracking-wide uppercase">
+            <i class="ph-bold ph-map-pin i-sm" aria-hidden="true"></i>{% translate "Events" %}
+        </h4>
+        <ul class="mt-1 flex w-full flex-col gap-1">
             {% for event in event_matches %}
                 <li>
                     <button type="button"
+                            class="hover:bg-base-200 flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start"
                             hx-get="{% url 'trips:event-detail' event.pk %}"
                             hx-target="#dialog"
                             hx-swap="innerHTML"
                             @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-map-pin i-sm" aria-hidden="true"></i>
-                        <span class="truncate">{{ event.name }}</span>
-                        {% if with_details %}<span class="text-base-content/50 truncate text-xs">{{ event.trip.title }}</span>{% endif %}
+                        <span class="{{ event|event_bg_color }} flex size-9 shrink-0 items-center justify-center rounded-lg">
+                            <i class="ph-bold ph-{{ event|event_icon }} {{ event|event_icon_color }}" aria-hidden="true"></i>
+                        </span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate font-medium">{{ event.name }}</span>
+                            <span class="text-base-content/60 block truncate text-xs">
+                                {% if with_details %}
+                                    {% if event.day %}{{ event.day.date|date:"SHORT_DATE_FORMAT" }} · {% endif %}{{ event.trip.title }}
+                                {% endif %}
+                            </span>
+                        </span>
+                        {% if event|meal_type_label %}<span class="badge badge-outline badge-warning badge-sm shrink-0">{{ event|meal_type_label }}</span>{% endif %}
                     </button>
                 </li>
             {% endfor %}
         </ul>
     {% endif %}
     {% if stay_matches %}
-        <h4 class="text-base-content/60 px-1 pt-2 text-xs font-semibold tracking-wide uppercase">{% translate "Stays" %}</h4>
-        <ul class="menu w-full p-0">
+        <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-3 text-xs font-semibold tracking-wide uppercase">
+            <i class="ph-bold ph-bed i-sm" aria-hidden="true"></i>{% translate "Stays" %}
+        </h4>
+        <ul class="mt-1 flex w-full flex-col gap-1">
             {% for stay in stay_matches %}
                 <li>
                     <button type="button"
+                            class="hover:bg-base-200 flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start"
                             hx-get="{% url 'trips:stay-detail' stay.pk %}"
                             hx-target="#dialog"
                             hx-swap="innerHTML"
                             @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-bed i-sm" aria-hidden="true"></i>
-                        <span class="truncate">{{ stay.name }}</span>
-                        {% if with_details %}
-                            <span class="text-base-content/50 truncate text-xs">{% if stay.days.all %}{{ stay.days.all.0.trip.title }}{% endif %}</span>
-                        {% endif %}
+                        <span class="text-secondary bg-secondary/10 flex size-9 shrink-0 items-center justify-center rounded-lg">
+                            <i class="ph-bold ph-bed" aria-hidden="true"></i>
+                        </span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate font-medium">{{ stay.name }}</span>
+                            <span class="text-base-content/60 block truncate text-xs">
+                                {% if with_details %}
+                                    {% if stay.first_day_date %}{{ stay.first_day_date|date:"SHORT_DATE_FORMAT" }}{% if stay.last_day_date %} – {{ stay.last_day_date|date:"SHORT_DATE_FORMAT" }}{% endif %} · {% endif %}{% if stay.days.all %}{{ stay.days.all.0.trip.title }}{% endif %}
+                                {% endif %}
+                            </span>
+                        </span>
+                        {% if stay.city %}<span class="text-base-content/50 hidden shrink-0 text-xs sm:block">{{ stay.city }}</span>{% endif %}
                     </button>
                 </li>
             {% endfor %}
         </ul>
     {% endif %}
     {% if truncated %}
-        <a class="btn btn-ghost btn-sm mt-1 w-full"
+        <a class="btn btn-soft btn-primary btn-sm mt-3 w-full"
            href="{% url 'trips:global-search' %}?q={{ query|urlencode }}">{% translate "View all results" %}</a>
     {% endif %}
 {% elif query %}
-    <p class="text-base-content/60 px-1 py-2 text-sm">
-        {% translate "No results found." %}
-    </p>
+    <div class="text-base-content/50 flex flex-col items-center gap-2 py-8 text-center">
+        <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
+        <p class="text-sm">{% translate "No results found." %}</p>
+    </div>
 {% endif %}

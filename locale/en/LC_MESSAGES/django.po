@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:42+0100\n"
+"POT-Creation-Date: 2026-12-03 16:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -284,7 +284,7 @@ msgstr ""
 #: templates/includes/footer.html:39 templates/includes/navbar.html:52
 #: templates/includes/sidebar-nav.html:23
 #: templates/includes/sidebar-nav.html:26
-#: templates/trips/global-search-results.html:4
+#: templates/trips/global-search-results.html:5
 msgid "Trips"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 
 #: core/settings.py:208 templates/cotton/quick_guide.html:46
 #: templates/suggestions/ai-kind-filter.html:29
-#: templates/trips/global-search-results.html:36
+#: templates/trips/global-search-results.html:60
 #: templates/trips/includes/events-map-fragment.html:118
 #: templates/trips/includes/events-map-fragment.html:140
 #: templates/trips/trip-pdf.html:229
@@ -1763,7 +1763,7 @@ msgid "Check-out:"
 msgstr ""
 
 #: templates/trips/email/daily_digest_body.html:117
-#: templates/trips/global-search-results.html:18 templates/trips/index.html:29
+#: templates/trips/global-search-results.html:30 templates/trips/index.html:29
 #: templates/trips/index.html:32 templates/trips/trip-detail.html:26
 #: templates/trips/trip-detail.html:29 templates/trips/trip-map.html:11
 #: templates/trips/trip-map.html:14 templates/trips/trip-map.html:30
@@ -2256,15 +2256,21 @@ msgstr ""
 msgid "nights"
 msgstr ""
 
-#: templates/trips/global-search-results.html:11 trips/models.py:39
+#: templates/trips/global-search-results.html:19
+#, fuzzy
+#| msgid "No events yet"
+msgid "No dates yet"
+msgstr "No events yet"
+
+#: templates/trips/global-search-results.html:22 trips/models.py:39
 msgid "Archived"
 msgstr ""
 
-#: templates/trips/global-search-results.html:57
+#: templates/trips/global-search-results.html:90
 msgid "View all results"
 msgstr ""
 
-#: templates/trips/global-search-results.html:61
+#: templates/trips/global-search-results.html:95
 #, fuzzy
 #| msgid "No results found"
 msgid "No results found."
