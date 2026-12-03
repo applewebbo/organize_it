@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 17:05+0100\n"
+"POT-Creation-Date: 2026-12-03 17:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -284,7 +284,7 @@ msgstr ""
 #: templates/includes/footer.html:39 templates/includes/navbar.html:57
 #: templates/includes/sidebar-nav.html:23
 #: templates/includes/sidebar-nav.html:26
-#: templates/trips/global-search-results.html:5
+#: templates/trips/global-search-results.html:9
 msgid "Trips"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 
 #: core/settings.py:208 templates/cotton/quick_guide.html:46
 #: templates/suggestions/ai-kind-filter.html:29
-#: templates/trips/global-search-results.html:57
+#: templates/trips/global-search-results.html:61
 #: templates/trips/includes/events-map-fragment.html:118
 #: templates/trips/includes/events-map-fragment.html:140
 #: templates/trips/trip-pdf.html:229
@@ -1165,7 +1165,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: templates/includes/footer.html:46 templates/includes/navbar.html:67
+#: templates/includes/footer.html:46 templates/includes/navbar.html:66
 #: templates/includes/sidebar-nav.html:42
 #: templates/includes/sidebar-nav.html:45
 #: templates/trips/includes/expenses-card.html:15
@@ -1242,7 +1242,7 @@ msgstr ""
 msgid "Open main menu"
 msgstr ""
 
-#: templates/includes/navbar.html:72 templates/includes/sidebar-nav.html:52
+#: templates/includes/navbar.html:71 templates/includes/sidebar-nav.html:52
 #: templates/includes/sidebar-nav.html:54
 msgid "Admin"
 msgstr ""
@@ -1772,7 +1772,7 @@ msgid "Check-out:"
 msgstr ""
 
 #: templates/trips/email/daily_digest_body.html:117
-#: templates/trips/global-search-results.html:30 templates/trips/index.html:29
+#: templates/trips/global-search-results.html:34 templates/trips/index.html:29
 #: templates/trips/index.html:32 templates/trips/trip-detail.html:26
 #: templates/trips/trip-detail.html:29 templates/trips/trip-map.html:11
 #: templates/trips/trip-map.html:14 templates/trips/trip-map.html:30
@@ -2263,17 +2263,21 @@ msgstr ""
 msgid "Search in your trips"
 msgstr "Search a place…"
 
-#: templates/trips/global-search-results.html:19
+#: templates/trips/global-search-page.html:21
+msgid "Try searching for:"
+msgstr ""
+
+#: templates/trips/global-search-results.html:23
 #, fuzzy
 #| msgid "No events yet"
 msgid "No dates yet"
 msgstr "No events yet"
 
-#: templates/trips/global-search-results.html:22 trips/models.py:39
+#: templates/trips/global-search-results.html:26 trips/models.py:39
 msgid "Archived"
 msgstr ""
 
-#: templates/trips/global-search-results.html:86
+#: templates/trips/global-search-results.html:90
 #, fuzzy
 #| msgid "No results found"
 msgid "No results found."
@@ -4221,6 +4225,18 @@ msgstr ""
 #: trips/views/expenses.py:73
 msgid "Expense settings saved"
 msgstr "Expense settings saved"
+
+#: trips/views/global_search.py:13
+msgid "Hotels"
+msgstr ""
+
+#: trips/views/global_search.py:13
+msgid "Museums"
+msgstr ""
+
+#: trips/views/global_search.py:13
+msgid "Restaurants"
+msgstr ""
 
 #: trips/views/maps.py:613
 msgid "Event added to trip."

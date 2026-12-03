@@ -1,4 +1,7 @@
 {% load i18n trip_tags %}
+{% if query %}{% comment %}Remove the examples block on the page once a search runs{% endcomment %}
+    <div hx-swap-oob="delete:#gs-examples"></div>
+{% endif %}
 {% if has_results %}
     {% if trip_matches %}
         <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-2 text-xs font-semibold tracking-wide uppercase">

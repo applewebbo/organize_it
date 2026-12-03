@@ -16,6 +16,24 @@
                     {% translate "Search in your trips" %}
                 </h1>
                 {% include "includes/global-search.html" with dom_id="gs-results-page" %}
+                {% if not query %}
+                    <div class="border-base-300 mt-2 border-t pt-3" id="gs-examples">
+                        <p class="text-base-content/60 text-sm">{% translate "Try searching for:" %}</p>
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            {% for example in examples %}
+                                <button type="button"
+                                        class="badge badge-outline badge-lg hover:bg-base-200 gap-1.5 py-4"
+                                        hx-get="{% url 'trips:global-search' %}"
+                                        hx-vals='{"q": "{{ example|escapejs }}"}'
+                                        hx-target="#gs-results-page"
+                                        hx-swap="innerHTML"
+                                        @click="$el.closest('.card-body').querySelector('input[name=q]').value = '{{ example|escapejs }}'">
+                                    <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>{{ example }}
+                                </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
                 <div id="gs-results-page"
                      class="mt-1">{% include "trips/global-search-results.html" %}</div>
             </div>
