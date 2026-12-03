@@ -21,9 +21,18 @@
         <a href="{% url 'trips:trip-list' %}"
            :class="collapsed ? 'tooltip tooltip-right' : ''"
            data-tip="{% translate 'Trips' %}"
-           {% if request.resolver_match.namespace == 'trips' and request.resolver_match.url_name != 'home' %}aria-current="page"{% endif %}>
+           {% if request.resolver_match.namespace == 'trips' and request.resolver_match.url_name != 'home' and request.resolver_match.url_name != 'global-search' %}aria-current="page"{% endif %}>
             <i class="ph-bold ph-suitcase-rolling i-md shrink-0" aria-hidden="true"></i>
             <span x-show="!collapsed" x-cloak>{% translate 'Trips' %}</span>
+        </a>
+    </li>
+    <li>
+        <a href="{% url 'trips:global-search' %}"
+           :class="collapsed ? 'tooltip tooltip-right' : ''"
+           data-tip="{% translate 'Search' %}"
+           {% if request.resolver_match.url_name == 'global-search' %}aria-current="page"{% endif %}>
+            <i class="ph-bold ph-magnifying-glass i-md shrink-0" aria-hidden="true"></i>
+            <span x-show="!collapsed" x-cloak>{% translate 'Search' %}</span>
         </a>
     </li>
     {% if user.is_authenticated %}
