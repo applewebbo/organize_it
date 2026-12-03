@@ -70,4 +70,10 @@ def global_search(request):
             or context["stay_matches"]
         )
 
-    return TemplateResponse(request, "trips/global-search-page.html", context)
+    return TemplateResponse(
+        request,
+        "trips/global-search-results.html"
+        if request.htmx
+        else "trips/global-search-page.html",
+        context,
+    )
