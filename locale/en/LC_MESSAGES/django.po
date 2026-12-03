@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:02+0100\n"
+"POT-Creation-Date: 2026-12-03 08:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -170,11 +170,11 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: accounts/models.py:57 templates/trips/includes/events-section.html:25
+#: accounts/models.py:57 templates/trips/includes/events-section.html:35
 msgid "List"
 msgstr ""
 
-#: accounts/models.py:58 templates/trips/includes/events-section.html:36
+#: accounts/models.py:58 templates/trips/includes/events-section.html:46
 #: templates/trips/trip-map.html:4
 msgid "Map"
 msgstr ""
@@ -284,6 +284,7 @@ msgstr ""
 #: templates/includes/footer.html:39 templates/includes/navbar.html:52
 #: templates/includes/sidebar-nav.html:23
 #: templates/includes/sidebar-nav.html:26
+#: templates/trips/global-search-results.html:6
 msgid "Trips"
 msgstr ""
 
@@ -294,16 +295,21 @@ msgstr ""
 
 #: core/settings.py:198 templates/cotton/quick_guide.html:60
 #: templates/suggestions/ai-kind-filter.html:11
+#: templates/trips/includes/events-map-fragment.html:125
 msgid "Experiences"
 msgstr ""
 
 #: core/settings.py:203 templates/cotton/quick_guide.html:74
 #: templates/suggestions/ai-kind-filter.html:20
+#: templates/trips/includes/events-map-fragment.html:132
 msgid "Meals"
 msgstr ""
 
 #: core/settings.py:208 templates/cotton/quick_guide.html:46
 #: templates/suggestions/ai-kind-filter.html:29
+#: templates/trips/global-search-results.html:34
+#: templates/trips/includes/events-map-fragment.html:118
+#: templates/trips/includes/events-map-fragment.html:140
 #: templates/trips/trip-pdf.html:229
 #: templates/trips/wizard/steps-indicator.html:5
 msgid "Stays"
@@ -857,20 +863,20 @@ msgid "Trips by status"
 msgstr "Trip Stages"
 
 #: templates/cotton/dropdown.html:7 templates/cotton/dropdown.html:10
-#: templates/trips/includes/events-map-fragment.html:12
-#: templates/trips/includes/events-section.html:64
+#: templates/trips/includes/events-map-fragment.html:38
+#: templates/trips/includes/events-section.html:75
 msgid "Add event"
 msgstr ""
 
 #: templates/cotton/dropdown.html:20
-#: templates/trips/includes/events-map-fragment.html:22
-#: templates/trips/includes/events-section.html:74 trips/models.py:608
+#: templates/trips/includes/events-map-fragment.html:48
+#: templates/trips/includes/events-section.html:85 trips/models.py:608
 msgid "Experience"
 msgstr ""
 
 #: templates/cotton/dropdown.html:29
-#: templates/trips/includes/events-map-fragment.html:31
-#: templates/trips/includes/events-section.html:83 trips/models.py:609
+#: templates/trips/includes/events-map-fragment.html:57
+#: templates/trips/includes/events-section.html:94 trips/models.py:609
 msgid "Meal"
 msgstr ""
 
@@ -892,15 +898,15 @@ msgstr ""
 msgid "Create Your First Trip"
 msgstr ""
 
-#: templates/cotton/event.html:64 templates/cotton/event_list_item.html:34
+#: templates/cotton/event.html:61 templates/cotton/event_list_item.html:34
 msgid "Get directions"
 msgstr ""
 
-#: templates/cotton/event.html:75
+#: templates/cotton/event.html:72
 msgid "Reorder event"
 msgstr "Reorder event"
 
-#: templates/cotton/event.html:87
+#: templates/cotton/event.html:84
 msgid "Move to another day"
 msgstr ""
 
@@ -1107,13 +1113,16 @@ msgstr ""
 
 #: templates/includes/auth-index.html:72 templates/trips/event-detail.html:86
 #: templates/trips/includes/_expense-cost-row.html:12
+#: templates/trips/includes/events-map-fragment.html:162
+#: templates/trips/includes/events-map-fragment.html:210
+#: templates/trips/includes/events-map-fragment.html:255
 #: templates/trips/includes/note.html:9 templates/trips/index.html:41
 #: templates/trips/index.html:48
 #: templates/trips/main-transfer-connection-modal.html:38
 #: templates/trips/main-transfer-detail.html:52
 #: templates/trips/stay-detail.html:89 templates/trips/trip-detail.html:38
-#: templates/trips/trip-detail.html:45 templates/trips/trip-list.html:175
-#: templates/trips/trip-list.html:267
+#: templates/trips/trip-detail.html:45 templates/trips/trip-list.html:195
+#: templates/trips/trip-list.html:287
 msgid "Edit"
 msgstr ""
 
@@ -1181,6 +1190,15 @@ msgstr "Documentation"
 
 #: templates/includes/footer.html:85
 msgid "Source code"
+msgstr ""
+
+#: templates/includes/global-search.html:10
+msgid "Search trips, events, stays…"
+msgstr ""
+
+#: templates/includes/global-search.html:17
+#: templates/trips/global-search-page.html:12
+msgid "Global search"
 msgstr ""
 
 #: templates/includes/messages.html:20 templates/suggestions/day-applied.html:7
@@ -1440,13 +1458,14 @@ msgstr ""
 
 #: templates/suggestions/plan-day-top.html:18
 #: templates/trips/includes/day.html:76
+#: templates/trips/includes/events-map-fragment.html:13
 msgid "Plan day"
 msgstr ""
 
 #: templates/suggestions/settings.html:10
 #: templates/suggestions/suggestion-modal.html:4
-#: templates/trips/includes/events-section.html:93
-#: templates/trips/trip-map.html:64
+#: templates/trips/includes/events-section.html:104
+#: templates/trips/trip-map.html:60
 msgid "AI suggestions"
 msgstr ""
 
@@ -1477,12 +1496,12 @@ msgstr ""
 
 #: templates/suggestions/suggestion-modal.html:20
 #: templates/trips/partials/map-search-form.html:11
-#: templates/trips/trip-map.html:78
+#: templates/trips/trip-map.html:74
 msgid "— all stages —"
 msgstr "— all stages —"
 
 #: templates/suggestions/suggestion-modal.html:26
-#: templates/trips/trip-map.html:84
+#: templates/trips/trip-map.html:80
 msgid "Notes for this trip (optional)…"
 msgstr ""
 
@@ -1742,11 +1761,11 @@ msgid "Check-out:"
 msgstr ""
 
 #: templates/trips/email/daily_digest_body.html:117
-#: templates/trips/index.html:29 templates/trips/index.html:32
-#: templates/trips/trip-detail.html:26 templates/trips/trip-detail.html:29
-#: templates/trips/trip-map.html:15 templates/trips/trip-map.html:18
-#: templates/trips/trip-map.html:34 templates/trips/trip-pdf.html:225
-#: trips/views/attachments.py:136
+#: templates/trips/global-search-results.html:20 templates/trips/index.html:29
+#: templates/trips/index.html:32 templates/trips/trip-detail.html:26
+#: templates/trips/trip-detail.html:29 templates/trips/trip-map.html:11
+#: templates/trips/trip-map.html:14 templates/trips/trip-map.html:30
+#: templates/trips/trip-pdf.html:225 trips/views/attachments.py:136
 msgid "Events"
 msgstr "Events"
 
@@ -1943,10 +1962,13 @@ msgstr ""
 #: templates/trips/includes/day-destination-card.html:6
 #: templates/trips/includes/day-selector.html:17
 #: templates/trips/includes/day.html:12 templates/trips/includes/day.html:14
+#: templates/trips/includes/events-map-fragment.html:24
+#: templates/trips/includes/events-map-fragment.html:90
+#: templates/trips/includes/events-map-fragment.html:176
 #: templates/trips/move-event-day-modal.html:20
 #: templates/trips/partials/map-events-panel.html:6
 #: templates/trips/shared-trip-detail.html:26 templates/trips/trip-pdf.html:288
-#: trips/forms/stay.py:136 trips/models.py:591
+#: trips/forms/stay.py:136 trips/models.py:591 trips/utils/maps.py:97
 msgid "Day"
 msgstr ""
 
@@ -1990,8 +2012,8 @@ msgstr ""
 #: templates/trips/main-transfer-connection-modal.html:46
 #: templates/trips/main-transfer-detail.html:60
 #: templates/trips/stay-detail.html:97 templates/trips/stay-note-modify.html:27
-#: templates/trips/trip-list.html:201 templates/trips/trip-list.html:202
-#: templates/trips/trip-list.html:333 templates/trips/trip-list.html:334
+#: templates/trips/trip-list.html:221 templates/trips/trip-list.html:222
+#: templates/trips/trip-list.html:353 templates/trips/trip-list.html:354
 msgid "Delete"
 msgstr ""
 
@@ -2073,7 +2095,9 @@ msgstr ""
 
 #: templates/trips/expense-settings.html:33
 #: templates/trips/includes/_participant-chip.html:21
-#: templates/trips/partials/map-events-panel.html:51
+#: templates/trips/includes/events-map-fragment.html:99
+#: templates/trips/includes/events-map-fragment.html:223
+#: templates/trips/partials/map-events-panel.html:51 trips/utils/maps.py:118
 msgid "Unassigned"
 msgstr "Unassigned"
 
@@ -2170,8 +2194,10 @@ msgid "Paste a Google Maps link to auto-fill"
 msgstr "Paste a Google Maps link to auto-fill"
 
 #: templates/trips/experience-create.html:32
+#: templates/trips/global-search-page.html:5
 #: templates/trips/meal-create.html:32 templates/trips/stay-create.html:32
-#: templates/trips/trip-map.html:53 templates/trips/wizard/stays-step.html:30
+#: templates/trips/trip-list.html:66 templates/trips/trip-list.html:67
+#: templates/trips/trip-map.html:49 templates/trips/wizard/stays-step.html:30
 msgid "Search"
 msgstr ""
 
@@ -2226,6 +2252,20 @@ msgstr ""
 #: templates/trips/forms/wizard-basics-form.html:109
 msgid "nights"
 msgstr ""
+
+#: templates/trips/global-search-results.html:3
+msgid "Type at least 2 characters to search."
+msgstr ""
+
+#: templates/trips/global-search-results.html:13 trips/models.py:39
+msgid "Archived"
+msgstr ""
+
+#: templates/trips/global-search-results.html:49
+#, fuzzy
+#| msgid "No results found"
+msgid "No results found."
+msgstr "No results found"
 
 #: templates/trips/includes/_expense-cost-row.html:20
 msgid "Cost"
@@ -2459,11 +2499,11 @@ msgid "Destination for day"
 msgstr ""
 
 #: templates/trips/includes/day-list-content.html:37
-#: templates/trips/includes/events-section.html:132
+#: templates/trips/includes/events-section.html:143
 msgid "Nothing to do here."
 msgstr "Nothing to do here."
 
-#: templates/trips/includes/day-map-content.html:15
+#: templates/trips/includes/day-map-content.html:19
 msgid "No events to display on a map for this day"
 msgstr ""
 
@@ -2505,27 +2545,44 @@ msgstr ""
 msgid "Estimated driving distance"
 msgstr ""
 
-#: templates/trips/includes/events-map-fragment.html:46
+#: templates/trips/includes/events-map-fragment.html:76
+msgid "Filter by day"
+msgstr ""
+
+#: templates/trips/includes/events-map-fragment.html:82
+#: templates/trips/includes/events-map-fragment.html:111
+msgid "All"
+msgstr ""
+
+#: templates/trips/includes/events-map-fragment.html:105
+msgid "Filter by type"
+msgstr ""
+
+#: templates/trips/includes/events-map-fragment.html:265
+msgid "No items in the current map area."
+msgstr ""
+
+#: templates/trips/includes/events-map-fragment.html:272
 msgid "No events with location to display on the map."
 msgstr "No events with location to display on the map."
 
-#: templates/trips/includes/events-section.html:13
+#: templates/trips/includes/events-section.html:23
 msgid "Things to Do"
 msgstr "Things to Do"
 
-#: templates/trips/includes/events-section.html:50
+#: templates/trips/includes/events-section.html:60
 msgid "Map view is not available on mobile devices."
 msgstr "Map view is not available on mobile devices."
 
-#: templates/trips/includes/events-section.html:57
+#: templates/trips/includes/events-section.html:68
 msgid "Other Things to Do"
 msgstr "Other Things to Do"
 
-#: templates/trips/includes/events-section.html:102
+#: templates/trips/includes/events-section.html:113
 msgid "Here you find events not yet assigned to a specific day"
 msgstr "Here you find events not yet assigned to a specific day"
 
-#: templates/trips/includes/events-section.html:112
+#: templates/trips/includes/events-section.html:123
 msgid "No stage"
 msgstr "No stage"
 
@@ -2796,6 +2853,7 @@ msgstr ""
 #: templates/trips/main-transfer-connection-create.html:58
 #: templates/trips/main-transfer-connection-edit.html:30
 #: templates/trips/main-transfer-connection-edit.html:43
+#: trips/utils/maps.py:117
 msgid "Stay"
 msgstr ""
 
@@ -2897,17 +2955,17 @@ msgid "Destination:"
 msgstr ""
 
 #: templates/trips/includes/wizard-draft-card.html:5
-#: templates/trips/trip-list.html:94
+#: templates/trips/trip-list.html:114
 msgid "Draft"
 msgstr ""
 
 #: templates/trips/includes/wizard-draft-card.html:20
-#: templates/trips/trip-list.html:112
+#: templates/trips/trip-list.html:132
 msgid "Discard"
 msgstr ""
 
 #: templates/trips/includes/wizard-draft-card.html:23
-#: templates/trips/trip-list.html:118
+#: templates/trips/trip-list.html:138
 msgid "Continue"
 msgstr ""
 
@@ -2916,7 +2974,7 @@ msgid "Add events"
 msgstr "Add events"
 
 #: templates/trips/index.html:59 templates/trips/trip-detail.html:56
-#: templates/trips/trip-list.html:183 templates/trips/trip-list.html:184
+#: templates/trips/trip-list.html:203 templates/trips/trip-list.html:204
 msgctxt "trip action"
 msgid "Share"
 msgstr ""
@@ -3309,8 +3367,8 @@ msgstr ""
 msgid "This trip is archived and cannot be modified."
 msgstr ""
 
-#: templates/trips/trip-detail.html:130 templates/trips/trip-list.html:325
-#: templates/trips/trip-list.html:326
+#: templates/trips/trip-detail.html:130 templates/trips/trip-list.html:345
+#: templates/trips/trip-list.html:346
 msgid "Unarchive"
 msgstr ""
 
@@ -3325,48 +3383,48 @@ msgstr ""
 msgid "Create new"
 msgstr "Create stage"
 
-#: templates/trips/trip-list.html:66
+#: templates/trips/trip-list.html:86
 msgid "My Trips"
 msgstr ""
 
-#: templates/trips/trip-list.html:87 templates/trips/trip-list.html:88
+#: templates/trips/trip-list.html:107 templates/trips/trip-list.html:108
 msgid "AI-generated trip"
 msgstr ""
 
-#: templates/trips/trip-list.html:145
+#: templates/trips/trip-list.html:165
 msgid "Weather forecast"
 msgstr "Weather forecast"
 
-#: templates/trips/trip-list.html:192
+#: templates/trips/trip-list.html:212
 msgid "Are you sure you want to archive this trip?"
 msgstr "Are you sure you want to archive this trip?"
 
-#: templates/trips/trip-list.html:193 templates/trips/trip-list.html:194
+#: templates/trips/trip-list.html:213 templates/trips/trip-list.html:214
 msgid "Archive"
 msgstr ""
 
-#: templates/trips/trip-list.html:225
+#: templates/trips/trip-list.html:245
 msgid "Shared with me"
 msgstr "Shared with me"
 
-#: templates/trips/trip-list.html:282
+#: templates/trips/trip-list.html:302
 msgid "Archived Trips"
 msgstr ""
 
-#: templates/trips/trip-list.html:315 templates/trips/trip-list.html:316
-#: templates/trips/trip-list.html:318
+#: templates/trips/trip-list.html:335 templates/trips/trip-list.html:336
+#: templates/trips/trip-list.html:338
 msgid "View"
 msgstr ""
 
-#: templates/trips/trip-list.html:324
+#: templates/trips/trip-list.html:344
 msgid "Are you sure you want to unarchive this trip?"
 msgstr "Are you sure you want to unarchive this trip?"
 
-#: templates/trips/trip-map.html:16 templates/trips/trip-map.html:32
+#: templates/trips/trip-map.html:12 templates/trips/trip-map.html:28
 msgid "Back to events"
 msgstr "Back to events"
 
-#: templates/trips/trip-map.html:109
+#: templates/trips/trip-map.html:105
 msgid "Trip events"
 msgstr "Trip events"
 
@@ -3899,10 +3957,6 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-#: trips/models.py:39
-msgid "Archived"
-msgstr ""
-
 #: trips/models.py:253
 msgid "No meals included"
 msgstr ""
@@ -4104,7 +4158,7 @@ msgstr ""
 msgid "You've joined the trip as a participant."
 msgstr "You've joined the trip as a participant."
 
-#: trips/views/days.py:207
+#: trips/views/days.py:210
 msgid "Event moved successfully"
 msgstr ""
 
@@ -4156,11 +4210,11 @@ msgstr ""
 msgid "Expense settings saved"
 msgstr "Expense settings saved"
 
-#: trips/views/maps.py:607
+#: trips/views/maps.py:613
 msgid "Event added to trip."
 msgstr "Event added to trip."
 
-#: trips/views/maps.py:660
+#: trips/views/maps.py:666
 msgid "Stay added to trip."
 msgstr "Stay added to trip."
 
