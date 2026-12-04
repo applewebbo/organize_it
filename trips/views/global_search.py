@@ -1,16 +1,11 @@
 from django.contrib.auth.decorators import login_required
 from django.db.models import Max, Min, Prefetch, Q
 from django.template.response import TemplateResponse
-from django.utils.translation import gettext_lazy as _
 
 from trips.models import Day, Event, Stay, Trip
 
 MAX_RESULTS = 50
 MIN_QUERY_LENGTH = 2
-
-# Generic suggestions shown on the empty search page. Lazy so they render in
-# the user's language at request time, not the one active at import.
-EXAMPLES = [_("Hotels"), _("Museums"), _("Restaurants")]
 
 
 @login_required
@@ -24,8 +19,8 @@ def global_search(request):
     query = (request.GET.get("q") or "").strip()
     context = {
         "query": query,
-        "with_details": True,
-        "examples": EXAMPLES,
+        "min_query_length": MIN_QUERY_LENGTH,
+        "query_too_short": bool(query) and len(query) < MIN_QUERY_LENGTH,
     }
 
     if len(query) >= MIN_QUERY_LENGTH:

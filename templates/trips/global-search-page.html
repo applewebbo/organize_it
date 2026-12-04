@@ -8,26 +8,14 @@
 {% block sidebar_actions %}{% endblock %}
 
 {% block content %}
-    <section class="mx-auto max-w-3xl">
+    <section class="mx-auto max-w-4xl">
         <div class="card bg-base-100 shadow">
-            <div class="card-body gap-4">
+            <div class="card-body gap-6 p-6 sm:p-8">
                 <h1 class="card-title flex items-center gap-2 text-2xl font-semibold">
                     <i class="ph-bold ph-magnifying-glass i-md" aria-hidden="true"></i>
                     {% translate "Search in your trips" %}
                 </h1>
                 {% include "includes/global-search.html" with dom_id="gs-results-page" %}
-                {% if not query %}
-                    <div class="border-base-300 mt-2 border-t pt-3" id="gs-examples">
-                        <p class="text-base-content/60 text-sm">{% translate "Try searching for:" %}</p>
-                        <div class="mt-2 flex flex-wrap gap-2">
-                            {% for example in examples %}
-                                <span class="badge badge-outline badge-lg gap-1.5 py-4">
-                                    <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>{{ example }}
-                                </span>
-                            {% endfor %}
-                        </div>
-                    </div>
-                {% endif %}
                 <div id="gs-results-page"
                      class="mt-1">{% include "trips/global-search-results.html" %}</div>
             </div>
