@@ -1,5 +1,5 @@
 import pytest
-from pytest_django.asserts import assertTemplateUsed
+from pytest_django.asserts import assertTemplateNotUsed, assertTemplateUsed
 
 from tests.test import TestCase
 from tests.trips.factories import EventFactory, StayFactory, TripFactory
@@ -12,7 +12,17 @@ class TestGlobalSearchView(TestCase):
         response = self.get("trips:global-search")
         self.response_302(response)
 
-    def test_short_query_renders_no_results(self):
+    def test_empty_query_renders_fictional_examples(self):
+        user = self.make_user("user")
+        TripFactory(author=user, title="Viaggio Reale Segreto")
+        with self.login(user):
+            response = self.get("trips:global-search")
+        self.response_200(response)
+        assertTemplateUsed(response, "trips/global-search-page.html")
+        assert 'id="gs-examples"' in response.rendered_content
+        assert "Viaggio Reale Segreto" not in response.rendered_content
+
+    def test_short_query_renders_hint_and_no_results(self):
         user = self.make_user("user")
         TripFactory(author=user, title="Roma")
         with self.login(user):
@@ -20,6 +30,8 @@ class TestGlobalSearchView(TestCase):
         self.response_200(response)
         assertTemplateUsed(response, "trips/global-search-page.html")
         assert "Roma" not in response.rendered_content
+        assert "Type at least 2 characters to search." in response.rendered_content
+        assert "No results found." not in response.rendered_content
 
     def test_matches_trip_title_and_destination(self):
         user = self.make_user("user")
@@ -98,3 +110,28 @@ class TestGlobalSearchView(TestCase):
             response = self.get("trips:global-search", data={"q": "colosseo"})
         self.response_200(response)
         assert "Vacanze a Roma" in response.rendered_content
+
+    def test_htmx_request_renders_results_partial(self):
+        user = self.make_user("user")
+        TripFactory(author=user, title="Vacanze a Roma")
+        with self.login(user):
+            response = self.client.get(
+                self.reverse("trips:global-search"),
+                data={"q": "roma"},
+                headers={"hx-request": "true"},
+            )
+        self.response_200(response)
+        assertTemplateUsed(response, "trips/global-search-results.html")
+        assertTemplateNotUsed(response, "trips/global-search-page.html")
+
+    def test_single_day_stay_does_not_repeat_date(self):
+        user = self.make_user("user")
+        trip = TripFactory(author=user, title="Vacanze a Roma")
+        stay = StayFactory(name="Hotel Singolo")
+        day = trip.start_date
+        stay.days.create(trip=trip, number=1, date=day)
+        with self.login(user):
+            response = self.get("trips:global-search", data={"q": "singolo"})
+        self.response_200(response)
+        assert "Hotel Singolo" in response.rendered_content
+        assert " – " not in response.rendered_content

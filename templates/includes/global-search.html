@@ -13,6 +13,11 @@
                hx-trigger="input changed delay:300ms, search"
                hx-target="#{{ dom_id }}"
                hx-swap="innerHTML"
+               hx-indicator="#gs-spinner"
+               hx-push-url="true"
                aria-label="{% translate 'Global search' %}" />
+        <span id="gs-spinner"
+              class="loading loading-spinner loading-xs text-primary htmx-indicator"
+              aria-hidden="true"></span>
     </label>
 </div>

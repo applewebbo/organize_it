@@ -2357,7 +2357,6 @@ msgid "Try searching for:"
 msgstr "Prova a cercare:"
 
 #: templates/trips/global-search-results.html:23
-#, fuzzy
 msgid "No dates yet"
 msgstr "Date da definire"
 
@@ -2368,6 +2367,43 @@ msgstr "Archiviata"
 #: templates/trips/global-search-results.html:90
 msgid "No results found."
 msgstr "Nessun risultato trovato."
+
+#: templates/trips/global-search-results.html:85
+#, python-format
+msgid "Type at least %(count)s characters to search."
+msgstr "Digita almeno %(count)s caratteri per cercare."
+
+#: templates/trips/global-search-results.html:95
+msgid "Examples of what you can find"
+msgstr "Esempi di cosa puoi trovare"
+
+#: templates/trips/global-search-results.html:100
+msgid "Searching"
+msgstr "Cercando"
+
+#: templates/trips/global-search-results.html:100
+msgid "Rome"
+msgstr "Roma"
+
+#: templates/trips/global-search-results.html:107
+msgid "Weekend in Rome"
+msgstr "Weekend a Roma"
+
+#: templates/trips/global-search-results.html:116
+msgid "Rome Center Hotel"
+msgstr "Hotel Roma Centro"
+
+#: templates/trips/global-search-results.html:133
+msgid "Science Museum"
+msgstr "Museo della Scienza"
+
+#: templates/trips/global-search-results.html:134
+msgid "London Trip"
+msgstr "Viaggio a Londra"
+
+#: templates/trips/global-search-results.html:143
+msgid "Museum Café"
+msgstr "Caffè del Museo"
 
 #: templates/trips/includes/_expense-cost-row.html:20
 msgid "Cost"
