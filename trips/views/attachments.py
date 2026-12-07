@@ -64,12 +64,12 @@ def _ids_for_trip(trip):
     return stay_ids, event_ids, main_ids
 
 
-def _group_attachments(trip):
+def _group_attachments(trip, ids=None):
     ct_trip = ContentType.objects.get_for_model(Trip)
     ct_stay = ContentType.objects.get_for_model(Stay)
     ct_event = ContentType.objects.get_for_model(Event)
     ct_main = ContentType.objects.get_for_model(MainTransfer)
-    stay_ids, event_ids, main_ids = _ids_for_trip(trip)
+    stay_ids, event_ids, main_ids = ids if ids is not None else _ids_for_trip(trip)
     query = (
         _q_for(ct_trip, [trip.pk])
         | _q_for(ct_stay, stay_ids)
@@ -107,7 +107,9 @@ def _targets_for_category(trip, category):
 @login_required
 def attachments_card(request, trip_pk):
     trip = get_object_or_404(accessible_trips_qs(request.user), pk=trip_pk)
-    groups = _group_attachments(trip)
+    ids = _ids_for_trip(trip)
+    stay_ids, event_ids, main_ids = ids
+    groups = _group_attachments(trip, ids=ids)
     total = sum(len(v) for v in groups.values())
     category_meta = [
         {
@@ -115,28 +117,28 @@ def attachments_card(request, trip_pk):
             "label": _("Trip"),
             "icon": "ph-suitcase",
             "attachments": groups["trip"],
-            "enabled": bool(_targets_for_category(trip, "trip")),
+            "enabled": True,
         },
         {
             "key": "main",
             "label": _("How to Get There"),
             "icon": "ph-airplane",
             "attachments": groups["main"],
-            "enabled": bool(_targets_for_category(trip, "main")),
+            "enabled": bool(main_ids),
         },
         {
             "key": "stay",
             "label": _("Where to Sleep"),
             "icon": "ph-bed",
             "attachments": groups["stay"],
-            "enabled": bool(_targets_for_category(trip, "stay")),
+            "enabled": bool(stay_ids),
         },
         {
             "key": "event",
             "label": _("Events"),
             "icon": "ph-calendar",
             "attachments": groups["event"],
-            "enabled": bool(_targets_for_category(trip, "event")),
+            "enabled": bool(event_ids),
         },
     ]
     return TemplateResponse(

@@ -1,0 +1,1 @@
+../../all/00000/00132-fix-template-countexists-n1-and-prefetches-in-hometripdetail-476.md

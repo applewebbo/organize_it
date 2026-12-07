@@ -43,13 +43,14 @@ def day_detail(request, pk):
             "stay",
             queryset=Stay.objects.select_related("author"),
         ),
+        "plan_stops",
         "trip__main_transfers",
         "trip__days",
         Prefetch(
             "trip__collaborations",
-            queryset=TripCollaboration.objects.all(),
+            queryset=TripCollaboration.objects.select_related("user__profile"),
         ),
-    ).select_related("trip__author")
+    ).select_related("trip__author__profile")
 
     day = get_object_or_404(qs, pk=pk, trip__in=accessible_trips_qs(request.user))
 

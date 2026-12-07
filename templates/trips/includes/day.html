@@ -70,7 +70,7 @@
                         aria-label="{% translate 'Plan the day with AI' %}">
                     <i class="ph-bold ph-sparkle i-sm" aria-hidden="true"></i>
                     <span class="hidden sm:inline">
-                        {% if day.plan_stops.exists %}
+                        {% if day.plan_stops.all %}
                             {% translate 'View suggestions' %}
                         {% else %}
                             {% translate 'Plan day' %}

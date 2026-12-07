@@ -17,7 +17,7 @@ from django.views.decorators.http import require_http_methods
 
 from accounts.models import get_profile
 from suggestions.services import get_cached_suggestions
-from trips.models import Day, Event, MainTransfer, Stay, Trip
+from trips.models import Day, Event, MainTransfer, Stay
 from trips.services import GooglePlacesClient, GooglePlacesError
 from trips.utils import (
     accessible_trips_qs,
@@ -182,11 +182,9 @@ def _build_stage_coords(trip, stages):
 def trip_map(request, pk):
     """Unified interactive map for a trip: all events across all days + unassigned."""
     trip = get_object_or_404(
-        Trip.objects.prefetch_related("collaborations"),
+        accessible_trips_qs(request.user).prefetch_related("collaborations"),
         pk=pk,
     )
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
 
     days_with_events, unassigned_events = _build_map_events_context(trip)
     map_items = _build_map_json(days_with_events, unassigned_events, trip)
@@ -215,17 +213,19 @@ def _build_day_groups_context(trip, user):
     "Plan day" affordance — used by both the List and Map tabs of the
     "Things to do" section so the two stay in sync (day.html needs the same
     keys regardless of which tab rendered it)."""
-    unpaired_events = trip.all_events.filter(day__isnull=True)
-    day_groups = group_days_by_destination(trip.days.all())
+    unpaired_events = list(trip.all_events.filter(day__isnull=True))
+    days = list(trip.days.all())
+    day_groups = group_days_by_destination(days)
     profile = get_profile(user)
-    arrival_transfer = trip.main_transfers.filter(
-        direction=MainTransfer.Direction.ARRIVAL
-    ).first()
-    departure_transfer = trip.main_transfers.filter(
-        direction=MainTransfer.Direction.DEPARTURE
-    ).first()
-    first_day = trip.days.order_by("number").first()
-    last_day = trip.days.order_by("number").last()
+    transfers = list(trip.main_transfers.all())
+    arrival_transfer = next(
+        (t for t in transfers if t.direction == MainTransfer.Direction.ARRIVAL), None
+    )
+    departure_transfer = next(
+        (t for t in transfers if t.direction == MainTransfer.Direction.DEPARTURE), None
+    )
+    first_day = days[0] if days else None
+    last_day = days[-1] if days else None
     return {
         "unpaired_events": unpaired_events,
         "day_groups": day_groups,
@@ -257,17 +257,8 @@ def _build_day_groups_context(trip, user):
 def trip_events_map(request, pk):
     """HTMX fragment: embedded Leaflet map for all trip events (trip-detail toggle)."""
     trip = get_object_or_404(
-        Trip.objects.prefetch_related(
-            Prefetch(
-                "days__events",
-                queryset=Event.objects.all().order_by("order", "pk"),
-            ),
-            "days__stay",
-        ),
-        pk=pk,
+        accessible_trips_qs(request.user).prefetch_related("days"), pk=pk
     )
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
     days_with_events, unassigned_events = _build_map_events_context(trip)
     trip_map_data = build_trip_map_data(days_with_events, unassigned_events)
     return TemplateResponse(
@@ -284,17 +275,29 @@ def trip_events_map(request, pk):
 def trip_events_list(request, pk):
     """HTMX fragment: days list for trip-detail events section (map→list toggle)."""
     trip = get_object_or_404(
-        Trip.objects.prefetch_related(
+        accessible_trips_qs(request.user)
+        .prefetch_related(
             Prefetch(
                 "days__events",
-                queryset=Event.objects.all().order_by("order", "pk"),
+                queryset=Event.objects.select_related("experience", "meal").order_by(
+                    "order", "pk"
+                ),
             ),
-            "days__stay",
-        ),
+            Prefetch(
+                "days__stay",
+                queryset=Stay.objects.select_related("author"),
+            ),
+            "days__plan_stops",
+            Prefetch(
+                "main_transfers",
+                queryset=MainTransfer.objects.select_related(
+                    "connection__event", "connection__stay"
+                ),
+            ),
+        )
+        .select_related("author__profile"),
         pk=pk,
     )
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
     context = _build_day_groups_context(trip, request.user)
     context["trip"] = trip
     return TemplateResponse(
@@ -419,9 +422,7 @@ def select_day_for_event(request, pk, category):
     """HTMX: step-1 modal – choose a day before creating an experience or meal from map view."""
     if category not in ("experience", "meal"):
         raise Http404
-    trip = get_object_or_404(Trip, pk=pk)
-    if not editable_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
+    trip = get_object_or_404(editable_trips_qs(request.user), pk=pk)
     days = trip.days.order_by("date")
     return TemplateResponse(
         request,
@@ -554,9 +555,7 @@ def _stage_location_bias(
 @require_http_methods(["POST"])
 def map_search(request, pk):
     """HTMX endpoint: search Google Places and return results partial."""
-    trip = get_object_or_404(Trip, pk=pk)
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
+    trip = get_object_or_404(accessible_trips_qs(request.user), pk=pk)
 
     query = request.POST.get("query", "").strip()
     stage_destination = request.POST.get("stage_destination", "").strip()
@@ -584,9 +583,7 @@ def map_search(request, pk):
 
 def _map_add_event(request, pk, category):
     """Shared logic: create an Event from Google Places data and return events panel."""
-    trip = get_object_or_404(Trip, pk=pk)
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
+    trip = get_object_or_404(accessible_trips_qs(request.user), pk=pk)
 
     name = request.POST.get("name", "").strip()
     address = request.POST.get("address", "").strip()
@@ -639,9 +636,7 @@ def map_add_meal(request, pk):
 @require_http_methods(["POST"])
 def map_add_stay(request, pk):
     """HTMX: create a Stay (unassigned) from map search result."""
-    trip = get_object_or_404(Trip, pk=pk)
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
+    trip = get_object_or_404(accessible_trips_qs(request.user), pk=pk)
 
     name = request.POST.get("name", "").strip()
     address = request.POST.get("address", "").strip()

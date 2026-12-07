@@ -79,9 +79,13 @@ def export_trip_ical(request, calendar_token):
                 event.add("description", mt.notes)
             cal.add_component(event)
 
+    days = list(trip.days.select_related("stay").prefetch_related("events"))
+
     # 2. Add Stays
     stays_dict = {}
-    for day in trip.days.filter(stay__isnull=False).select_related("stay"):
+    for day in days:
+        if not day.stay:
+            continue
         stay = day.stay
         if stay.id not in stays_dict:
             stays_dict[stay.id] = {"stay": stay, "days": []}
@@ -116,7 +120,7 @@ def export_trip_ical(request, calendar_token):
         cal.add_component(event)
 
     # 3. Add Events
-    for day in trip.days.prefetch_related("events"):
+    for day in days:
         for ev in day.events.all():
             if ev.start_time:
                 dt_start = datetime.datetime.combine(day.date, ev.start_time)
