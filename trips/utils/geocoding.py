@@ -147,7 +147,8 @@ def geocode_city(query):
     if not query:
         return []
 
-    cache_key = f"geocode_city_{query.strip().lower()}"
+    normalized_city = query.strip().lower()
+    cache_key = f"geocode_city_{hashlib.md5(normalized_city.encode(), usedforsecurity=False).hexdigest()}"
     cached = cache.get(cache_key)
     if cached is not None:
         return cached

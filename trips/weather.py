@@ -99,7 +99,7 @@ def get_coordinates_for_day(day):
     return None
 
 
-def fetch_raw_weather(latitude, longitude, forecast_days=FORECAST_DAYS):
+def fetch_raw_weather(latitude, longitude, forecast_days=FORECAST_DAYS, client=None):
     """
     Fetch raw weather forecast from Open-Meteo API.
 
@@ -112,7 +112,10 @@ def fetch_raw_weather(latitude, longitude, forecast_days=FORECAST_DAYS):
         "timezone": "auto",
         "forecast_days": forecast_days,
     }
-    response = httpx.get(OPEN_METEO_URL, params=params, timeout=10)
+    if client is not None:
+        response = client.get(OPEN_METEO_URL, params=params, timeout=10)
+    else:
+        response = httpx.get(OPEN_METEO_URL, params=params, timeout=10)
     response.raise_for_status()
     return response.json()
 
@@ -148,5 +151,45 @@ def fetch_weather_for_day(day):
 
 def fetch_weather_for_trip(trip):
     """Fetch and cache weather for all days of a trip."""
-    for day in trip.days.all():
-        fetch_weather_for_day(day)
+    from trips.models import Day
+
+    days = list(trip.days.select_related("stay").prefetch_related("events").all())
+    if not days:
+        return
+
+    raw_by_coords: dict[tuple[float, float], dict | None] = {}
+    days_to_update = []
+    now = timezone.now()
+
+    with httpx.Client(timeout=10) as client:
+        for day in days:
+            coords = get_coordinates_for_day(day)
+            if coords is None:
+                logger.debug("No coordinates for day %s, skipping weather fetch", day)
+                continue
+
+            if coords not in raw_by_coords:
+                lat, lon = coords
+                try:
+                    raw_by_coords[coords] = fetch_raw_weather(lat, lon, client=client)
+                except Exception as exc:
+                    logger.warning("Weather fetch failed for day %s: %s", day, exc)
+                    raw_by_coords[coords] = None
+
+            raw = raw_by_coords[coords]
+            if raw is None:
+                continue
+
+            weather = parse_weather_response(raw, day.date)
+            if weather is None:
+                logger.debug(
+                    "Date %s not in Open-Meteo response for day %s", day.date, day
+                )
+                continue
+
+            day.weather_data = weather
+            day.weather_fetched_at = now
+            days_to_update.append(day)
+
+    if days_to_update:
+        Day.objects.bulk_update(days_to_update, ["weather_data", "weather_fetched_at"])

@@ -410,9 +410,6 @@ def generate_suggestions(
             "No AI credentials configured", kind=AISuggestionError.CONFIG
         )
 
-    context = build_trip_context(trip, language=language, stage=stage)
-    if stage:
-        _apply_stage(context, trip, stage)
     preferences = merge_preferences(
         SuggestionPreferences.objects.filter(user=user).first(), overrides
     )
@@ -427,6 +424,10 @@ def generate_suggestions(
     # About to hit the provider for real: enforce the daily caps before spending
     # the (possibly shared) provider quota.
     _enforce_generation_quota(user, trip)
+
+    context = build_trip_context(trip, language=language, stage=stage)
+    if stage:
+        _apply_stage(context, trip, stage)
 
     provider = get_provider(credentials.provider, credentials.api_key_encrypted)
     # Over-request so grounding rejections still leave enough to hit the target.
