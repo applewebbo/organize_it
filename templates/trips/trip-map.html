@@ -4,6 +4,10 @@
     {{ trip.title }} — {% translate 'Map' %}
 {% endblock page_title %}
 
+{% block extra_head %}
+    {% include 'includes/leaflet-head.html' %}
+{% endblock extra_head %}
+
 {% block sidebar_actions %}
     <a href="{% url 'trips:trip-detail' trip.pk %}"
        class="btn btn-sm btn-ghost justify-start font-normal"

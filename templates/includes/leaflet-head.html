@@ -1,0 +1,11 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/leaflet.css' %}" />
+<link rel="stylesheet" href="{% static 'css/MarkerCluster.Default.css' %}" />
+<script type="importmap">
+    {
+        "imports": {
+            "leaflet": "{% static 'js/leaflet.js' %}",
+            "leaflet.markercluster": "{% static 'js/leaflet.markercluster.js' %}"
+        }
+    }
+</script>

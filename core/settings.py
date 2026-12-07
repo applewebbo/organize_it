@@ -69,7 +69,6 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.google",
     "crispy_tailwind",
     "crispy_forms",
-    "django_browser_reload",
     "django_cotton.apps.SimpleAppConfig",
     "django_extensions",
     "django_htmx",
@@ -98,7 +97,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
-    "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
 
 ROOT_URLCONF = "core.urls"
@@ -130,7 +128,6 @@ TEMPLATES = [
             "builtins": [
                 "django_cotton.templatetags.cotton",
             ],
-            "debug": True,
         },
     },
 ]
@@ -630,9 +627,11 @@ if ENVIRONMENT == "dev":
         }
     }
     INSTALLED_APPS += [
+        "django_browser_reload",
         "django_watchfiles",
         "django_crawl",
     ]
+    MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
 
     # django-devbar: insert middleware right after SecurityMiddleware
     _security_idx = MIDDLEWARE.index("django.middleware.security.SecurityMiddleware")
@@ -727,6 +726,7 @@ elif ENVIRONMENT == "prod":
             },
         }
     }
+    SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 
 # TESTING SPECIFIC SETTINGS
 elif ENVIRONMENT == "test":

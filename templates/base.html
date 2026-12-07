@@ -11,16 +11,6 @@
                 Organize it!
             {% endblock page_title %}
         </title>
-        <link rel="stylesheet" href="{% static 'css/leaflet.css' %}" />
-        <link rel="stylesheet" href="{% static 'css/MarkerCluster.Default.css' %}" />
-        <script type="importmap">
-            {
-                "imports": {
-                    "leaflet": "{% static 'js/leaflet.js' %}",
-                    "leaflet.markercluster": "{% static 'js/leaflet.markercluster.js' %}"
-                }
-            }
-        </script>
         {% block extra_head %}
         {% endblock extra_head %}
         <!-- PWA -->
@@ -71,15 +61,12 @@
         <div id="messages" class="z-3">{% include 'includes/messages.html' %}</div>
         <!-- Htmx (served by django-htmx, includes the debug script in DEBUG mode) -->
         {% htmx_script version=4 %}
-        <!-- SortableJS -->
-        <script src="{% static 'js/sortable.js' %}" defer></script>
         <!-- Main.js must load before Alpine to register alpine:init listener -->
         <script src="{% static 'js/main.js' %}" defer></script>
         <!-- Alpine.js -->
         <script src="{% static 'js/alpine-collapse.min.js' %}" defer></script>
         <script src="{% static 'js/alpine-focus.min.js' %}" defer></script>
         <script src="{% static 'js/alpine.min.js' %}" defer></script>
-        <script type="module" src="{% static 'js/embed-map.js' %}"></script>
         {% block script %}
         {% endblock script %}
     </body>
