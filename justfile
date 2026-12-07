@@ -1,5 +1,8 @@
 set dotenv-load
 
+# Use taskpolicy -b on macOS (unless DISABLE_TASKPOLICY is set); plain nice on Linux.
+_taskpolicy := if env("DISABLE_TASKPOLICY", "") != "" { "" } else if os() == "macos" { "taskpolicy -b" } else { "" }
+
 # List all available commands.
 default:
     @just --list
@@ -207,12 +210,12 @@ test *args:
 # the Apple-silicon efficiency-core count so the run stays fast while the P-cores stay idle.
 [group('utility')]
 ftest *args:
-    taskpolicy -b nice -n 10 env ENVIRONMENT=test uv run pytest -n ${TEST_WORKERS:-4} --reuse-db --dist loadscope --exitfirst {{ args }}
+    {{ _taskpolicy }} nice -n 10 env ENVIRONMENT=test uv run pytest -n ${TEST_WORKERS:-4} --reuse-db --dist loadscope --exitfirst {{ args }}
 
 # Run fast tests with coverage report (must reach 100%)
 [group('utility')]
 cov *args:
-    taskpolicy -b nice -n 10 env ENVIRONMENT=test uv run pytest -n ${TEST_WORKERS:-4} --reuse-db --dist loadscope --exitfirst --cov=. --cov-report html:htmlcov --cov-report term:skip-covered --cov-fail-under 100 {{ args }}
+    {{ _taskpolicy }} nice -n 10 env ENVIRONMENT=test uv run pytest -n ${TEST_WORKERS:-4} --reuse-db --dist loadscope --exitfirst --cov=. --cov-report html:htmlcov --cov-report term:skip-covered --cov-fail-under 100 {{ args }}
 
 # Show coverage for a specific test file against a source module (no threshold)
 # Usage: just fcov tests/trips/test_views_map.py trips/views/maps.py
