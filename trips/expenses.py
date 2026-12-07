@@ -144,35 +144,6 @@ def settle(wallet_nets):
     return settlements
 
 
-def _load_participants(trip):
-    descriptors = []
-    for participant in trip.expense_participants.select_related("family_unit").all():
-        descriptors.append(
-            Participant(
-                id=participant.pk,
-                is_child=participant.is_child,
-                unit_id=participant.family_unit_id,
-            )
-        )
-    return descriptors
-
-
-def _load_expenses(trip):
-    inputs = []
-    for expense in trip.expenses.prefetch_related("shares").all():
-        sharer_ids = tuple(share.participant_id for share in expense.shares.all())
-        if not sharer_ids:
-            continue
-        inputs.append(
-            ExpenseInput(
-                amount=expense.amount,
-                payer_id=expense.payer_id,
-                sharer_ids=sharer_ids,
-            )
-        )
-    return inputs
-
-
 def trip_total(trip) -> Decimal:
     return trip.expenses.aggregate(total=Sum("amount"))["total"] or ZERO
 
@@ -194,8 +165,41 @@ def build_expense_summary(trip):
     """Assemble the full context used by the expenses card and detail modal."""
     participants = list(trip.expense_participants.select_related("family_unit").all())
     by_id = {p.pk: p for p in participants}
-    descriptors = _load_participants(trip)
-    expenses = _load_expenses(trip)
+    descriptors = [
+        Participant(
+            id=p.pk,
+            is_child=p.is_child,
+            unit_id=p.family_unit_id,
+        )
+        for p in participants
+    ]
+
+    all_expenses = list(trip.expenses.prefetch_related("shares").all())
+    expenses = []
+    total = ZERO
+    totals_map: dict = {}
+    for expense in all_expenses:
+        total += expense.amount
+        totals_map[expense.date] = totals_map.get(expense.date, ZERO) + expense.amount
+        sharer_ids = tuple(share.participant_id for share in expense.shares.all())
+        if sharer_ids:
+            expenses.append(
+                ExpenseInput(
+                    amount=expense.amount,
+                    payer_id=expense.payer_id,
+                    sharer_ids=sharer_ids,
+                )
+            )
+
+    day_numbers = {day.date: day.number for day in trip.days.all()}
+    by_day = [
+        {
+            "date": exp_date,
+            "day_number": day_numbers.get(exp_date),
+            "total": day_total,
+        }
+        for exp_date, day_total in sorted(totals_map.items())
+    ]
 
     balances, warning_ids = compute_balances(descriptors, expenses)
     wallets = aggregate_wallet_balances(descriptors, balances)
@@ -231,11 +235,11 @@ def build_expense_summary(trip):
 
     return {
         "currency": trip.expense_currency,
-        "total": trip_total(trip),
+        "total": total,
         "settlements": settlement_rows,
         "balances": balance_rows,
         "warnings": [by_id[pid] for pid in warning_ids],
-        "by_day": totals_by_day(trip),
+        "by_day": by_day,
         "nets_by_participant": balances,
     }
 

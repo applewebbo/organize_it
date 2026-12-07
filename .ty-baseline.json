@@ -415,24 +415,6 @@
     ],
     "trips/utils/queries.py": [
       {
-        "rule": "missing-attribute",
-        "startColumn": 26,
-        "endColumn": 45,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 20,
-        "endColumn": 34,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 26,
-        "endColumn": 48,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-union-attribute",
         "startColumn": 17,
         "endColumn": 45,
@@ -634,8 +616,8 @@
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 15,
-        "endColumn": 24,
+        "startColumn": 16,
+        "endColumn": 25,
         "lineCount": 1
       },
       {
@@ -715,12 +697,6 @@
         "startColumn": 49,
         "endColumn": 61,
         "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 15,
-        "endColumn": 24,
-        "lineCount": 1
       }
     ],
     "trips/views/maps.py": [
@@ -734,12 +710,6 @@
         "rule": "unknown-argument",
         "startColumn": 8,
         "endColumn": 53,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 11,
-        "endColumn": 20,
         "lineCount": 1
       },
       {
@@ -890,8 +860,8 @@
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 22,
-        "endColumn": 37,
+        "startColumn": 27,
+        "endColumn": 42,
         "lineCount": 1
       },
       {

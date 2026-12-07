@@ -39,7 +39,8 @@ def get_trip_stages(trip):
     Each stage: {"destination": str, "days": [Day, ...], "is_main": bool}
     Days with blank destination are treated as belonging to the main stage.
     """
-    days = list(trip.days.order_by("number"))
+    # Day.Meta.ordering is ["number"]; using .all() reuses prefetched days.
+    days = list(trip.days.all())
     main_dest = trip.destination
     groups = {}
     for day in days:

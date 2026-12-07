@@ -5,7 +5,7 @@ from io import BytesIO
 from django.contrib import messages
 from django.contrib.auth.decorators import login_not_required
 from django.db.models import Max, Min, Prefetch, Q
-from django.http import Http404, HttpResponse
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
@@ -160,17 +160,18 @@ def trip_detail(request, pk):
             "days__stay",
             queryset=Stay.objects.select_related("author"),
         ),
+        "days__plan_stops",
         Prefetch(
             "collaborations",
             queryset=TripCollaboration.objects.select_related("user__profile"),
         ),
-    ).select_related("author")
+    ).select_related("author__profile")
 
     trip = get_object_or_404(
         qs.filter(Q(author=request.user) | Q(collaborators=request.user)).distinct(),
         pk=pk,
     )
-    unpaired_events = trip.all_events.filter(day__isnull=True)
+    unpaired_events = list(trip.all_events.filter(day__isnull=True))
     stages = get_trip_stages(trip)
     grouped_unpaired_events = group_unpaired_events_by_stage(stages, unpaired_events)
 
@@ -519,9 +520,7 @@ def trip_image_status(request, pk):
     """HTMX polling endpoint: returns spinner fragment while Unsplash task is pending, image when ready."""
     from trips.utils import accessible_trips_qs
 
-    trip = get_object_or_404(Trip, pk=pk)
-    if not accessible_trips_qs(request.user).filter(pk=trip.pk).exists():
-        raise Http404
+    trip = get_object_or_404(accessible_trips_qs(request.user), pk=pk)
     return TemplateResponse(
         request,
         "trips/includes/trip-image-status-fragment.html",

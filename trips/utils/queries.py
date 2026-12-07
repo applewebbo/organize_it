@@ -2,7 +2,7 @@ from django.db.models import Max, Min, Prefetch, Q
 from django.shortcuts import get_object_or_404
 
 from accounts.models import get_profile
-from trips.models import Event, Stay, Trip
+from trips.models import Event, MainTransfer, Stay, Trip, TripCollaboration
 from trips.utils.stages import group_days_by_destination
 from trips.utils.transport import get_flight_origin_icao
 
@@ -34,6 +34,37 @@ def get_trip_for_editor_or_404(pk, user):
     return get_object_or_404(editable_trips_qs(user), pk=pk)
 
 
+def _fetch_featured_trip(trip_pk):
+    """Fetch a single Trip with all relations prefetched for the home page."""
+    return (
+        Trip.objects.prefetch_related(
+            Prefetch(
+                "days__events",
+                queryset=Event.objects.select_related("experience", "meal").order_by(
+                    "order", "pk"
+                ),
+            ),
+            Prefetch(
+                "days__stay",
+                queryset=Stay.objects.select_related("author"),
+            ),
+            "days__plan_stops",
+            Prefetch(
+                "main_transfers",
+                queryset=MainTransfer.objects.select_related(
+                    "connection__event", "connection__stay"
+                ),
+            ),
+            Prefetch(
+                "collaborations",
+                queryset=TripCollaboration.objects.select_related("user__profile"),
+            ),
+        )
+        .select_related("author__profile")
+        .get(pk=trip_pk)
+    )
+
+
 def get_trips(user):
     """Get the trips for the home page with favourite trip and latest/others"""
     profile = get_profile(user)
@@ -45,24 +76,8 @@ def get_trips(user):
 
     # If there's a favorite trip, fetch it with full prefetch for detail view
     if fav_trip:
-        fav_trip = (
-            Trip.objects.prefetch_related(
-                Prefetch(
-                    "days__events",
-                    queryset=Event.objects.select_related(
-                        "experience", "meal"
-                    ).order_by("order", "pk"),
-                ),
-                Prefetch(
-                    "days__stay",
-                    queryset=Stay.objects.select_related("author"),
-                ),
-                "main_transfers",
-            )
-            .select_related("author")
-            .get(pk=fav_trip.pk)
-        )
-        unpaired_events = fav_trip.all_events.filter(day__isnull=True)
+        fav_trip = _fetch_featured_trip(fav_trip.pk)
+        unpaired_events = list(fav_trip.all_events.filter(day__isnull=True))
     else:
         unpaired_events = None
 
@@ -86,7 +101,7 @@ def get_trips(user):
 
     # Determine "latest trip" with smart logic only if NO favorite
     latest_trip = None
-    if not fav_trip and base_qs.exists():
+    if not fav_trip:
         # Find the trip ID first without heavy prefetches
         # Priority: IN_PROGRESS > IMPENDING (by start_date) > others
         latest_trip = (
@@ -97,26 +112,10 @@ def get_trips(user):
             or base_qs.order_by("status", "start_date").first()
         )
 
+    if latest_trip:
         # Now fetch only the selected trip with all related data
-        latest_trip = (
-            Trip.objects.prefetch_related(
-                Prefetch(
-                    "days__events",
-                    queryset=Event.objects.select_related(
-                        "experience", "meal"
-                    ).order_by("order", "pk"),
-                ),
-                Prefetch(
-                    "days__stay",
-                    queryset=Stay.objects.select_related("author"),
-                ),
-                "main_transfers",
-            )
-            .select_related("author")
-            .get(pk=latest_trip.pk)
-        )
-
-        unpaired_events = latest_trip.all_events.filter(day__isnull=True)
+        latest_trip = _fetch_featured_trip(latest_trip.pk)
+        unpaired_events = list(latest_trip.all_events.filter(day__isnull=True))
         other_trips = base_qs.exclude(pk=latest_trip.pk).order_by(
             "status", "start_date"
         )
