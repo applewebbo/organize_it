@@ -6,9 +6,8 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
-from trips.expenses import build_expense_summary, ensure_expense_participants
+from trips.expenses import build_expense_summary
 from trips.models import (
-    Event,
     Expense,
     ExpenseParticipant,
     ExpenseShare,
@@ -214,9 +213,7 @@ def test_build_expense_summary_no_duplicate_queries(user_factory, trip_factory):
         q["sql"] for q in ctx if 'FROM "trips_expenseparticipant"' in q["sql"]
     ]
     assert len(participant_selects) == 1
-    expense_selects = [
-        q["sql"] for q in ctx if 'FROM "trips_expense"' in q["sql"]
-    ]
+    expense_selects = [q["sql"] for q in ctx if 'FROM "trips_expense"' in q["sql"]]
     # Only _load_expenses (plus shares prefetch) and totals_by_day; no extra Sum aggregate
     assert len(expense_selects) <= 2
 
