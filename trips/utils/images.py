@@ -40,7 +40,7 @@ def search_unsplash_photos(query, per_page=5, orientation="landscape"):
 
     # Check cache
     cached_result = cache.get(cache_key)
-    if cached_result:
+    if cached_result is not None:
         logger.info(f"Unsplash cache hit for query: {query}")
         return cached_result
 
@@ -167,7 +167,7 @@ def search_wikimedia_photos(query, per_page=5):
     cache_key = hashlib.md5(cache_data.encode(), usedforsecurity=False).hexdigest()
 
     cached_result = cache.get(cache_key)
-    if cached_result:
+    if cached_result is not None:
         logger.info(f"Wikimedia cache hit for query: {query}")
         return cached_result
 
