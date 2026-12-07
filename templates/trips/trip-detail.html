@@ -4,6 +4,10 @@
     {{ trip.title }}
 {% endblock page_title %}
 
+{% block extra_head %}
+    {% include 'includes/leaflet-head.html' %}
+{% endblock extra_head %}
+
 {% block sidebar_actions %}
     {% with collaborations=trip.collaborations.all %}
         {% if trip.status != 5 %}
@@ -176,4 +180,6 @@
 {% endblock content %}
 
 {% block script %}
+    <script src="{% static 'js/sortable.js' %}" defer></script>
+    <script type="module" src="{% static 'js/embed-map.js' %}"></script>
 {% endblock script %}

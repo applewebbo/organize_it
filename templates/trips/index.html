@@ -4,6 +4,12 @@
     Home Page
 {% endblock page_title %}
 
+{% block extra_head %}
+    {% if user.is_authenticated %}
+        {% include 'includes/leaflet-head.html' %}
+    {% endif %}
+{% endblock extra_head %}
+
 {% block sidebar_actions %}
     {% if user.is_authenticated %}
         {% if fav_trip or latest_trip %}
@@ -112,3 +118,10 @@
         {% include 'includes/anonymous-index.html' %}
     {% endif %}
 {% endblock content %}
+
+{% block script %}
+    {% if user.is_authenticated %}
+        <script src="{% static 'js/sortable.js' %}" defer></script>
+        <script type="module" src="{% static 'js/embed-map.js' %}"></script>
+    {% endif %}
+{% endblock script %}
