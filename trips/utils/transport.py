@@ -7,7 +7,9 @@ from trips.models import MainTransfer
 
 # Cache for CSV data (lazy loading)
 _AIRPORTS_CACHE = None
+_AIRPORTS_BY_IATA = None
 _STATIONS_CACHE = None
+_STATIONS_BY_ID = None
 
 
 def get_flight_origin_icao(transfer):
@@ -23,7 +25,7 @@ def load_airports():
     Load airports from CSV (with cache).
     Returns list of airport dicts with: iata_code, icao_code, name, city, latitude, longitude
     """
-    global _AIRPORTS_CACHE
+    global _AIRPORTS_CACHE, _AIRPORTS_BY_IATA
 
     if _AIRPORTS_CACHE is not None:
         return _AIRPORTS_CACHE
@@ -46,6 +48,9 @@ def load_airports():
             )
 
     _AIRPORTS_CACHE = airports
+    _AIRPORTS_BY_IATA = {
+        str(a["iata_code"]).upper(): a for a in airports if a.get("iata_code")
+    }
     return airports
 
 
@@ -54,7 +59,7 @@ def load_train_stations():
     Load train stations from CSV (with cache).
     Returns list of station dicts with: id, name, country, latitude, longitude
     """
-    global _STATIONS_CACHE
+    global _STATIONS_CACHE, _STATIONS_BY_ID
 
     if _STATIONS_CACHE is not None:
         return _STATIONS_CACHE
@@ -84,6 +89,7 @@ def load_train_stations():
                 continue
 
     _STATIONS_CACHE = stations
+    _STATIONS_BY_ID = {s["id"]: s for s in stations}
     return stations
 
 
@@ -152,11 +158,8 @@ def get_airport_by_iata(iata_code):
     Returns:
         Airport dict or None if not found
     """
-    airports = load_airports()
-    for airport in airports:
-        if airport["iata_code"].upper() == iata_code.upper():
-            return airport
-    return None
+    load_airports()
+    return (_AIRPORTS_BY_IATA or {}).get(iata_code.upper())
 
 
 def get_station_by_id(station_id):
@@ -169,8 +172,5 @@ def get_station_by_id(station_id):
     Returns:
         Station dict or None if not found
     """
-    stations = load_train_stations()
-    for station in stations:
-        if station["id"] == str(station_id):
-            return station
-    return None
+    load_train_stations()
+    return (_STATIONS_BY_ID or {}).get(str(station_id))

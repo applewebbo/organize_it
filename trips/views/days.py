@@ -136,12 +136,16 @@ def reorder_events(request, day_id):
     events = Event.objects.filter(day=day, pk__in=ordered_pks)
     pk_to_event = {e.pk: e for e in events}
 
-    with transaction.atomic():
-        for i, pk in enumerate(ordered_pks):
-            event = pk_to_event.get(int(pk))
-            if event:
-                event.order = i
-                event.save(update_fields=["order"])
+    to_update = []
+    for i, pk in enumerate(ordered_pks):
+        event = pk_to_event.get(int(pk))
+        if event:
+            event.order = i
+            to_update.append(event)
+
+    if to_update:
+        with transaction.atomic():
+            Event.objects.bulk_update(to_update, ["order"])
 
     return HttpResponse(status=204)
 

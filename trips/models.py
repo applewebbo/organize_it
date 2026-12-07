@@ -161,12 +161,16 @@ class Trip(models.Model):
 @receiver(pre_save, sender="trips.Trip")
 def capture_trip_old_destination(sender, instance, **kwargs):
     """Store old destination and geocode when destination changes."""
+    update_fields = kwargs.get("update_fields")
+    if update_fields is not None and "destination" not in update_fields:
+        return
+
     if instance.pk:
-        try:
-            old = Trip.objects.get(pk=instance.pk)
-            instance._old_destination = old.destination
-        except Trip.DoesNotExist:
-            instance._old_destination = None
+        instance._old_destination = (
+            Trip.objects.filter(pk=instance.pk)
+            .values_list("destination", flat=True)
+            .first()
+        )
     else:
         instance._old_destination = None
 
@@ -198,6 +202,7 @@ def update_trip_days(sender, instance, **kwargs):
 
     days_total = days_between(instance.start_date, instance.end_date) + 1
     desired_dates = [instance.start_date + timedelta(days=i) for i in range(days_total)]
+    desired_set = set(desired_dates)
 
     # Build a mapping of current days by date
     current_days_by_date = {day.date: day for day in instance.days.all()}
@@ -206,14 +211,16 @@ def update_trip_days(sender, instance, **kwargs):
     destination_changed = old_destination and old_destination != instance.destination
 
     # Delete days outside the new range
-    for day in instance.days.all():
-        if day.date not in desired_dates:
-            day.delete()
+    outside_pks = [
+        day.pk
+        for day_date, day in current_days_by_date.items()
+        if day_date not in desired_set
+    ]
+    if outside_pks:
+        Day.objects.filter(pk__in=outside_pks).delete()
 
-    # Get all days ordered by date (after deletion)
-    list(instance.days.order_by("date"))
-
-    # For each desired date, either update an existing day or create a new one
+    # For each desired date, either update an existing day or batch-create new ones
+    days_to_create = []
     for idx, day_date in enumerate(desired_dates):
         if day_date in current_days_by_date:
             day = current_days_by_date[day_date]
@@ -232,12 +239,17 @@ def update_trip_days(sender, instance, **kwargs):
             if update_fields:
                 day.save(update_fields=update_fields)
         else:
-            Day.objects.create(
-                trip=instance,
-                number=idx + 1,
-                date=day_date,
-                destination=instance.destination,
+            days_to_create.append(
+                Day(
+                    trip=instance,
+                    number=idx + 1,
+                    date=day_date,
+                    destination=instance.destination,
+                )
             )
+
+    if days_to_create:
+        Day.objects.bulk_create(days_to_create)
 
     # Trigger home transfer calculation for first and last day
     from django_q.tasks import async_task
@@ -301,15 +313,11 @@ class Stay(models.Model):
         only if the address has changed or coordinates are not set.
         Skips geocoding when explicit coordinates are already provided.
         """
-        old = type(self).objects.get(pk=self.pk) if self.pk else None
-        address_changed = old and old.address != self.address
         coords_missing = self.latitude is None or self.longitude is None
-        coords_provided = self.latitude is not None and self.longitude is not None
-        complete_address = self.address
-        if self.city:
-            complete_address = f"{self.address}, {self.city}"
-
-        if not coords_provided and (address_changed or coords_missing):
+        if coords_missing:
+            complete_address = (
+                f"{self.address}, {self.city}" if self.city else self.address
+            )
             g = geocoder.mapbox(
                 complete_address, access_token=settings.MAPBOX_ACCESS_TOKEN
             )
@@ -333,22 +341,6 @@ class Stay(models.Model):
         if self.latitude and self.longitude:
             return f"https://www.google.com/maps/dir/?api=1&destination={self.latitude},{self.longitude}"
         return None
-
-
-@receiver(post_save, sender=Stay)
-def update_stay_days(sender, instance, **kwargs):
-    """
-    When days are assigned to a stay, remove those days from any previous stays
-    """
-    # Get all days that are now assigned to this stay
-    related_days = instance.days.all()
-
-    # For each day, remove any other stay relationships
-    for day in related_days:
-        # Find other stays linked to this day (excluding the current stay)
-        Day.objects.filter(stay__isnull=False, pk=day.pk).exclude(stay=instance).update(
-            stay=None
-        )
 
 
 class MainTransfer(models.Model):
@@ -554,8 +546,17 @@ class Day(models.Model):
         ]
 
     def save(self, *args, **kwargs):
-        old = type(self).objects.get(pk=self.pk) if self.pk else None
-        destination_changed = old and old.destination != self.destination
+        update_fields = kwargs.get("update_fields")
+        destination_changed = False
+        if self.pk and (update_fields is None or "destination" in update_fields):
+            old_destination = (
+                Day.objects.filter(pk=self.pk)
+                .values_list("destination", flat=True)
+                .first()
+            )
+            destination_changed = (
+                old_destination is not None and old_destination != self.destination
+            )
 
         super().save(*args, **kwargs)
 
@@ -653,15 +654,11 @@ class Event(models.Model):
         only if the address has changed or coordinates are not set.
         Skips geocoding when explicit coordinates are already provided.
         """
-        old = type(self).objects.get(pk=self.pk) if self.pk else None
-        address_changed = old and old.address != self.address
         coords_missing = self.latitude is None or self.longitude is None
-        coords_provided = self.latitude is not None and self.longitude is not None
-        complete_address = self.address
-        if self.city:
-            complete_address = f"{self.address}, {self.city}"
-
-        if not coords_provided and (address_changed or coords_missing):
+        if coords_missing:
+            complete_address = (
+                f"{self.address}, {self.city}" if self.city else self.address
+            )
             g = geocoder.mapbox(
                 complete_address, access_token=settings.MAPBOX_ACCESS_TOKEN
             )

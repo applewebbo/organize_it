@@ -511,9 +511,7 @@ def _eligible_weather_recipients(trip):
     from allauth.account.models import EmailAddress
 
     candidates = [trip.author]
-    candidates.extend(
-        c.user for c in trip.collaborations.select_related("user__profile") if c.user
-    )
+    candidates.extend(c.user for c in trip.collaborations.all() if c.user)
     verified_user_ids = set(
         EmailAddress.objects.filter(
             user__in=[u.pk for u in candidates],
@@ -580,9 +578,7 @@ def _eligible_digest_recipients(trip):
     from allauth.account.models import EmailAddress
 
     candidates = [trip.author]
-    candidates.extend(
-        c.user for c in trip.collaborations.select_related("user__profile") if c.user
-    )
+    candidates.extend(c.user for c in trip.collaborations.all() if c.user)
     verified_user_ids = set(
         EmailAddress.objects.filter(
             user__in=[u.pk for u in candidates], verified=True
@@ -605,16 +601,18 @@ def _get_digest_day_context(trip, today):
     Returns a dict with day, events, stay info and main transfers, or None
     if today's date is outside the trip date range.
     """
-    day = (
-        trip.days.prefetch_related("events", "stay")
-        .filter(date=today)
-        .select_related("stay")
-        .first()
-    )
-    if day is None:
+    days = list(trip.days.all())
+    day_ref = next((d for d in days if d.date == today), None)
+    if day_ref is None:
         return None
 
-    events = list(day.events.all().order_by("start_time", "order", "pk"))
+    day = (
+        Day.objects.select_related("stay").prefetch_related("events").get(pk=day_ref.pk)
+    )
+    events = sorted(
+        day.events.all(),
+        key=lambda e: (e.start_time is None, e.start_time or 0, e.order, e.pk),
+    )
 
     stay = day.stay
     check_in = False
@@ -622,26 +620,27 @@ def _get_digest_day_context(trip, today):
     stay_start_date = None
     stay_end_date = None
     if stay is not None:
-        stay_days = list(stay.days.order_by("number").values_list("date", flat=True))
+        stay_days = sorted(d.date for d in days if d.stay_id == stay.pk)
         if stay_days:
             check_in = stay_days[0] == today
             check_out = stay_days[-1] == today
             stay_start_date = stay_days[0]
             stay_end_date = stay_days[-1]
 
-    arrival = trip.main_transfers.filter(
-        direction=MainTransfer.Direction.ARRIVAL
-    ).first()
-    departure = trip.main_transfers.filter(
-        direction=MainTransfer.Direction.DEPARTURE
-    ).first()
+    transfers = list(trip.main_transfers.all())
+    arrival = next(
+        (t for t in transfers if t.direction == MainTransfer.Direction.ARRIVAL), None
+    )
+    departure = next(
+        (t for t in transfers if t.direction == MainTransfer.Direction.DEPARTURE), None
+    )
     main_transfers = []
     if arrival and trip.start_date == today:
         main_transfers.append(arrival)
     if departure and trip.end_date == today:
         main_transfers.append(departure)
 
-    total_days = trip.days.count()
+    total_days = len(days)
     return {
         "day": day,
         "events": events,

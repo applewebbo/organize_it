@@ -267,6 +267,10 @@ def recalculate_home_transfers(sender, instance, **kwargs):
     from trips.models import Trip
 
     old = getattr(instance, "_pre_save_instance", None)
+    if old is None and not (
+        instance.home_address_latitude and instance.home_address_longitude
+    ):
+        return
     coords_changed = old is None or (
         old.home_address_latitude != instance.home_address_latitude
         or old.home_address_longitude != instance.home_address_longitude
