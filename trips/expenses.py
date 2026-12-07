@@ -285,20 +285,31 @@ def ensure_expense_participants(trip) -> None:
         )
     }
 
+    to_create = []
+    to_update = []
     for collab in trip.collaborations.all():
         participant = existing_by_collab.get(collab.pk)
         name = collab.display_name
         if participant is None:
-            ExpenseParticipant.objects.create(
-                trip=trip,
-                collaboration=collab,
-                user=collab.user,
-                name_snapshot=name,
+            to_create.append(
+                ExpenseParticipant(
+                    trip=trip,
+                    collaboration=collab,
+                    user=collab.user,
+                    name_snapshot=name,
+                )
             )
         elif participant.name_snapshot != name or not participant.is_active:
             participant.name_snapshot = name
             participant.is_active = True
-            participant.save(update_fields=["name_snapshot", "is_active"])
+            to_update.append(participant)
+
+    if to_create:
+        ExpenseParticipant.objects.bulk_create(to_create)
+    if to_update:
+        ExpenseParticipant.objects.bulk_update(
+            to_update, ["name_snapshot", "is_active"]
+        )
 
     orphans = ExpenseParticipant.objects.filter(
         trip=trip, collaboration__isnull=True

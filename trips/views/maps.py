@@ -374,8 +374,7 @@ def delete_stage(request, trip_pk):
         if destination and destination != trip.destination:
             stage_days = trip.days.filter(destination=destination)
             affected_numbers = sorted(stage_days.values_list("number", flat=True))
-            for day in stage_days:
-                day.events.update(day=None)
+            Event.objects.filter(day__in=stage_days).update(day=None)
             # Reset coords and transfer data — no transfer exists anymore for these days
             stage_days.update(
                 destination=trip.destination,
