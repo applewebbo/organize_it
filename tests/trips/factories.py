@@ -1551,13 +1551,22 @@ class ExperienceFactory(factory.django.DjangoModelFactory):
         exclude = ("chosen_place",)
 
     class Params:
-        trip = factory.SubFactory(TripFactory)
         chosen_place = factory.LazyAttribute(
             lambda o: random.choice(PLACES[o.trip.destination]["attractions"])
         )
 
-    trip = factory.SelfAttribute("trip")
+    trip = None
     day = factory.LazyAttribute(lambda o: random.choice(o.trip.days.all()))
+
+    @classmethod
+    def _generate(cls, strategy, params):
+        if params.get("trip") is None:
+            if params.get("day") is not None:
+                params["trip"] = params["day"].trip
+            else:
+                params["trip"] = TripFactory()
+        return super()._generate(strategy, params)
+
     city = factory.LazyAttribute(lambda o: o.trip.destination)
     name = factory.LazyAttribute(lambda o: o.chosen_place["name"])
     address = factory.LazyAttribute(lambda o: o.chosen_place["address"])
@@ -1579,13 +1588,22 @@ class MealFactory(factory.django.DjangoModelFactory):
         exclude = ("chosen_place",)
 
     class Params:
-        trip = factory.SubFactory(TripFactory)
         chosen_place = factory.LazyAttribute(
             lambda o: random.choice(PLACES[o.trip.destination]["restaurants"])
         )
 
-    trip = factory.SelfAttribute("trip")
+    trip = None
     day = factory.LazyAttribute(lambda o: random.choice(o.trip.days.all()))
+
+    @classmethod
+    def _generate(cls, strategy, params):
+        if params.get("trip") is None:
+            if params.get("day") is not None:
+                params["trip"] = params["day"].trip
+            else:
+                params["trip"] = TripFactory()
+        return super()._generate(strategy, params)
+
     city = factory.LazyAttribute(lambda o: o.trip.destination)
     name = factory.LazyAttribute(lambda o: o.chosen_place["name"])
     address = factory.LazyAttribute(lambda o: o.chosen_place["address"])

@@ -1,3 +1,5 @@
+from typing import cast
+
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Field, Layout
 from django import forms
@@ -658,9 +660,9 @@ class MainTransferConnectionForm(forms.ModelForm):
         self.helper = FormHelper()
         self.helper.form_tag = False
 
-        self.fields[
-            "transport_mode"
-        ].choices = MainTransferConnection.TransportMode.choices
+        cast(
+            forms.ChoiceField, self.fields["transport_mode"]
+        ).choices = MainTransferConnection.TransportMode.choices
 
         self.helper.layout = Layout(
             Field("transport_mode", wrapper_class="col-span-full"),
@@ -689,9 +691,9 @@ class MainTransferConnectionEditForm(forms.ModelForm):
         self.helper = FormHelper()
         self.helper.form_tag = False
 
-        self.fields[
-            "transport_mode"
-        ].choices = MainTransferConnection.TransportMode.choices
+        cast(
+            forms.ChoiceField, self.fields["transport_mode"]
+        ).choices = MainTransferConnection.TransportMode.choices
 
         self.helper.layout = Layout(
             Field("transport_mode", wrapper_class="col-span-full"),

@@ -1,4 +1,5 @@
 import logging
+from datetime import timedelta
 
 from django.contrib import messages
 from django.contrib.auth import get_user_model
@@ -90,7 +91,7 @@ def search_user_by_email(request, trip_id):
 
     results = []
     for user in matching_users:
-        already_collab = user.id in existing_ids
+        already_collab = user.pk in existing_ids
         results.append(
             {
                 "user": user,
@@ -320,7 +321,7 @@ def invite_collaborator(request, trip_id):
         trip=trip,
         email=email,
         invited_by=request.user,
-        expires_at=timezone.now() + timezone.timedelta(days=7),
+        expires_at=timezone.now() + timedelta(days=7),
     )
 
     accept_url = request.build_absolute_uri(invitation.get_absolute_url())

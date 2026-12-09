@@ -557,6 +557,16 @@ class TestExperienceModel:
         assert experience.category == Event.Category.EXPERIENCE
         assert experience.type == Experience.Type.MUSEUM
 
+    def test_str_without_day(self, user_factory, trip_factory, experience_factory):
+        """Test Experience __str__ when unpaired (with trip or without trip)"""
+        user = user_factory()
+        trip = trip_factory(author=user, title="Unpaired Trip")
+        exp_with_trip = experience_factory(day=None, trip=trip, name="Museum")
+        assert str(exp_with_trip) == "Museum (Unpaired Trip)"
+
+        exp_without_trip = Experience(name="Orphan")
+        assert str(exp_without_trip) == "Orphan"
+
 
 class TestMealModel:
     def test_factory(self, user_factory, trip_factory, meal_factory):
@@ -569,6 +579,13 @@ class TestMealModel:
         assert experience.day.trip == trip
         assert experience.category == Event.Category.MEAL
         assert experience.type == Meal.Type.LUNCH
+
+    def test_str_without_day(self, user_factory, trip_factory, meal_factory):
+        """Test Meal __str__ when unpaired"""
+        user = user_factory()
+        trip = trip_factory(author=user, title="Unpaired Trip")
+        meal = meal_factory(day=None, trip=trip, name="Trattoria")
+        assert str(meal) == "Trattoria (Unpaired Trip)"
 
 
 class TestStayModel:

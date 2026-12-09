@@ -55,13 +55,21 @@ def export_trip_ical(request, calendar_token):
     for mt in trip.main_transfers.all():
         if mt.start_time and mt.end_time:
             if mt.direction == MainTransfer.Direction.ARRIVAL and trip.start_date:
-                dt_start = datetime.datetime.combine(trip.start_date, mt.start_time)
-                dt_end = datetime.datetime.combine(trip.start_date, mt.end_time)
+                dt_start = datetime.datetime.combine(
+                    trip.start_date, mt.start_time, tzinfo=None
+                )
+                dt_end = datetime.datetime.combine(
+                    trip.start_date, mt.end_time, tzinfo=None
+                )
                 if dt_end < dt_start:
                     dt_end += datetime.timedelta(days=1)
             elif mt.direction == MainTransfer.Direction.DEPARTURE and trip.end_date:
-                dt_start = datetime.datetime.combine(trip.end_date, mt.start_time)
-                dt_end = datetime.datetime.combine(trip.end_date, mt.end_time)
+                dt_start = datetime.datetime.combine(
+                    trip.end_date, mt.start_time, tzinfo=None
+                )
+                dt_end = datetime.datetime.combine(
+                    trip.end_date, mt.end_time, tzinfo=None
+                )
                 if dt_end < dt_start:
                     dt_end += datetime.timedelta(days=1)
             else:

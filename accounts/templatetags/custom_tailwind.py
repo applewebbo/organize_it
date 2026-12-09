@@ -3,6 +3,7 @@
 # to meet requirements of Tailwind
 
 import re
+from typing import Any, cast
 
 from crispy_forms.utils import TEMPLATE_PACK, get_template_pack
 from crispy_tailwind.tailwind import CSSContainer
@@ -245,6 +246,7 @@ def crispy_addon(field, append="", prepend="", form_show_labels=True):
         if not prepend and not append:
             raise TypeError("Expected a prepend and/or append argument")
 
-        context = context.flatten()
+        flat_context = cast(dict[str, Any], context.flatten())
+        return template.render(flat_context)
 
-    return template.render(context)
+    return ""

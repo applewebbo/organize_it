@@ -22,7 +22,7 @@ class CustomUser(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-    objects = CustomUserManager()
+    objects = CustomUserManager()  # ty: ignore[invalid-assignment]
 
     def __str__(self):
         return self.email

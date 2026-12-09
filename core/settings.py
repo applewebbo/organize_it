@@ -38,7 +38,7 @@ env = environ.Env(
 
 SECRET_KEY = env("SECRET_KEY")
 ENVIRONMENT = env("ENVIRONMENT", default="prod")
-APP_VERSION = "2026.12.2"
+APP_VERSION = "2027.1"
 
 DEBUG = env.bool("DEBUG")
 
@@ -479,6 +479,7 @@ MAPBOX_ACCESS_TOKEN = env("MAPBOX_ACCESS_TOKEN")
 
 TAILWIND_CLI_SRC_CSS = "src/source.css"
 TAILWIND_CLI_USE_DAISY_UI = True
+TAILWIND_CLI_DAISY_UI_SOURCE = "plugin"
 
 # I18N
 LANGUAGES = (

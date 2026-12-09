@@ -289,6 +289,9 @@ def check_trips_status():
         to_update = []
 
         for trip in trips:
+            if trip.start_date is None or trip.end_date is None:
+                continue
+
             original_status = trip.status
 
             if trip.end_date < today:

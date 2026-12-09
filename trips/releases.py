@@ -10,6 +10,16 @@ from datetime import date
 
 RELEASES: list[dict] = [
     {
+        "version": "2027.1",
+        "date": date(2026, 12, 9),
+        "notes": [
+            "Nuova ricerca globale per trovare rapidamente viaggi, tappe, eventi e alloggi in tutto il sito.",
+            "Mappe dei viaggi completamente rinnovate, più veloci e interattive, con raggruppamento automatico dei punti di interesse e filtri migliorati.",
+            "Nuova barra laterale su computer e layout rinnovato per lista viaggi, itinerario, impostazioni e notifiche.",
+            "Ricerca delle immagini di copertina più ricca e rapida, bozze persistenti per la pianificazione AI dei giorni e miglioramenti generali alle prestazioni.",
+        ],
+    },
+    {
         "version": "2026.12.2",
         "date": date(2026, 10, 18),
         "notes": [

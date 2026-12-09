@@ -674,6 +674,13 @@ class Event(models.Model):
     def __str__(self) -> str:
         return self.name
 
+    def _format_str(self) -> str:
+        if self.day:
+            return f"{self.name} ({self.day.trip.title} - Day {self.day.number})"
+        if self.trip_id:
+            return f"{self.name} ({self.trip.title})"
+        return self.name
+
     @property
     def google_maps_directions_url(self):
         """Google Maps directions URL from current location to this event's address."""
@@ -853,7 +860,7 @@ class Experience(Event):
     type = models.IntegerField(choices=Type.choices, default=Type.MUSEUM)
 
     def __str__(self) -> str:
-        return f"{self.name} ({self.day.trip.title} - Day {self.day.number})"
+        return self._format_str()
 
     def save(self, *args, **kwargs):
         """autosave category for experience"""
@@ -872,7 +879,7 @@ class Meal(Event):
     type = models.IntegerField(choices=Type.choices, default=Type.UNDEFINED)
 
     def __str__(self) -> str:
-        return f"{self.name} ({self.day.trip.title} - Day {self.day.number})"
+        return self._format_str()
 
     def save(self, *args, **kwargs):
         """autosave category for meal"""
@@ -1166,7 +1173,7 @@ class FamilyUnit(models.Model):
         first_adult = self.members.filter(is_child=False).first()
         if first_adult:
             return _("Family of %(name)s") % {"name": first_adult.display_name}
-        return _("Family unit")
+        return str(_("Family unit"))
 
 
 class ExpenseParticipant(models.Model):

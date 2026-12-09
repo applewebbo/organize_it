@@ -82,6 +82,11 @@ class TestProfileUpdateForm:
         fav_trip_queryset = form.fields["fav_trip"].queryset
         assert archived_trip not in fav_trip_queryset
 
+    def test_fav_trip_queryset_empty_without_user(self):
+        """Test that ProfileUpdateForm handles an unsaved Profile without a user"""
+        form = ProfileUpdateForm()
+        assert list(form.fields["fav_trip"].queryset) == []
+
 
 class TestProfileLanguageField:
     def test_language_field_in_form(self, user_factory):

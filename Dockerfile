@@ -65,7 +65,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 # pre-download Tailwind CSS CLI to avoid runtime download (~120MB) on startup
 # IMPORTANT: keep TAILWIND_VERSION aligned with django-tailwind-cli expected version
 # (the release skill verifies this on every release)
-ARG TAILWIND_VERSION=2.10.34
+ARG TAILWIND_VERSION=4.3.5
 RUN mkdir -p /app/.django_tailwind_cli \
   && ARCH="$(dpkg --print-architecture)" \
   && case "$ARCH" in \
@@ -73,12 +73,15 @@ RUN mkdir -p /app/.django_tailwind_cli \
        arm64)  TW_ARCH="arm64" ;; \
        *) echo "Unsupported arch: $ARCH" >&2; exit 1 ;; \
      esac \
-  && curl -fsSL "https://github.com/dobicinaitis/tailwind-cli-extra/releases/download/v${TAILWIND_VERSION}/tailwindcss-extra-linux-${TW_ARCH}" \
-     -o "/app/.django_tailwind_cli/tailwindcss-extra-linux-${TW_ARCH}-${TAILWIND_VERSION}" \
-  && chmod +x "/app/.django_tailwind_cli/tailwindcss-extra-linux-${TW_ARCH}-${TAILWIND_VERSION}"
+  && curl -fsSL "https://github.com/tailwindlabs/tailwindcss/releases/download/v${TAILWIND_VERSION}/tailwindcss-linux-${TW_ARCH}" \
+     -o "/app/.django_tailwind_cli/tailwindcss-linux-${TW_ARCH}-${TAILWIND_VERSION}" \
+  && chmod +x "/app/.django_tailwind_cli/tailwindcss-linux-${TW_ARCH}-${TAILWIND_VERSION}"
 
 # copy project
 COPY . /app
+
+# pre-download daisyUI plugin bundle for Tailwind CSS CLI
+RUN ENVIRONMENT=dev SECRET_KEY=build-placeholder uv run python manage.py tailwind download_cli
 
 # create logs directory
 RUN mkdir -p /app/logs

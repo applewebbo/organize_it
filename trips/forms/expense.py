@@ -1,3 +1,5 @@
+from typing import cast
+
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Field, Layout
 from django import forms
@@ -61,8 +63,8 @@ class ExpenseForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.trip = trip
         self._build_party_choices(trip)
-        self.fields["payer"].choices = self._choices
-        self.fields["shared_with"].choices = self._choices
+        cast(forms.ChoiceField, self.fields["payer"]).choices = self._choices
+        cast(forms.ChoiceField, self.fields["shared_with"]).choices = self._choices
 
         if not self.is_bound:
             self._set_initial_payer(current_participant)

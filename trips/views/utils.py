@@ -7,7 +7,7 @@ from django.http import Http404, HttpResponse
 logger = logging.getLogger(__name__)
 
 
-@user_passes_test(lambda u: u.is_staff)
+@user_passes_test(lambda u: bool(getattr(u, "is_staff", False)))
 def view_log_file(request, filename):
     """
     View the log file for the application.

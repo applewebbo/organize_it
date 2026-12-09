@@ -1,3 +1,5 @@
+from typing import cast
+
 from allauth.account.forms import LoginForm
 from django import forms
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
@@ -42,15 +44,15 @@ class CustomLoginForm(LoginForm):
 
 
 class CustomUserCreationForm(UserCreationForm):
-    class Meta:
+    class Meta(UserCreationForm.Meta):
         model = CustomUser
         fields = ("email",)
 
 
 class CustomUserChangeForm(UserChangeForm):
-    class Meta:
+    class Meta(UserChangeForm.Meta):
         model = CustomUser
-        fields = ("email",)
+        fields = ("email",)  # ty: ignore[invalid-assignment]
 
 
 class ProfileUpdateForm(forms.ModelForm):
@@ -131,12 +133,16 @@ class ProfileUpdateForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["fav_trip"].queryset = (
-            Trip.objects.filter(
-                Q(author=self.instance.user) | Q(collaborators=self.instance.user)
+        fav_trip_field = cast(forms.ModelChoiceField, self.fields["fav_trip"])
+        if self.instance and self.instance.user_id:
+            fav_trip_field.queryset = (
+                Trip.objects.filter(
+                    Q(author=self.instance.user) | Q(collaborators=self.instance.user)
+                )
+                .exclude(status=Trip.Status.ARCHIVED)
+                .distinct()
             )
-            .exclude(status=Trip.Status.ARCHIVED)
-            .distinct()
-        )
+        else:
+            fav_trip_field.queryset = Trip.objects.none()
         self.fields["trip_sort_preference"].empty_label = None
         self.fields["default_map_view"].empty_label = None

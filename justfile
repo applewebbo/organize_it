@@ -158,7 +158,7 @@ fresh: clean install
 # Crawl the site for broken links / runtime errors (needs a populated dev DB)
 [group('development')]
 crawl *args:
-    ENVIRONMENT=dev uv run python manage.py crawl -v 2 {{ args }}
+    ENVIRONMENT=dev uv run python manage.py crawl -v 2 --exclude '^/admin/.*/change/' --exclude '^/admin/.*\?' {{ args }}
 
 # Create database migrations
 [group('development')]

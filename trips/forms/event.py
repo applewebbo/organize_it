@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from typing import cast
 
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import HTML, Div, Field, Fieldset, Layout
@@ -357,7 +358,7 @@ class MealForm(EventForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["type"].choices = Meal.Type.choices
+        cast(forms.ChoiceField, self.fields["type"]).choices = Meal.Type.choices
 
 
 class NoteForm(forms.ModelForm):
