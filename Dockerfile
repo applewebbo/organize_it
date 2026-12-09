@@ -81,7 +81,7 @@ RUN mkdir -p /app/.django_tailwind_cli \
 COPY . /app
 
 # pre-download daisyUI plugin bundle for Tailwind CSS CLI
-RUN ENVIRONMENT=dev SECRET_KEY=build-placeholder uv run python manage.py tailwind download_cli
+RUN ENVIRONMENT=dev SECRET_KEY=build-placeholder ALLOWED_HOSTS=localhost MAPBOX_ACCESS_TOKEN=build-placeholder uv run python manage.py tailwind download_cli
 
 # create logs directory
 RUN mkdir -p /app/logs
