@@ -154,3 +154,16 @@ def test_staff_dashboard_zero_profiles(client):
     assert response.context["ai_total_profiles"] == 0
     assert response.context["ai_enabled_count"] == 0
     assert response.context["ai_adoption_rate"] == 0.0
+
+
+def test_admin_sidebar_collapsible_groups_use_local_storage(client):
+    superuser = UserFactory(is_staff=True, is_superuser=True, is_active=True)
+    client.force_login(superuser)
+
+    response = client.get(reverse("admin:index"))
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "$persist" not in html
+    assert "localStorage.getItem('navigationOpen-" in html
+    assert "localStorage.setItem('navigationOpen-" in html
