@@ -1,5 +1,5 @@
 # pull official base image
-FROM python:3.14-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 # set work directory
 WORKDIR /usr/src/app

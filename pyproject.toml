@@ -71,7 +71,7 @@ dependencies = [
 description = "Help you organize your trips and travel plans."
 name = "organize_it"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 version = "2027.1"
 
 [tool.bandit]
@@ -107,7 +107,7 @@ testpaths = ["tests"]
 xfail_strict = true
 
 [tool.ruff]
-target-version = "py314"
+target-version = "py315"
 
 [tool.ruff.lint]
 ignore = ["E501", "E741", "F405"]
