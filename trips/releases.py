@@ -10,6 +10,14 @@ from datetime import date
 
 RELEASES: list[dict] = [
     {
+        "version": "2027.1.1",
+        "date": date(2026, 12, 17),
+        "notes": [
+            "Risolto un problema nell'area di amministrazione che impediva di aprire e chiudere correttamente i gruppi del menu laterale.",
+            "Aggiornato l'ambiente di esecuzione dell'applicazione a Python 3.15 per migliorare affidabilità e prestazioni.",
+        ],
+    },
+    {
         "version": "2027.1",
         "date": date(2026, 12, 9),
         "notes": [

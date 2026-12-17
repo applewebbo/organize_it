@@ -38,7 +38,7 @@ env = environ.Env(
 
 SECRET_KEY = env("SECRET_KEY")
 ENVIRONMENT = env("ENVIRONMENT", default="prod")
-APP_VERSION = "2027.1"
+APP_VERSION = "2027.1.1"
 
 DEBUG = env.bool("DEBUG")
 
