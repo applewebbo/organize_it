@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Albert Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
   --color-tr-blue-50: oklch(96.72% 0.022 221.81);
   --color-tr-blue-100: oklch(93.62% 0.043 222.71);
   --color-tr-blue-200: oklch(87.48% 0.083 224.91);
@@ -68,7 +70,39 @@
 @plugin "../.django_tailwind_cli/daisyui-theme.mjs" {
   name: "light";
   default: true;
-  --radius-field: 0.35rem;
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F1F5F9;
+  --color-base-300: #E3EBF3;
+  --color-base-content: #131B24;
+  --color-primary: #184775;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #184775;
+  --color-secondary-content: #FFFFFF;
+  --color-accent: #9B3A10;
+  --color-accent-content: #FFFFFF;
+  --color-neutral: #131B24;
+  --color-neutral-content: #F1F5F9;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+}
+
+@plugin "../.django_tailwind_cli/daisyui-theme.mjs" {
+  name: "dark";
+  prefersdark: true;
+  --color-base-100: #171F27;
+  --color-base-200: #10151B;
+  --color-base-300: #202A35;
+  --color-base-content: #ECF1F6;
+  --color-primary: #6EB2F5;
+  --color-primary-content: #081726;
+  --color-secondary: #6EB2F5;
+  --color-secondary-content: #081726;
+  --color-accent: #F58D60;
+  --color-accent-content: #240E05;
+  --color-neutral: #202A35;
+  --color-neutral-content: #ECF1F6;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
 }
 
 .stay-in {

@@ -9,7 +9,7 @@ html {
 [x-cloak] { display: none !important; }
 
 /* Kalam (Google Fonts), bold 700 only, self-hosted like the Phosphor icons.
-   Used for the "Organizeit!" wordmark under the sidebar logo. */
+   Used for the "Organizeit!" wordmark. */
 @font-face {
   font-family: "Kalam";
   font-style: normal;
@@ -24,6 +24,106 @@ html {
   font-weight: 700;
   font-display: swap;
   src: url("/static/fonts/kalam/Kalam-Bold-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Lora (500, 600) — self-hosted display serif */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/lora/lora-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/lora/lora-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/fonts/lora/lora-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/fonts/lora/lora-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Albert Sans (400, 500, 600, 700) — self-hosted UI sans-serif */
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/fonts/albert-sans/albert-sans-latin-ext-700-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -358,4 +458,422 @@ select ~ .pointer-events-none {
 
 .leaflet-tooltip-bottom::before {
   border-bottom-color: var(--color-base-300);
+}
+
+/* ── Proposal 2 ("Maiolica & Mandarino") Design Tokens & App Shell ── */
+:root {
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Albert Sans", system-ui, -apple-system, sans-serif;
+  --bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface2: #E3EBF3;
+  --border: #CBD6E2;
+  --text: #131B24;
+  --muted: #485665;
+  --primary: #184775;
+  --primary-fg: #FFFFFF;
+  --primary-soft: #DCEAF7;
+  --accent: #9B3A10;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #FCECE4;
+  --radius-panel: 14px;
+  --radius-btn: 999px;
+  --radius-tag: 999px;
+}
+
+html[data-theme="dark"] {
+  --bg: #10151B;
+  --surface: #171F27;
+  --surface2: #202A35;
+  --border: #2F3D4C;
+  --text: #ECF1F6;
+  --muted: #A3B1C0;
+  --primary: #6EB2F5;
+  --primary-fg: #081726;
+  --primary-soft: #192D42;
+  --accent: #F58D60;
+  --accent-fg: #240E05;
+  --accent-soft: #382118;
+}
+
+body.oi-body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-lora {
+  font-family: var(--font-serif);
+}
+
+.oi-app-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.oi-app-root > * {
+  flex-shrink: 0;
+}
+.oi-app-root > main {
+  flex: 1 0 auto;
+}
+
+/* Desktop Top Capsule Dock */
+.p2-dock-wrap {
+  width: 100%;
+  max-width: 1420px;
+  margin-inline: auto;
+  padding: 1rem 1.35rem 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.p2-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem 0.2rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  transition: opacity 0.15s ease;
+}
+.p2-brand-pill:hover {
+  opacity: 0.85;
+}
+.p2-brand-pill img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.p2-brand-pill strong {
+  font-family: "Kalam", cursive;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.p2-pill-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px -12px rgba(15, 20, 28, 0.16);
+}
+.p2-dock-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.p2-dock-link:hover {
+  color: var(--text);
+  background: var(--surface2);
+}
+.p2-dock-link.is-active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.p2-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.p2-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+.p2-icon-circle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.p2-stage {
+  width: 100%;
+  max-width: 1420px;
+  margin-inline: auto;
+  padding: 0.85rem 1.35rem 2.75rem;
+}
+.p2-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 10px 26px -16px rgba(15, 20, 28, 0.14);
+}
+
+/* Wayfinding Medallions */
+.p2-token {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+.p2-token-sm {
+  width: 30px;
+  height: 30px;
+}
+.p2-token-lg {
+  width: 44px;
+  height: 44px;
+}
+.p2-token-exp {
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: color-mix(in oklab, var(--primary) 24%, transparent);
+}
+.p2-token-meal {
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 24%, transparent);
+}
+.p2-token-stay {
+  border-radius: 15px 15px 5px 5px;
+  background: var(--surface2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.p2-token-train {
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* Soft active pills for itinerary & filter bars */
+.p2-day-pills,
+.p2-kind-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.p2-day-pills .btn.is-active,
+.p2-kind-pills .btn.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+/* Mobile Chrome (Topbar & Sticky Bottom Nav) */
+.m-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.m-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+.m-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.m-brand span {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1;
+}
+.m-bottomnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 767px) {
+  .oi-app-root {
+    padding-bottom: 4.5rem;
+  }
+}
+.m-bottomnav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+}
+.m-bottomnav a.is-active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.m-bottomnav a.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Responsive Footer */
+.p2-footer-wrap {
+  width: 100%;
+  max-width: 1420px;
+  margin: 1.25rem auto 1rem;
+  padding-inline: 1.35rem;
+}
+.p2-footer {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 0.85rem 1.35rem;
+}
+.p2-footer-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+.p2-footer aside {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.p2-footer nav {
+  min-width: 0;
+  justify-self: end;
+}
+.p2-footer-tagline,
+.p2-footer-stack,
+.p2-footer-menu-title {
+  display: none;
+}
+.p2-footer-brand {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--text);
+  text-decoration: none;
+}
+.p2-footer-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem 1.15rem;
+  list-style: none;
+}
+@media (min-width: 701px) and (max-width: 1180px) {
+  .p2-footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto));
+    justify-items: start;
+    gap: 0.45rem 1.35rem;
+  }
+}
+.p2-footer-links a,
+.p2-footer-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 12.5px;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.p2-footer-links a i,
+.p2-footer-links button i {
+  color: var(--muted);
+}
+.p2-footer-links a:hover,
+.p2-footer-links button:hover {
+  color: var(--primary);
+}
+.p2-footer-menu-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 700px) {
+  .p2-footer-wrap {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    margin-bottom: 0;
+  }
+  .p2-footer {
+    border-radius: 0;
+    border-inline: none;
+    padding: 1.5rem 1.15rem;
+  }
+  .p2-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .p2-footer aside {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  .p2-footer nav {
+    justify-self: start;
+    width: 100%;
+  }
+  .p2-footer-tagline,
+  .p2-footer-stack,
+  .p2-footer-menu-title {
+    display: block;
+  }
+  .p2-footer-brand {
+    font-size: 1.4rem;
+  }
+  .p2-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    gap: 0.55rem 1.25rem;
+  }
+  .p2-footer-links a,
+  .p2-footer-links button {
+    font-size: 13.5px;
+  }
 }

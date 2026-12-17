@@ -27,33 +27,112 @@
         <!-- Phosphor Icons (self-hosted) -->
         <link rel="stylesheet" href="{% static 'icons/phosphor/bold/style.css' %}" />
     </head>
-    <body hx-headers:inherited='{"X-CSRFToken": "{{ csrf_token }}"}' class="body-pattern">
-        <!-- Navbar: below md only, replaced by the sidebar from md up -->
-        <section class="md:hidden">
+    <body hx-headers:inherited='{"X-CSRFToken": "{{ csrf_token }}"}' class="oi-body">
+        <div class="oi-app-root">
+            <!-- Mobile Topbar & Sticky Bottom Nav (< md) -->
             {% include 'includes/navbar.html' %}
-        </section>
-        <div class="md:flex">
-            <!-- Sidebar: md and up only -->
-            <aside class="bg-base-100/70 border-base-300 rounded-box sticky top-4 z-20 mb-4 ml-4 hidden h-[calc(100vh-2rem)] shrink-0 flex-col self-start border shadow backdrop-blur-sm transition-[width] duration-200 md:flex"
-                   x-data="sidebar()"
-                   :class="collapsed ? 'w-16' : 'w-56'">
-                {% include 'includes/sidebar-nav.html' %}
-                <div class="flex flex-col gap-3 px-2">
+            <!-- Desktop Capsule Dock (md+) -->
+            {% with url_name=request.resolver_match.url_name %}
+                <header class="p2-dock-wrap hidden md:flex">
+                    <a href="{% url 'trips:home' %}" class="p2-brand-pill">
+                        <img src="{% static 'img/logo.png' %}" alt="Organize It" />
+                        <strong>Organize It</strong>
+                    </a>
+                    {% if user.is_authenticated %}
+                        <nav class="p2-pill-dock" aria-label="{% translate 'Main navigation' %}">
+                            <a href="{% url 'trips:home' %}"
+                               class="p2-dock-link {% if url_name == 'home' %}is-active{% endif %}">
+                                <i class="ph-bold ph-house" aria-hidden="true"></i>
+                                <span>{% translate 'Home' %}</span>
+                            </a>
+                            <a href="{% url 'trips:trip-list' %}"
+                               class="p2-dock-link {% if url_name == 'trip-list' %}is-active{% endif %}">
+                                <i class="ph-bold ph-suitcase-rolling" aria-hidden="true"></i>
+                                <span>{% translate 'Trips' %} ({{ nav_trips_count }})</span>
+                            </a>
+                            <a href="{% url 'trips:global-search' %}"
+                               class="p2-dock-link {% if url_name == 'global-search' %}is-active{% endif %}">
+                                <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                                <span>{% translate 'Search' %}</span>
+                            </a>
+                            <a href="{% url 'accounts:profile' %}"
+                               class="p2-dock-link {% if url_name == 'profile' or url_name == 'settings' %}is-active{% endif %}">
+                                <i class="ph-bold ph-gear" aria-hidden="true"></i>
+                                <span>{% translate 'Settings' %}</span>
+                            </a>
+                            {% if user.is_staff %}
+                                <a href="{% url 'admin:index' %}" class="p2-dock-link">
+                                    <i class="ph-bold ph-shield-check" aria-hidden="true"></i>
+                                    <span>{% translate 'Admin' %}</span>
+                                </a>
+                            {% endif %}
+                        </nav>
+                    {% endif %}
+                    <div class="p2-dock-actions">
+                        {% if not user.is_authenticated or not use_system_theme %}
+                            {% include 'includes/theme-switcher.html' %}
+                        {% endif %}
+                        {% if user.is_authenticated %}
+                            <div class="dropdown dropdown-end">
+                                <button tabindex="0"
+                                        type="button"
+                                        class="btn btn-sm btn-ghost border-base-300 bg-base-100 gap-1.5 rounded-full border"
+                                        aria-label="{% translate 'Account menu' %}">
+                                    <i class="ph-bold ph-user-circle i-sm" aria-hidden="true"></i>
+                                    <span class="hidden max-w-[140px] truncate lg:inline">{{ user.email }}</span>
+                                    <i class="ph-bold ph-caret-down i-xs" aria-hidden="true"></i>
+                                </button>
+                                <div tabindex="0"
+                                     class="dropdown-content menu bg-base-100 border-base-300 rounded-box z-30 mt-2 w-60 border p-2 shadow-lg">
+                                    <div class="text-base-content/70 border-base-300 mb-1 truncate border-b px-3 py-2 text-xs">
+                                        {{ user.email }}
+                                    </div>
+                                    <div class="px-3 py-1.5">
+                                        {% include 'includes/language-chooser.html' %}
+                                    </div>
+                                    <ul>
+                                        <li>
+                                            <a href="{% url 'accounts:profile' %}">
+                                                <i class="ph-bold ph-gear" aria-hidden="true"></i>
+                                                {% translate 'Settings' %}
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <form action="{% url 'account_logout' %}" method="post" class="w-full">
+                                                {% csrf_token %}
+                                                <button type="submit" class="flex w-full items-center gap-2 text-left">
+                                                    <i class="ph-bold ph-sign-out" aria-hidden="true"></i>
+                                                    {% translate 'Logout' %}
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        {% else %}
+                            {% include 'includes/language-chooser.html' %}
+                            <a href="{% url 'account_login' %}" class="btn btn-sm btn-primary rounded-full">{% translate 'Login' %}</a>
+                        {% endif %}
+                        {% block nav_actions %}
+                        {% endblock nav_actions %}
+                    </div>
+                </header>
+            {% endwith %}
+            <!-- Transitional action slot for pages not yet migrated from sidebar_actions -->
+            <div class="mx-auto w-full max-w-[1420px] px-5 pt-2 empty:hidden"
+                 x-data="{ collapsed: false }">
+                <div class="flex flex-wrap items-center gap-2 empty:hidden">
                     {% block sidebar_actions %}
                     {% endblock sidebar_actions %}
                 </div>
-                <div class="flex-1"></div>
-                {% include 'includes/sidebar-footer.html' %}
-            </aside>
-            <div class="flex min-w-0 flex-1 flex-col">
-                <div class="mx-auto w-full max-w-7xl flex-1 p-2 pt-4 sm:p-4 md:pt-4 2xl:max-w-[1600px]">
-                    {% block content %}
-                    {% endblock content %}
-                </div>
-                <section>
-                    {% include 'includes/footer.html' %}
-                </section>
             </div>
+            <!-- Main Page Content -->
+            <main class="p2-stage">
+                {% block content %}
+                {% endblock content %}
+            </main>
+            <!-- Footer -->
+            {% include 'includes/footer.html' %}
         </div>
         <!-- Modal -->
         {% include 'includes/modal.html' %}

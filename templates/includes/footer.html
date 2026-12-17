@@ -1,92 +1,81 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
-<footer class="bg-base-200 border-base-300 md:rounded-box mt-6 border-t md:mx-4 md:mt-10 md:mb-4 md:max-w-7xl md:border md:shadow 2xl:mx-auto 2xl:max-w-[1600px]">
-    <div class="container mx-auto px-4 py-10">
-        <div class="mx-auto grid w-full max-w-4xl grid-cols-1 gap-10 sm:grid-cols-2">
-            <aside class="flex flex-col gap-6">
-                <div class="flex flex-col gap-0.5">
-                    <a href="{% url 'trips:home' %}" class="flex items-center">
-                        <span class="text-base-content/80 font-kalam text-2xl leading-none">ORGANIZEit!</span>
-                    </a>
-                    <p class="text-base-content/70 max-w-xs text-sm">{% translate 'Organize your next trip, on your own or with others.' %}</p>
+<div class="p2-footer-wrap">
+    <footer class="p2-footer">
+        <div class="p2-footer-grid">
+            <aside>
+                <div>
+                    <a href="{% url 'trips:home' %}" class="p2-footer-brand">ORGANIZEit!</a>
+                    <p class="p2-footer-tagline text-base-content/70 mt-1 text-sm">
+                        {% translate 'Organize your next trip, on your own or with others.' %}
+                    </p>
                 </div>
-                <div class="flex flex-col gap-1">
-                    <p class="text-base-content/60 text-sm">
+                <div>
+                    <p class="p2-footer-stack text-base-content/60 text-sm">
                         <i class="ph-bold ph-stack" aria-hidden="true"></i>
                         {% translate 'Built with Django, HTMX & TailwindCSS.' %}
                     </p>
-                    <p class="text-base-content/50 text-xs">
-                        {% translate '© 2026 WEBBOgrafico' %}&nbsp;-&nbsp;<a href="{% url 'trips:releases' %}"
+                    <p class="text-base-content/60 text-xs">
+                        {% translate '© 2026 WEBBOgrafico' %}&nbsp;·&nbsp;<a href="{% url 'trips:releases' %}"
    class="link link-hover inline-flex items-center gap-1"><i class="ph-bold ph-tag" aria-hidden="true"></i>v{{ APP_VERSION }}</a>
                     </p>
                 </div>
             </aside>
-            <nav aria-label="{% translate 'Footer menu' %}" class="flex flex-col gap-3">
-                <h6 class="text-base-content/80 text-sm leading-none font-semibold tracking-wide uppercase">
-                    {% translate 'Menu' %}
-                </h6>
-                <ul class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 md:grid-flow-col md:grid-rows-3">
+            <nav aria-label="{% translate 'Footer menu' %}">
+                <p class="p2-footer-menu-title">{% translate 'Menu' %}</p>
+                <ul class="p2-footer-links">
                     <li>
-                        <a href="{% url 'trips:home' %}"
-                           class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                            <i class="ph-bold ph-house text-base-content/50" aria-hidden="true"></i>{% translate 'Home' %}
+                        <a href="{% url 'trips:home' %}">
+                            <i class="ph-bold ph-house" aria-hidden="true"></i>{% translate 'Home' %}
                         </a>
                     </li>
                     <li>
-                        <a href="{% url 'trips:trip-list' %}"
-                           class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                            <i class="ph-bold ph-suitcase-rolling text-base-content/50"
-                               aria-hidden="true"></i>{% translate 'Trips' %}
+                        <a href="{% url 'trips:trip-list' %}">
+                            <i class="ph-bold ph-suitcase-rolling" aria-hidden="true"></i>{% translate 'Trips' %}
                         </a>
                     </li>
                     {% if user.is_authenticated %}
                         <li>
-                            <a href="{% url 'accounts:profile' %}"
-                               class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                                <i class="ph-bold ph-gear text-base-content/50" aria-hidden="true"></i>{% translate 'Settings' %}
+                            <a href="{% url 'accounts:profile' %}">
+                                <i class="ph-bold ph-gear" aria-hidden="true"></i>{% translate 'Settings' %}
                             </a>
                         </li>
                         <li>
                             <form action="{% url 'account_logout' %}" method="post">
                                 {% csrf_token %}
-                                <button type="submit"
-                                        class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                                    <i class="ph-bold ph-sign-out text-base-content/50" aria-hidden="true"></i>{% translate 'Logout' %}
+                                <button type="submit">
+                                    <i class="ph-bold ph-sign-out" aria-hidden="true"></i>{% translate 'Logout' %}
                                 </button>
                             </form>
                         </li>
                     {% else %}
                         <li>
-                            <a href="{% url 'account_login' %}"
-                               class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                                <i class="ph-bold ph-sign-in text-base-content/50" aria-hidden="true"></i>{% translate 'Login' %}
+                            <a href="{% url 'account_login' %}">
+                                <i class="ph-bold ph-sign-in" aria-hidden="true"></i>{% translate 'Login' %}
                             </a>
                         </li>
                         <li>
-                            <a href="{% url 'account_signup' %}"
-                               class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                                <i class="ph-bold ph-user-plus text-base-content/50" aria-hidden="true"></i>{% translate 'Sign Up' %}
+                            <a href="{% url 'account_signup' %}">
+                                <i class="ph-bold ph-user-plus" aria-hidden="true"></i>{% translate 'Sign Up' %}
                             </a>
                         </li>
                     {% endif %}
                     <li>
                         <a href="https://applewebbo.github.io/organize_it/{{ LANGUAGE_CODE|slice:':2' }}/"
                            target="_blank"
-                           rel="noopener noreferrer"
-                           class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                            <i class="ph-bold ph-book-open text-base-content/50" aria-hidden="true"></i>{% translate 'Documentation' %}
+                           rel="noopener noreferrer">
+                            <i class="ph-bold ph-book-open" aria-hidden="true"></i>{% translate 'Documentation' %}
                         </a>
                     </li>
                     <li>
                         <a href="https://github.com/applewebbo/organize_it"
                            target="_blank"
-                           rel="noopener noreferrer"
-                           class="link link-hover text-base-content/80 inline-flex items-center gap-2">
-                            <i class="ph-bold ph-code text-base-content/50" aria-hidden="true"></i>{% translate 'Source code' %}
+                           rel="noopener noreferrer">
+                            <i class="ph-bold ph-code" aria-hidden="true"></i>{% translate 'Source code' %}
                         </a>
                     </li>
                 </ul>
             </nav>
         </div>
-    </div>
-</footer>
+    </footer>
+</div>

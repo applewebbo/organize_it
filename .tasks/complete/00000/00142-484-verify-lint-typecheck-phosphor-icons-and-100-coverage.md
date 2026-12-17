@@ -1,0 +1,1 @@
+../../all/00000/00142-484-verify-lint-typecheck-phosphor-icons-and-100-coverage.md

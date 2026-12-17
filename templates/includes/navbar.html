@@ -1,78 +1,56 @@
 {% load i18n static %}
 {% include 'includes/theme-init.html' %}
-<div x-data="{ open: false}">
-    <nav nav class="bg-base-100 border-base-200 shadow">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center p-5 lg:p-6">
+{% with url_name=request.resolver_match.url_name %}
+    <header class="m-topbar md:hidden">
+        <a href="{% url 'trips:home' %}" class="m-brand">
+            <img src="{% static 'img/logo.png' %}" alt="Organize It" />
+            <span>Organize It</span>
+        </a>
+        <div class="flex items-center gap-2">
+            {% if not user.is_authenticated or not use_system_theme %}
+                {% include 'includes/theme-switcher.html' %}
+            {% endif %}
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:profile' %}"
+                   class="p2-icon-circle"
+                   aria-label="{% translate 'Settings' %}">
+                    <i class="ph-bold ph-gear i-sm" aria-hidden="true"></i>
+                </a>
+            {% else %}
+                <a href="{% url 'account_login' %}" class="btn btn-xs btn-primary">{% translate 'Login' %}</a>
+            {% endif %}
+        </div>
+    </header>
+    {% if user.is_authenticated %}
+        <nav class="m-bottomnav md:hidden"
+             aria-label="{% translate 'Mobile navigation' %}">
             <a href="{% url 'trips:home' %}"
-               class="flex grow items-center space-x-3 rtl:space-x-reverse">
-                <img src="{% static 'img/logo.png' %}" class="size-10" alt="Logo">
-                <span class="hidden self-center text-lg font-semibold whitespace-nowrap sm:block sm:text-xl md:text-2xl dark:text-white">Organizeit!</span>
+               class="{% if url_name == 'home' %}is-active{% endif %}">
+                <i class="ph-bold ph-house i-sm" aria-hidden="true"></i>
+                <span>{% translate 'Home' %}</span>
             </a>
-            <div class="flex items-center space-x-3 rtl:space-x-reverse">
-                <div class="me-4 flex gap-4">
-                    {% if not user.is_authenticated or not use_system_theme %}
-                        {% include 'includes/theme-switcher.html' %}
-                    {% endif %}
-                    {% include 'includes/language-chooser.html' %}
-                </div>
-                {% if user.is_authenticated %}
-                    <a href="{% url 'trips:global-search' %}"
-                       class="btn btn-ghost btn-circle btn-sm"
-                       aria-label="{% translate 'Search' %}">
-                        <i class="ph-bold ph-magnifying-glass i-md" aria-hidden="true"></i>
-                    </a>
-                    <form action="{% url 'account_logout' %}" method="post">
-                        {% csrf_token %}
-                        <button type="submit"
-                                href="{% url 'account_logout' %}"
-                                class="btn btn-xs btn-primary">{% translate 'Logout' %}</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'account_login' %}" class="btn btn-xs btn-primary">{% translate 'Login' %}</a>
-                {% endif %}
-                <button type="button"
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-lg p-2 text-sm text-gray-500 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 focus:outline-none dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
-                        aria-controls="navbar-cta"
-                        aria-expanded="false"
-                        x-on:click="open = ! open">
-                    <span class="sr-only">{% translate 'Open main menu' %}</span>
-                    <i class="ph-bold ph-list i-md" x-show='!open' aria-hidden='true'></i>
-                    <i class="ph-bold ph-x i-md" x-show='open' aria-hidden='true'></i>
-                </button>
-            </div>
-        </div>
-        <div class="w-full items-center justify-between"
-             id="navbar-cta"
-             x-cloak
-             x-show="open"
-             x-collapse.duration.500>
-            <ul class="flex flex-col gap-x-0 gap-y-4 px-5 py-4">
-                <li>
-                    <a href="{% url 'trips:home' %}"
-                       class="text-tr-blue-600 dark:text-tr-blue-500 font-medium"
-                       aria-current="page">Home</a>
-                </li>
-                <li>
-                    <a href="{% url 'trips:trip-list' %}"
-                       class="font-medium text-gray-500 hover:text-gray-400 sm:py-6 dark:text-gray-400 dark:hover:text-gray-500">{% translate 'Trips' %}</a>
-                </li>
-                {% if user.is_authenticated %}
-                    <li>
-                        <a href="{% url 'trips:global-search' %}"
-                           class="font-medium text-gray-500 hover:text-gray-400 sm:py-6 dark:text-gray-400 dark:hover:text-gray-500">{% translate 'Search' %}</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'accounts:profile' %}"
-                           class="font-medium text-gray-500 hover:text-gray-400 sm:py-6 dark:text-gray-400 dark:hover:text-gray-500">{% translate 'Settings' %}</a>
-                    </li>
-                    {% if user.is_staff %}
-                        <li>
-                            <a href="{% url 'admin:index' %}"
-                               class="font-medium text-gray-500 hover:text-gray-400 sm:py-6 dark:text-gray-400 dark:hover:text-gray-500">{% translate 'Admin' %}</a>
-                        </li>
-                    {% endif %}
-                {% endif %}
-            </ul>
-        </div>
-    </nav>
-</div>
+            {% if nav_in_progress_trip %}
+                <a href="{% url 'trips:trip-detail' nav_in_progress_trip.pk %}"
+                   class="{% if url_name == 'trip-detail' and trip.pk == nav_in_progress_trip.pk %}is-active{% endif %}">
+                    <i class="ph-bold ph-path i-sm" aria-hidden="true"></i>
+                    <span>{% translate 'Stops' %}</span>
+                </a>
+            {% else %}
+                <a href="#" class="is-disabled" aria-disabled="true" tabindex="-1">
+                    <i class="ph-bold ph-path i-sm" aria-hidden="true"></i>
+                    <span>{% translate 'Stops' %}</span>
+                </a>
+            {% endif %}
+            <a href="{% url 'trips:trip-list' %}"
+               class="{% if url_name == 'trip-list' %}is-active{% endif %}">
+                <i class="ph-bold ph-suitcase-rolling i-sm" aria-hidden="true"></i>
+                <span>{% translate 'Trips' %}</span>
+            </a>
+            <a href="{% url 'trips:global-search' %}"
+               class="{% if url_name == 'global-search' %}is-active{% endif %}">
+                <i class="ph-bold ph-magnifying-glass i-sm" aria-hidden="true"></i>
+                <span>{% translate 'Search' %}</span>
+            </a>
+        </nav>
+    {% endif %}
+{% endwith %}

@@ -124,6 +124,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.app_version",
                 "accounts.context_processors.user_theme",
+                "trips.context_processors.navigation",
             ],
             "builtins": [
                 "django_cotton.templatetags.cotton",
