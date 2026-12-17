@@ -40,15 +40,15 @@ def test_unauth_home_omits_map_and_sortable_assets(client):
     assert "embed-map.js" not in html
 
 
-def test_auth_home_includes_map_and_sortable_assets(client, user_factory):
+def test_auth_home_omits_map_and_sortable_assets(client, user_factory):
     user = user_factory()
     client.force_login(user)
     res = client.get(reverse("trips:home"))
     assert res.status_code == 200
     html = res.content.decode()
-    assert "leaflet.css" in html
-    assert "sortable.js" in html
-    assert "embed-map.js" in html
+    assert "leaflet.css" not in html
+    assert "sortable.js" not in html
+    assert "embed-map.js" not in html
 
 
 def test_trip_detail_includes_map_and_sortable_assets(

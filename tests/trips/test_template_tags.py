@@ -28,6 +28,7 @@ from trips.templatetags.trip_tags import (
     next_day,
     phone_format,
     prev_day,
+    show_day_weather,
     stay22_enabled,
     user_display_name,
 )
@@ -769,3 +770,20 @@ class TestFormatMinutes:
 
     def test_zero(self):
         assert format_minutes(0) == "0min"
+
+
+class TestShowDayWeather:
+    def test_hides_past_days_and_shows_today_or_future(self):
+        from datetime import date, timedelta
+
+        today = date.today()
+        trip = TripFactory(
+            start_date=today - timedelta(days=1),
+            end_date=today + timedelta(days=1),
+        )
+        days = list(trip.days.order_by("number"))
+        past_day, today_day = days[0], days[1]
+
+        assert show_day_weather(past_day, False) is False
+        assert show_day_weather(past_day, True) is False
+        assert show_day_weather(today_day, True) is True

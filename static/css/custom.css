@@ -877,3 +877,207 @@ body.oi-body {
     font-size: 13.5px;
   }
 }
+
+
+/* ── Proposal 2 Home Showcase & Mobile Live Banner ── */
+.companion-live-box {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.companion-live-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.companion-live-head strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.companion-live-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+  font-size: 12px;
+  color: var(--muted);
+}
+.p2-home-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-top: 0.4rem;
+}
+.p2-showcase {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  overflow: hidden;
+}
+@media (max-width: 960px) {
+  .p2-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+.p2-showcase-photo {
+  position: relative;
+  min-height: 340px;
+  background: var(--surface2);
+}
+.p2-showcase-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.p2-float-chip {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.p2-float-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.p2-showcase-body {
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.p2-showcase-head h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+@media (max-width: 700px) {
+  .p2-showcase-body {
+    padding: 1.35rem 1.25rem;
+    gap: 1.25rem;
+  }
+  .p2-showcase-head h1 {
+    font-size: 1.85rem;
+  }
+}
+.p2-route-pill {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 13px;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 13px;
+}
+.p2-route-line {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+}
+.p2-route-line::before,
+.p2-route-line::after {
+  content: "";
+  flex: 1;
+  border-top: 2px dashed color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+.p2-way-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 640px) {
+  .p2-way-tiles {
+    grid-template-columns: 1fr;
+  }
+}
+.p2-way-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 13px;
+  background: var(--surface2);
+  font-size: 12.8px;
+}
+.p2-way-tile strong {
+  display: block;
+  font-size: 13.5px;
+}
+.p2-way-tile span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.p2-cities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+@media (max-width: 1080px) {
+  .p2-cities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .p2-cities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.p2-city-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.p2-city-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+.p2-city-card img {
+  width: 100%;
+  height: 142px;
+  object-fit: cover;
+}
+.p2-city-card-body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.p2-city-card-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+}

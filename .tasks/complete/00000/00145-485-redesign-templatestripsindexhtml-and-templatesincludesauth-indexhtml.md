@@ -1,0 +1,1 @@
+../../all/00000/00145-485-redesign-templatestripsindexhtml-and-templatesincludesauth-indexhtml.md

@@ -1,116 +1,237 @@
-{% load i18n static trip_tags %}
-<div class="mx-auto mt-8 max-w-7xl md:mt-0">
-    {% if fav_trip or latest_trip %}
-        {% with trip=fav_trip|default:latest_trip %}
-            <!-- Trip Detail Section -->
-            <section id="details" class="mb-8">
-                {% include "trips/includes/trip-header-card.html" %}
-            </section>
-            <!-- Transfers + Stays -->
-            <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 [&>section]:mb-0">
-                {% if trip.status != 5 %}
-                    {% include 'trips/includes/main-transfers.html' %}
+{% load i18n static %}
+{% if featured_trip %}
+    {% if in_progress_day %}
+        <div class="companion-live-box md:hidden">
+            <div class="companion-live-head">
+                <strong>
+                    {% blocktranslate with dest=in_progress_day.destination|default:featured_trip.destination num=in_progress_day.number %}Today in {{ dest }} · Day {{ num }}{% endblocktranslate %}
+                </strong>
+                <a href="{% url 'trips:trip-detail' featured_trip.pk %}"
+                   class="badge badge-soft badge-primary font-semibold">{% translate 'Stops' %}</a>
+            </div>
+            <div class="companion-live-meta">
+                {% if arrival_transfer %}
+                    <span>
+                        <i class="ph-bold {% if arrival_transfer.type == 1 %}ph-airplane{% elif arrival_transfer.type == 2 %}ph-train{% elif arrival_transfer.type == 3 %}ph-car{% else %}ph-path{% endif %}"
+                           aria-hidden="true"></i>
+                        {{ arrival_transfer.origin_code|default:arrival_transfer.origin_name }}→{{ arrival_transfer.destination_code|default:arrival_transfer.destination_name }}
+                        {% if arrival_transfer.start_time %}{{ arrival_transfer.start_time|time:"H:i" }}{% endif %}
+                    </span>
                 {% endif %}
-                {% include 'trips/includes/stays-section.html' %}
+                {% if in_progress_day.stay %}
+                    <span>
+                        <i class="ph-bold ph-bed" aria-hidden="true"></i>
+                        {{ in_progress_day.stay.name }}
+                    </span>
+                {% endif %}
+                {% if in_progress_first_event %}
+                    <span>
+                        <i class="ph-bold ph-map-pin" aria-hidden="true"></i>
+                        {{ in_progress_first_event.name }}
+                    </span>
+                {% endif %}
             </div>
-            <!-- END Transfers + Stays -->
-            <!-- Events Section -->
-            {% include 'trips/includes/events-section.html' %}
-            <!-- Checklist + Documents -->
-            <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div id="checklist-card-container"
-                     hx-get="{% url 'trips:checklist-card' trip.pk %}"
-                     hx-trigger="load, checklistModified from:body"
-                     hx-swap="innerHTML"></div>
-                <div id="attachments-card-container"
-                     hx-get="{% url 'trips:attachments-card' trip.pk %}"
-                     hx-trigger="load, attachmentsModified from:body"
-                     hx-swap="innerHTML"></div>
-            </div>
-            <!-- END Checklist + Documents -->
-            <!-- Expenses + Collaborators -->
-            <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 [&>section]:mb-0">
-                <div id="expenses-card-container"
-                     hx-get="{% url 'trips:expenses-card' trip.pk %}"
-                     hx-trigger="load, expensesModified from:body"
-                     hx-swap="innerHTML"></div>
-                {% with collaborations=trip.collaborations.all %}
-                    {% if request.user == trip.author or collaborations %}
-                        {% include "trips/includes/collab-inline.html" with collaborations=collaborations %}
+        </div>
+    {% endif %}
+    <div class="p2-home-stack">
+        <section class="p2-surface p2-showcase">
+            <div class="p2-showcase-photo">
+                {% if featured_trip.image %}
+                    <img src="{{ featured_trip.image.url }}" alt="{{ featured_trip.title }}" />
+                {% else %}
+                    <img src="{% static 'img/trip_generic.jpg' %}" alt="{{ featured_trip.title }}" />
+                {% endif %}
+                <span class="p2-float-status">{{ featured_trip.get_status_display }}</span>
+                <span class="p2-float-chip">
+                    {% if featured_weather_day and featured_weather_day.weather_temp_max is not None %}
+                        <i class="ph-bold {{ featured_weather_day.weather_icon|default:'ph-sun' }}"
+                           aria-hidden="true"></i>
+                        {{ featured_trip.destination }} · {{ featured_weather_day.weather_temp_max|floatformat:0 }}°
+                        {% if featured_weather_day.weather_description %}· {{ featured_weather_day.weather_description }}{% endif %}
+                    {% else %}
+                        <i class="ph-bold ph-map-pin" aria-hidden="true"></i>
+                        {{ featured_trip.destination }}
+                        {% if featured_trip.start_date and featured_trip.end_date %}
+                            · {{ featured_trip.start_date|date:"d M" }} – {{ featured_trip.end_date|date:"d M" }}
+                        {% endif %}
                     {% endif %}
-                {% endwith %}
+                </span>
             </div>
-            <!-- END Expenses + Collaborators -->
-        {% endwith %}
-        <!-- Other Trips Section -->
-        {% if other_trips or wizard_draft %}
-            <section id="other-trips" class="border-base-300 mt-4 mb-8 border-t pt-8">
-                <h2 class="ms-2 mb-4 text-2xl font-semibold">{% translate 'Other Trips' %}</h2>
-                <div class="grid grid-cols-1 gap-x-4 gap-y-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            <div class="p2-showcase-body">
+                <div>
+                    <div class="p2-showcase-head">
+                        <h1>{{ featured_trip.title }}</h1>
+                    </div>
+                    {% if featured_trip.description %}
+                        <p class="text-base-content/70 mt-2.5 max-w-[52ch] text-[15px] leading-relaxed">
+                            {{ featured_trip.description|truncatewords:28 }}
+                        </p>
+                    {% endif %}
+                    {% if arrival_transfer %}
+                        <div class="p2-route-pill">
+                            <div>
+                                <strong>{{ arrival_transfer.origin_code|default:arrival_transfer.origin_name }}</strong>
+                                {% if arrival_transfer.start_time %}
+                                    <span class="text-base-content/70 text-xs">{{ arrival_transfer.start_time|time:"H:i" }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="p2-route-line">
+                                <i class="ph-bold {% if arrival_transfer.type == 1 %}ph-airplane{% elif arrival_transfer.type == 2 %}ph-train{% elif arrival_transfer.type == 3 %}ph-car{% else %}ph-path{% endif %}"
+                                   aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <strong>{{ arrival_transfer.destination_code|default:arrival_transfer.destination_name }}</strong>
+                                {% if arrival_transfer.end_time %}
+                                    <span class="text-base-content/70 text-xs">{{ arrival_transfer.end_time|time:"H:i" }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="p2-way-tiles">
+                    <div class="p2-way-tile">
+                        <span class="p2-token p2-token-exp"><i class="ph-bold ph-bank" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>{{ experiences_count }} {% translate 'Experiences' %}</strong>
+                            <span>
+                                {% blocktranslate with days=featured_trip.days.all|length %}{{ days }} days planned{% endblocktranslate %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p2-way-tile">
+                        <span class="p2-token p2-token-meal"><i class="ph-bold ph-fork-knife" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>{{ meals_count }} {% translate 'Meals' %}</strong>
+                            <span>
+                                {% if unpaired_count %}
+                                    {% blocktranslate with count=unpaired_count %}{{ count }} unassigned{% endblocktranslate %}
+                                {% else %}
+                                    {% translate 'All scheduled' %}
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p2-way-tile">
+                        <span class="p2-token p2-token-stay"><i class="ph-bold ph-bed" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>{{ stays_count }} {% translate 'Stays' %}</strong>
+                            <span>
+                                {% if stays_names %}
+                                    {{ stays_names|join:" · " }}
+                                {% else %}
+                                    {% translate 'No stays yet' %}
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p2-way-tile">
+                        <span class="p2-token p2-token-train"><i class="ph-bold ph-check-square-offset" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>{{ checklist_done }}/{{ checklist_total }} {% translate 'Ready' %}</strong>
+                            <span>€ {{ expenses_total|floatformat:2 }} {% translate 'recorded' %}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <a href="{% url 'trips:trip-detail' featured_trip.pk %}"
+                       class="btn btn-primary rounded-full">
+                        <i class="ph-bold ph-path" aria-hidden="true"></i>
+                        <span>{% translate 'Open itinerary' %}</span>
+                    </a>
+                    <a href="{% url 'trips:trip-map' featured_trip.pk %}"
+                       class="btn btn-outline hidden rounded-full md:inline-flex">
+                        <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
+                        <span>{% translate 'Open map' %}</span>
+                    </a>
+                    <button type="button"
+                            class="btn btn-outline hidden rounded-full md:inline-flex"
+                            hx-post="{% url 'trips:toggle-guide' %}"
+                            hx-swap="none"
+                            hx-on::after:request="location.reload()"
+                            aria-label="{% translate 'Toggle guide visibility' %}">
+                        <i class="ph-bold ph-question" aria-hidden="true"></i>
+                        <span>
+                            {% if show_guide %}
+                                {% translate 'Hide Guide' %}
+                            {% else %}
+                                {% translate 'Quick Guide' %}
+                            {% endif %}
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        {% if show_guide %}<c-quick-guide />{% endif %}
+        {% if upcoming_trips or wizard_draft %}
+            <section id="other-trips">
+                <div class="mb-4 flex items-center justify-between gap-2">
+                    <h2 class="font-lora text-2xl font-semibold">{% translate 'Upcoming destinations & drafts' %}</h2>
+                    <a href="{% url 'trips:trip-list' %}" class="btn btn-ghost btn-xs">
+                        {% blocktranslate with count=nav_trips_count %}All {{ count }} trips →{% endblocktranslate %}
+                    </a>
+                </div>
+                <div class="p2-cities-grid">
                     {% if wizard_draft %}
-                        {% include "trips/includes/wizard-draft-card.html" %}
-                    {% endif %}
-                    {% for trip in other_trips %}
-                        <div class="card card-border bg-base-100 shadow-sm">
-                            <div class="card-body gap-1 p-3">
-                                <span class="badge badge-outline badge-secondary badge-xs w-fit">{{ trip.get_status_display }}</span>
-                                <h3 class="card-title text-sm sm:text-base">
-                                    <a href="{% url 'trips:trip-detail' trip.id %}" class="link sm:hidden">{{ trip.title }}</a>
-                                    <span class="hidden sm:inline">{{ trip.title }}</span>
-                                </h3>
-                                <div class="text-base-content/70 flex items-center text-xs">
-                                    <span>
-                                        {% if trip.start_date and trip.end_date %}
-                                            {{ trip.start_date|date:"SHORT_DATE_FORMAT" }}&nbsp;-&nbsp;{{ trip.end_date|date:"SHORT_DATE_FORMAT" }}
-                                        {% else %}
-                                            - / -
-                                        {% endif %}
-                                    </span>
-                                </div>
-                                <div class="hidden justify-end text-right sm:block">
-                                    <a href="{% url 'trips:trip-detail' trip.id %}"
-                                       class="btn btn-xs btn-primary btn-soft">{% translate 'Edit' %}</a>
+                        <div class="p2-city-card">
+                            <img src="{% static 'img/trip_generic.jpg' %}" alt="{{ wizard_draft.title }}" />
+                            <div class="p2-city-card-body">
+                                <span class="p2-token p2-token-meal"><i class="ph-bold ph-sparkle" aria-hidden="true"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="truncate">{{ wizard_draft.title }}</h3>
+                                    <div class="text-base-content/70 mt-0.5 text-xs">{% translate 'AI Wizard Draft' %}</div>
+                                    <div class="mt-2.5 flex items-center gap-2">
+                                        <a href="{% url 'trips:wizard-resume' wizard_draft.pk %}"
+                                           class="btn btn-xs btn-primary rounded-full">{% translate 'Continue' %}</a>
+                                        <form action="{% url 'trips:wizard-cancel' wizard_draft.pk %}" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-xs btn-ghost rounded-full">{% translate 'Discard' %}</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    {% endif %}
+                    {% for trip in upcoming_trips %}
+                        <a href="{% url 'trips:trip-detail' trip.pk %}" class="p2-city-card">
+                            {% if trip.image %}
+                                <img src="{{ trip.image.url }}" alt="{{ trip.title }}" />
+                            {% else %}
+                                <img src="{% static 'img/trip_generic.jpg' %}" alt="{{ trip.title }}" />
+                            {% endif %}
+                            <div class="p2-city-card-body">
+                                <span class="p2-token {% if trip.status == 4 %}p2-token-stay{% else %}p2-token-exp{% endif %}">
+                                    <i class="ph-bold {% if trip.status == 4 %}ph-check-circle{% else %}ph-compass{% endif %}"
+                                       aria-hidden="true"></i>
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="truncate">{{ trip.title }}</h3>
+                                    <div class="text-base-content/70 mt-0.5 text-xs">
+                                        {% if trip.start_date and trip.end_date %}
+                                            {{ trip.start_date|date:"d M" }} – {{ trip.end_date|date:"d M Y" }}
+                                        {% else %}
+                                            {{ trip.destination }}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
                     {% endfor %}
                 </div>
             </section>
         {% endif %}
-        <!-- Toggle Guide Button for users with trips -->
-        <div class="mb-2 flex justify-center">
-            <button type="button"
-                    class="btn btn-sm btn-ghost gap-2"
-                    hx-post="{% url 'trips:toggle-guide' %}"
-                    hx-swap="none"
-                    hx-on::after:request="location.reload()"
-                    aria-label="{% translate 'Toggle guide visibility' %}">
-                <i class="ph-bold ph-question i-md" aria-hidden="true"></i>
-                <span>
-                    {% if show_guide %}
-                        {% translate 'Hide Guide' %}
-                    {% else %}
-                        {% translate 'Show Guide' %}
-                    {% endif %}
-                </span>
-            </button>
-        </div>
-        <!-- Quick Guide (shown if user toggles it on) -->
-        {% if show_guide %}<c-quick-guide />{% endif %}
-    {% else %}
+    </div>
+{% else %}
+    <div class="p2-home-stack">
         {% if wizard_draft %}
-            <!-- Only an unfinished wizard draft: surface it so it stays resumable -->
-            <section id="other-trips" class="mb-8">
-                <h2 class="ms-2 mb-4 text-2xl font-semibold">{% translate 'Other Trips' %}</h2>
-                <div class="grid grid-cols-1 gap-x-4 gap-y-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            <section id="other-trips">
+                <h2 class="mb-4 font-lora text-2xl font-semibold">{% translate 'Upcoming destinations & drafts' %}</h2>
+                <div class="p2-cities-grid">
                     {% include "trips/includes/wizard-draft-card.html" %}
                 </div>
             </section>
         {% else %}
-            <!-- Empty State: No trips yet -->
             <c-empty-state />
         {% endif %}
-        <!-- Quick Guide (always shown for users without trips) -->
         <c-quick-guide />
-    {% endif %}
-</div>
+    </div>
+{% endif %}

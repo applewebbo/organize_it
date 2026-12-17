@@ -1,10 +1,11 @@
 import logging
 from datetime import date
+from decimal import Decimal
 from io import BytesIO
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_not_required
-from django.db.models import Max, Min, Prefetch, Q
+from django.db.models import Count, Max, Min, Prefetch, Q, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
@@ -66,6 +67,82 @@ def _schedule_cover_photo_download(trip, photo_id, photo_source):
             async_task(task_name, trip.pk, photo_data)
 
 
+def _build_home_showcase_context(context: dict) -> dict:
+    """Populate lightweight Showcase summary metrics for the authenticated home."""
+    featured_trip = context.get("fav_trip") or context.get("latest_trip")
+    other_trips = context.get("other_trips")
+    wizard_draft = context.get("wizard_draft")
+    upcoming_limit = 3 if wizard_draft else 4
+    upcoming_trips = (
+        list(other_trips[:upcoming_limit]) if other_trips is not None else []
+    )
+
+    if not featured_trip:
+        return {
+            "featured_trip": None,
+            "experiences_count": 0,
+            "meals_count": 0,
+            "unpaired_count": 0,
+            "stays_count": 0,
+            "stays_names": [],
+            "checklist_done": 0,
+            "checklist_total": 0,
+            "expenses_total": Decimal("0"),
+            "in_progress_day": None,
+            "in_progress_first_event": None,
+            "featured_weather_day": None,
+            "upcoming_trips": upcoming_trips,
+        }
+
+    event_stats = featured_trip.all_events.aggregate(
+        experiences_count=Count("id", filter=Q(category=2)),
+        meals_count=Count("id", filter=Q(category=3)),
+        unpaired_count=Count("id", filter=Q(day__isnull=True)),
+    )
+    checklist_stats = featured_trip.checklist_items.aggregate(
+        checklist_total=Count("id"),
+        checklist_done=Count("id", filter=Q(completed=True)),
+    )
+    expenses_total = featured_trip.expenses.aggregate(total=Sum("amount"))[
+        "total"
+    ] or Decimal("0")
+
+    stays_qs = context.get("stays")
+    stays_list = list(stays_qs) if stays_qs is not None else []
+    stays_names = [stay.name for stay in stays_list[:2]]
+
+    featured_days = list(featured_trip.days.all())
+    in_progress_day = None
+    in_progress_first_event = None
+    if featured_trip.status == Trip.Status.IN_PROGRESS and featured_days:
+        today = date.today()
+        in_progress_day = next(
+            (d for d in featured_days if d.date == today), featured_days[0]
+        )
+        day_events = list(in_progress_day.events.all())
+        in_progress_first_event = day_events[0] if day_events else None
+
+    featured_weather_day = in_progress_day or (
+        featured_days[0] if featured_days else None
+    )
+
+    return {
+        "featured_trip": featured_trip,
+        "experiences_count": event_stats["experiences_count"],
+        "meals_count": event_stats["meals_count"],
+        "unpaired_count": event_stats["unpaired_count"],
+        "stays_count": len(stays_list),
+        "stays_names": stays_names,
+        "checklist_done": checklist_stats["checklist_done"],
+        "checklist_total": checklist_stats["checklist_total"],
+        "expenses_total": expenses_total,
+        "in_progress_day": in_progress_day,
+        "in_progress_first_event": in_progress_first_event,
+        "featured_weather_day": featured_weather_day,
+        "upcoming_trips": upcoming_trips,
+    }
+
+
 @login_not_required
 def home(request):
     """Home page"""
@@ -73,6 +150,7 @@ def home(request):
     if request.user.is_authenticated:
         try:
             context = get_trips(request.user)
+            context.update(_build_home_showcase_context(context))
             context["show_guide"] = request.session.get("show_guide", False)
             context["wizard_available"] = has_own_ai_key(request.user)
         except Profile.DoesNotExist:
