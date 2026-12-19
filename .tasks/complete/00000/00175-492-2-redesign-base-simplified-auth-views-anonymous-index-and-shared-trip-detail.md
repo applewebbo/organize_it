@@ -1,0 +1,1 @@
+../../all/00000/00175-492-2-redesign-base-simplified-auth-views-anonymous-index-and-shared-trip-detail.md

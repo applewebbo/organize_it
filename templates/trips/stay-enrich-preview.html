@@ -1,20 +1,21 @@
 {% load i18n trip_tags %}
-<div class="border-base-300 flex items-center justify-between rounded-t border-b p-4 md:px-5 md:py-2.5">
-    <h3 id="stay-title"
-        class="text-xl font-semibold text-gray-900 dark:text-white">{{ stay.name }}</h3>
+<div class="p2-modal-head">
+    <h3 id="stay-title" class="truncate">{{ stay.name }}</h3>
     <button type="button"
-            class="btn btn-ghost btn-circle btn-sm"
+            class="p2-icon-circle h-8 w-8 shrink-0"
             x-on:click="openModal = false">
-        <i class="ph-bold ph-x i-md"></i>
+        <i class="ph-bold ph-x i-sm" aria-hidden="true"></i>
         <span class="sr-only">Close modal</span>
     </button>
 </div>
 <div id="stay-details">
     {% if show_preview %}
         <div class="p-4 md:p-5">
-            <div class="alert alert-info alert-soft mb-4">
-                <i class="ph-bold ph-info text-xl"></i>
-                <span>{% translate 'Review the enriched data below. New information is highlighted in green.' %}</span>
+            <div class="p2-alert p2-alert-info">
+                <span>
+                    <i class="ph-bold ph-info" aria-hidden="true"></i>
+                    {% translate 'Review the enriched data below. New information is highlighted in green.' %}
+                </span>
             </div>
             <div class="grid grid-cols-1 gap-1 sm:gap-2">{% include 'trips/includes/stay-preview.html' %}</div>
         </div>

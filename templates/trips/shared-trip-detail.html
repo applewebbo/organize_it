@@ -5,55 +5,80 @@
 {% endblock page_title %}
 
 {% block content %}
-    <div class="alert alert-info alert-soft mb-4">
-        <i class="ph-bold ph-share-network i-md"></i>
-        <span>{% translate "Shared view – read only" %}</span>
-    </div>
-    <div class="card card-border bg-base-100 overflow-hidden shadow">
-        <div class="p-6">
-            <h2 class="mb-1 text-2xl font-bold">{{ trip.title }}</h2>
-            <div class="text-base-content/60 mt-2 flex gap-4 text-sm">
-                <span><i class="ph-bold ph-map-pin"></i> {{ trip.destination }}</span>
-                {% if trip.start_date %}
-                    <span><i class="ph-bold ph-calendar"></i> {{ trip.start_date|date:"SHORT_DATE_FORMAT" }} – {{ trip.end_date|date:"SHORT_DATE_FORMAT" }}</span>
-                {% endif %}
-            </div>
+    <div class="mx-auto max-w-[960px] py-2">
+        <div class="p2-alert p2-alert-info">
+            <span>
+                <i class="ph-bold ph-share-network" aria-hidden="true"></i>
+                <strong>{% translate "Shared view – read only" %}</strong>
+            </span>
         </div>
-    </div>
-    {% for day in days %}
-        <div class="mt-6">
-            <h3 class="mb-2 text-lg font-semibold">
-                {% translate "Day" %} {{ day.number }} – {{ day.date|date:"SHORT_DATE_FORMAT" }}
-            </h3>
-            {% if day.stay %}
-                <div class="border-base-300 bg-base-100/60 mb-2 rounded-lg border p-3 text-sm">
-                    <div class="flex items-center gap-2">
-                        <i class="ph-bold ph-bed i-sm text-base-content/60"></i>
-                        <span>{{ day.stay.name }}</span>
-                        {% if day.stay.address %}<span class="text-base-content/60">, {{ day.stay.address }}</span>{% endif %}
-                    </div>
-                </div>
-            {% endif %}
-            {% weather_widget day %}
-            {% for event in day.events.all %}
-                <div class="border-base-300 bg-base-100 mb-2 rounded-lg border p-3">
-                    <div class="flex items-center gap-2">
-                        <span class="font-medium">{{ event.name }}</span>
-                        {% if event.estimated_duration %}
-                            <span class="text-base-content/50 font-mono text-xs">{{ event.estimated_duration|duration_display }}</span>
+
+        <section class="p2-surface mb-4 p-5">
+            <div class="flex items-center gap-3.5">
+                <span class="p2-token p2-token-lg p2-token-exp shrink-0">
+                    <i class="ph-bold ph-compass" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                    <h1 class="truncate font-lora text-2xl font-semibold sm:text-3xl">{{ trip.title }}</h1>
+                    <div class="text-base-content/65 num mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
+                        <span>
+                            <i class="ph-bold ph-map-pin" aria-hidden="true"></i>
+                            {{ trip.destination }}
+                        </span>
+                        {% if trip.start_date %}
+                            <span>
+                                <i class="ph-bold ph-calendar" aria-hidden="true"></i>
+                                {{ trip.start_date|date:"SHORT_DATE_FORMAT" }} – {{ trip.end_date|date:"SHORT_DATE_FORMAT" }}
+                            </span>
                         {% endif %}
                     </div>
-                    {% if event.address %}
-                        <div class="text-base-content/60 mt-1 text-xs">
-                            <i class="ph-bold ph-map-pin"></i> {{ event.address }}
-                        </div>
-                    {% endif %}
                 </div>
+            </div>
+        </section>
+
+        <section class="p2-surface">
+            {% for day in days %}
+                <article class="p2-day-card">
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-lora text-lg font-semibold">
+                            {% translate "Day" %} {{ day.number }} · {{ day.date|date:"SHORT_DATE_FORMAT" }}
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            {% if day.stay %}
+                                <span class="p2-stat-pill">
+                                    <i class="ph-bold ph-bed i-xs" aria-hidden="true"></i>
+                                    {{ day.stay.name }}{% if day.stay.address %}, {{ day.stay.address }}{% endif %}
+                                </span>
+                            {% endif %}
+                            {% weather_widget day %}
+                        </div>
+                    </div>
+                    {% if day.events.all %}
+                        <ul class="p2-spine">
+                            {% for event in day.events.all %}
+                                <li class="p2-node-row">
+                                    <span class="p2-token {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                                        <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
+                                    </span>
+                                    <strong class="truncate text-sm font-semibold">{{ event.name }}</strong>
+                                    <span class="ev-addr-col text-base-content/60 truncate text-xs">
+                                        {{ event.address|default:"" }}
+                                    </span>
+                                    {% if event.estimated_duration %}
+                                        <span class="tag {% if event.category == 3 %}tag-accent{% else %}tag-primary{% endif %} num">
+                                            {{ event.estimated_duration|duration_display }}
+                                        </span>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-base-content/50 text-sm">{% translate "No events for this day." %}</p>
+                    {% endif %}
+                </article>
             {% empty %}
-                <p class="text-base-content/50 text-sm">{% translate "No events for this day." %}</p>
+                <p class="text-base-content/50 py-10 text-center text-sm">{% translate "No days planned yet." %}</p>
             {% endfor %}
-        </div>
-    {% empty %}
-        <p class="text-base-content/50 mt-8 text-center">{% translate "No days planned yet." %}</p>
-    {% endfor %}
+        </section>
+    </div>
 {% endblock content %}

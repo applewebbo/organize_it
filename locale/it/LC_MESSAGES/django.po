@@ -2202,7 +2202,11 @@ msgstr ""
 #: templates/trips/includes/events-map-fragment.html:223
 #: templates/trips/partials/map-events-panel.html:51 trips/utils/maps.py:118
 msgid "Unassigned"
-msgstr "Non assegnato"
+msgstr "Non assegnati"
+
+#: templates/trips/includes/events-section.html:84
+msgid "New event"
+msgstr "Nuovo evento"
 
 #: templates/trips/expense-settings.html:51
 msgid "Delete family unit"

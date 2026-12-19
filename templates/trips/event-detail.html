@@ -1,29 +1,28 @@
 {% load i18n trip_tags %}
-<div class="border-base-300 flex items-center justify-between rounded-t border-b p-4 md:px-5 md:py-2.5">
-    <div class="flex items-center gap-1">
-        <h3 id="event-title"
-            class="text-xl font-semibold text-gray-900 dark:text-white">{{ event.name }}</h3>
+<div class="p2-modal-head">
+    <div class="flex min-w-0 items-center gap-2">
+        <h3 id="event-title" class="truncate">{{ event.name }}</h3>
         {% if event.category == 3 and event.type != 0 %}
-            <span class="badge badge-outline badge-sm badge-info ms-2 hidden align-sub sm:inline-flex">
+            <span class="tag tag-primary hidden sm:inline-flex">
                 <i class="ph-bold {{ event|event_type_icon }}" aria-hidden="true"></i>
                 <span class="ml-1">{{ event.get_type_display }}</span>
             </span>
         {% endif %}
         {% if event.tag %}
-            <span class="badge badge-outline badge-sm badge-info ms-1 align-sub {% if event.category == 2 %}hidden sm:inline-flex{% endif %}">{{ event.tag|capfirst }}</span>
+            <span class="tag tag-neutral {% if event.category == 2 %}hidden sm:inline-flex{% endif %}">{{ event.tag|capfirst }}</span>
         {% endif %}
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
         <a href="{% url 'trips:trip-detail' event.trip.pk %}"
-           class="btn btn-ghost btn-sm gap-1"
+           class="btn btn-ghost btn-xs gap-1"
            x-on:click="openModal = false">
             <i class="ph-bold ph-arrow-right i-sm" aria-hidden="true"></i>
             <span class="hidden sm:inline">{{ event.trip.title|truncatechars:24 }}</span>
         </a>
         <button type="button"
-                class="btn btn-ghost btn-circle btn-sm"
+                class="p2-icon-circle h-8 w-8"
                 x-on:click="openModal = false">
-            <i class="ph-bold ph-x i-md"></i>
+            <i class="ph-bold ph-x i-sm" aria-hidden="true"></i>
             <span class="sr-only">Close modal</span>
         </button>
     </div>
