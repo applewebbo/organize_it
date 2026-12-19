@@ -6,17 +6,8 @@
 {% endblock page_title %}
 
 {% block content %}
-    <section class="mx-auto max-w-4xl">
-        <div class="card bg-base-100 shadow">
-            <div class="card-body gap-6 p-6 sm:p-8">
-                <h1 class="card-title flex items-center gap-2 text-2xl font-semibold">
-                    <i class="ph-bold ph-magnifying-glass i-md" aria-hidden="true"></i>
-                    {% translate "Search in your trips" %}
-                </h1>
-                {% include "includes/global-search.html" with dom_id="gs-results-page" %}
-                <div id="gs-results-page"
-                     class="mt-1">{% include "trips/global-search-results.html" %}</div>
-            </div>
-        </div>
+    <section class="mx-auto max-w-[980px]">
+        <h1 class="mb-3.5 font-lora text-2xl font-semibold sm:text-3xl">{% translate "Global Search" %}</h1>
+        <div id="gs-results-page">{% include "trips/global-search-results.html" %}</div>
     </section>
 {% endblock content %}

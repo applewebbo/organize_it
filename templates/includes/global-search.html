@@ -1,23 +1,21 @@
 {% load i18n %}
 {# Search input for the global search page. `dom_id` identifies the results container. #}
-<div class="w-full">
-    <label class="input input-bordered flex w-full items-center gap-2">
-        <i class="ph-bold ph-magnifying-glass i-sm text-base-content/50" aria-hidden="true"></i>
-        <input type="search"
-               name="q"
-               value="{{ query|default:'' }}"
-               placeholder="{% translate 'Search in trips…' %}"
-               class="grow"
-               autocomplete="off"
-               hx-get="{% url 'trips:global-search' %}"
-               hx-trigger="input changed delay:300ms, search"
-               hx-target="#{{ dom_id }}"
-               hx-swap="innerHTML"
-               hx-indicator="#gs-spinner"
-               hx-push-url="true"
-               aria-label="{% translate 'Global search' %}" />
-        <span id="gs-spinner"
-              class="loading loading-spinner loading-xs text-primary htmx-indicator"
-              aria-hidden="true"></span>
-    </label>
+<div class="p2-search-field">
+    <input type="search"
+           name="q"
+           value="{{ query|default:'' }}"
+           placeholder="{% translate 'Search trips, stops, restaurants, stays or notes…' %}"
+           class="p2-input"
+           autocomplete="off"
+           hx-get="{% url 'trips:global-search' %}"
+           hx-trigger="input changed delay:300ms, search"
+           hx-target="#{{ dom_id }}"
+           hx-swap="innerHTML"
+           hx-indicator="#gs-spinner"
+           hx-push-url="true"
+           aria-label="{% translate 'Global search' %}" />
+    <i class="ph-bold ph-magnifying-glass p2-search-icon" aria-hidden="true"></i>
+    <span id="gs-spinner"
+          class="loading loading-spinner loading-xs text-primary htmx-indicator absolute top-1/2 right-9 -translate-y-1/2"
+          aria-hidden="true"></span>
 </div>

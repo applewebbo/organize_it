@@ -1,136 +1,136 @@
 {% load i18n %}
-<div id="ai-settings" class="card card-border bg-base-100 shadow md:order-4">
+<section id="ai-settings" class="p2-surface p-5">
     <form method="post"
-          class="card-body"
           x-data="{ enabled: {{ ai_enabled|yesno:'true,false' }} }"
           hx-post="{% url 'suggestions:settings' %}"
           hx-target="#ai-settings"
           hx-swap="outerHTML">
         {% csrf_token %}
-        <h2 class="card-title text-xl font-semibold">{% translate "AI suggestions" %}</h2>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="flex items-center gap-2 font-lora text-xl font-semibold">
+                <i class="ph-bold ph-sparkle i-sm" aria-hidden="true"></i>
+                {% translate "AI suggestions" %}
+            </h2>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <label class="p2-chip-check">
+                    <input type="checkbox"
+                           name="ai_suggestions_enabled"
+                           x-model="enabled"
+                           {% if ai_enabled %}checked{% endif %} />
+                    <span>{% translate "Enable AI suggestions" %}</span>
+                </label>
+                {% if has_credentials %}
+                    <span class="tag tag-primary">{% translate "A key is already configured." %}</span>
+                {% endif %}
+            </div>
+        </div>
+        {% if toggle_form.ai_suggestions_enabled.help_text %}
+            <p class="text-base-content/60 mb-4 text-xs">{{ toggle_form.ai_suggestions_enabled.help_text }}</p>
+        {% endif %}
+
         {% if saved %}
             <div class="alert alert-success alert-soft mb-4">
                 <span>{% translate "AI settings saved successfully" %}</span>
             </div>
         {% endif %}
-        <div class="mb-6">
-            <label class="flex cursor-pointer items-center gap-3">
-                <input type="checkbox"
-                       name="ai_suggestions_enabled"
-                       class="toggle toggle-primary"
-                       x-model="enabled"
-                       {% if ai_enabled %}checked{% endif %} />
-                <span class="font-medium">{% translate "Enable AI suggestions" %}</span>
-            </label>
-            <p class="text-base-content/50 mt-1 text-xs italic">{{ toggle_form.ai_suggestions_enabled.help_text }}</p>
-        </div>
+
         <div x-show="enabled" x-cloak>
-            <div class="mb-4">
-                <label for="{{ credentials_form.provider.id_for_label }}"
-                       class="mb-2 block font-medium">{{ credentials_form.provider.label }}</label>
-                {{ credentials_form.provider }}
-                {% if credentials_form.provider.errors %}
-                    <div class="text-error mt-1 text-sm">{{ credentials_form.provider.errors }}</div>
-                {% endif %}
-            </div>
-            <div class="mb-6">
-                <label for="{{ credentials_form.api_key_encrypted.id_for_label }}"
-                       class="mb-2 block font-medium">{{ credentials_form.api_key_encrypted.label }}</label>
-                {{ credentials_form.api_key_encrypted }}
-                <p class="text-base-content/50 mt-1 text-xs italic">
-                    {% if has_credentials %}
-                        {% translate "A key is already configured." %}
+            <div class="p2-form-grid">
+                <div class="p2-field">
+                    <label for="{{ credentials_form.provider.id_for_label }}">{{ credentials_form.provider.label }}</label>
+                    {{ credentials_form.provider }}
+                    {% if credentials_form.provider.errors %}
+                        <div class="text-error text-sm">{{ credentials_form.provider.errors }}</div>
                     {% endif %}
-                    {{ credentials_form.api_key_encrypted.help_text }}
-                </p>
-                {% if credentials_form.api_key_encrypted.errors %}
-                    <div class="text-error mt-1 text-sm">{{ credentials_form.api_key_encrypted.errors }}</div>
-                {% endif %}
-            </div>
-            <div class="mb-6">
-                <label class="flex cursor-pointer items-center gap-3">
-                    {{ credentials_form.share_with_collaborators }}
-                    <span class="font-medium">{{ credentials_form.share_with_collaborators.label }}</span>
-                </label>
-                <p class="text-base-content/50 mt-1 text-xs italic">{{ credentials_form.share_with_collaborators.help_text }}</p>
-            </div>
-            <h3 class="text-base-content/60 mt-2 mb-3 text-sm font-semibold uppercase">{% translate "Who's travelling" %}</h3>
-            <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                    <label for="{{ preferences_form.travel_party.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.travel_party.label }}</label>
+                </div>
+                <div class="p2-field">
+                    <label for="{{ credentials_form.api_key_encrypted.id_for_label }}">{{ credentials_form.api_key_encrypted.label }}</label>
+                    {{ credentials_form.api_key_encrypted }}
+                    {% if credentials_form.api_key_encrypted.help_text %}
+                        <span class="p2-help">{{ credentials_form.api_key_encrypted.help_text }}</span>
+                    {% endif %}
+                    {% if credentials_form.api_key_encrypted.errors %}
+                        <div class="text-error text-sm">{{ credentials_form.api_key_encrypted.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="p2-field col-span-full">
+                    <label class="p2-switch-row">
+                        {{ credentials_form.share_with_collaborators }}
+                        <span>
+                            <span class="p2-switch-title">{{ credentials_form.share_with_collaborators.label }}</span>
+                            {% if credentials_form.share_with_collaborators.help_text %}
+                                <span class="p2-switch-help">{{ credentials_form.share_with_collaborators.help_text }}</span>
+                            {% endif %}
+                        </span>
+                    </label>
+                </div>
+
+                <div class="p2-field">
+                    <label for="{{ preferences_form.travel_party.id_for_label }}">{{ preferences_form.travel_party.label }}</label>
                     {{ preferences_form.travel_party }}
                 </div>
-                <div>
-                    <label for="{{ preferences_form.travel_style.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.travel_style.label }}</label>
+                <div class="p2-field">
+                    <label for="{{ preferences_form.travel_style.id_for_label }}">{{ preferences_form.travel_style.label }}</label>
                     {{ preferences_form.travel_style }}
                 </div>
-            </div>
-            <h3 class="text-base-content/60 mt-4 mb-3 text-sm font-semibold uppercase">{% translate "Preferences" %}</h3>
-            <div class="mb-4">
-                <label class="mb-2 block font-medium">{{ preferences_form.favored_experience_types.label }}</label>
-                <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {% for checkbox in preferences_form.favored_experience_types %}
-                        <label class="flex cursor-pointer items-center gap-2">
-                            {{ checkbox.tag }}
-                            <span>{{ checkbox.choice_label }}</span>
-                        </label>
-                    {% endfor %}
-                </div>
-            </div>
-            <div class="mb-4">
-                <label class="mb-2 block font-medium">{{ preferences_form.interests.label }}</label>
-                <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {% for checkbox in preferences_form.interests %}
-                        <label class="flex cursor-pointer items-center gap-2">
-                            {{ checkbox.tag }}
-                            <span>{{ checkbox.choice_label }}</span>
-                        </label>
-                    {% endfor %}
-                </div>
-            </div>
-            <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div>
-                    <label for="{{ preferences_form.dietary.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.dietary.label }}</label>
+                <div class="p2-field">
+                    <label for="{{ preferences_form.dietary.id_for_label }}">{{ preferences_form.dietary.label }}</label>
                     {{ preferences_form.dietary }}
                 </div>
-                <div>
-                    <label for="{{ preferences_form.cuisine.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.cuisine.label }}</label>
+                <div class="p2-field">
+                    <label for="{{ preferences_form.cuisine.id_for_label }}">{{ preferences_form.cuisine.label }}</label>
                     {{ preferences_form.cuisine }}
                 </div>
-                <div>
-                    <label for="{{ preferences_form.budget.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.budget.label }}</label>
+                <div class="p2-field">
+                    <label for="{{ preferences_form.budget.id_for_label }}">{{ preferences_form.budget.label }}</label>
                     {{ preferences_form.budget }}
                 </div>
-            </div>
-            <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                    <label for="{{ preferences_form.search_radius.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.search_radius.label }}</label>
+                <div class="p2-field">
+                    <label for="{{ preferences_form.search_radius.id_for_label }}">{{ preferences_form.search_radius.label }}</label>
                     {{ preferences_form.search_radius }}
                 </div>
-                <div>
-                    <label for="{{ preferences_form.result_count.id_for_label }}"
-                           class="mb-2 block font-medium">{{ preferences_form.result_count.label }}</label>
+                <div class="p2-field">
+                    <label for="{{ preferences_form.result_count.id_for_label }}">{{ preferences_form.result_count.label }}</label>
                     <div class="max-w-32">{{ preferences_form.result_count }}</div>
-                    <p class="text-base-content/50 mt-1 text-xs italic">{{ preferences_form.result_count.help_text }}</p>
+                    {% if preferences_form.result_count.help_text %}
+                        <span class="p2-help">{{ preferences_form.result_count.help_text }}</span>
+                    {% endif %}
                     {% if preferences_form.result_count.errors %}
-                        <div class="text-error mt-1 text-sm">{{ preferences_form.result_count.errors }}</div>
+                        <div class="text-error text-sm">{{ preferences_form.result_count.errors }}</div>
                     {% endif %}
                 </div>
-            </div>
-            <div class="mb-4">
-                <label for="{{ preferences_form.notes.id_for_label }}"
-                       class="mb-2 block font-medium">{{ preferences_form.notes.label }}</label>
-                {{ preferences_form.notes }}
+
+                <div class="p2-field col-span-full">
+                    <label>{{ preferences_form.favored_experience_types.label }}</label>
+                    <div class="p2-chip-checks">
+                        {% for checkbox in preferences_form.favored_experience_types %}
+                            <label class="p2-chip-check">
+                                {{ checkbox.tag }}
+                                <span>{{ checkbox.choice_label }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="p2-field col-span-full">
+                    <label>{{ preferences_form.interests.label }}</label>
+                    <div class="p2-chip-checks">
+                        {% for checkbox in preferences_form.interests %}
+                            <label class="p2-chip-check">
+                                {{ checkbox.tag }}
+                                <span>{{ checkbox.choice_label }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="p2-field col-span-full">
+                    <label for="{{ preferences_form.notes.id_for_label }}">{{ preferences_form.notes.label }}</label>
+                    {{ preferences_form.notes }}
+                </div>
             </div>
         </div>
-        <div class="mt-2 flex justify-end">
+
+        <div class="mt-5 flex justify-end">
             <button type="submit" class="btn btn-sm btn-soft btn-primary">{% translate "Save" %}</button>
         </div>
     </form>
-</div>
+</section>

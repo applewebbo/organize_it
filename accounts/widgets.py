@@ -9,17 +9,12 @@ class AvatarRadioSelect(forms.RadioSelect):
 
     def render(self, name, value, attrs=None, renderer=None):
         attrs = self.build_attrs(attrs or {}, {"name": name})
-        output = ['<div class="grid grid-cols-4 gap-4">']
+        output = ['<div class="p2-avatar-grid">']
 
         for i, (option_value, option_label) in enumerate(self.choices):
             if option_value:  # Skip empty choice
                 option_id = f"{attrs.get('id', 'id_avatar')}_{i}"
                 image_url = static(f"img/avatars/{option_value}")
-                checked_class = (
-                    "border-primary bg-primary/10"
-                    if option_value == value
-                    else "border-base-300"
-                )
                 # Safe: only generating checked attribute string, no user input
                 checked_attr = mark_safe(  # nosec B703 B308
                     'checked="checked"' if option_value == value else ""
@@ -27,22 +22,18 @@ class AvatarRadioSelect(forms.RadioSelect):
 
                 output.append(
                     format_html(
-                        '<label for="{}" class="cursor-pointer">'
-                        '<div class="flex flex-col items-center gap-2 p-3 border rounded-lg hover:border-primary transition-colors {}">'
-                        '<input type="radio" name="{}" value="{}" class="radio radio-primary radio-sm" id="{}" {}>'
-                        '<img src="{}" alt="{}" class="w-10 h-10 object-contain">'
-                        # '<span class="text-xs text-center">{}</span>'
-                        "</div>"
+                        '<label for="{}" class="p2-avatar-choice" title="{}">'
+                        '<input type="radio" name="{}" value="{}" id="{}" {}>'
+                        '<img src="{}" alt="{}">'
                         "</label>",
                         option_id,
-                        checked_class,
+                        option_label,
                         name,
                         option_value,
                         option_id,
                         checked_attr,
                         image_url,
                         option_label,
-                        # option_label,
                     )
                 )
 

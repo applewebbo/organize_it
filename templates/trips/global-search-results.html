@@ -1,155 +1,213 @@
 {% load i18n trip_tags %}
-{% if has_results %}
-    {% if trip_matches %}
-        <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-2 text-xs font-semibold tracking-wide uppercase">
-            <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>{% translate "Trips" %}
-        </h4>
-        <ul class="mt-1 grid w-full grid-cols-1 gap-1 md:grid-cols-2 md:gap-2">
-            {% for trip in trip_matches %}
-                <li>
-                    <a href="{% url 'trips:trip-detail' trip.pk %}"
-                       class="hover:bg-base-200 flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start">
-                        <span class="text-primary bg-primary/10 flex size-9 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-suitcase-simple" aria-hidden="true"></i>
-                        </span>
-                        <span class="min-w-0 flex-1 text-start">
-                            <span class="block truncate font-medium">{{ trip.title }}</span>
-                            <span class="text-base-content/60 block truncate text-xs">
-                                {% if trip.destination %}{{ trip.destination }} · {% endif %}
-                                {% if trip.start_date %}{{ trip.start_date|date:"SHORT_DATE_FORMAT" }}{% if trip.end_date %} – {{ trip.end_date|date:"SHORT_DATE_FORMAT" }}{% endif %}{% else %}{% translate "No dates yet" %}{% endif %}
-                            </span>
-                        </span>
-                        {% if trip.status == 5 %}<span class="badge badge-ghost badge-sm shrink-0">{% translate "Archived" %}</span>{% endif %}
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-    {% if event_matches %}
-        <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-3 text-xs font-semibold tracking-wide uppercase">
-            <i class="ph-bold ph-map-pin i-sm" aria-hidden="true"></i>{% translate "Events" %}
-        </h4>
-        <ul class="mt-1 grid w-full grid-cols-1 gap-1 md:grid-cols-2 md:gap-2">
+<div {% if has_results %}x-data="{ kind: 'all' }"{% endif %}>
+    <section class="p2-surface mb-4 p-4 sm:p-5">
+        {% include "includes/global-search.html" with dom_id="gs-results-page" %}
+        {% if has_results %}
+            <div class="mt-3 flex flex-wrap gap-1.5">
+                <button type="button"
+                        @click="kind = 'all'"
+                        :class="kind === 'all' ? 'btn-primary' : 'btn-outline'"
+                        class="btn btn-xs num">
+                    {% translate "All" %} ({{ total_matches_count }})
+                </button>
+                <button type="button"
+                        @click="kind = 'trip'"
+                        :class="kind === 'trip' ? 'btn-primary' : 'btn-outline'"
+                        class="btn btn-xs num">
+                    {% translate "Trips" %} ({{ trip_matches|length }})
+                </button>
+                <button type="button"
+                        @click="kind = 'experience'"
+                        :class="kind === 'experience' ? 'btn-primary' : 'btn-outline'"
+                        class="btn btn-xs num">
+                    {% translate "Experiences" %} ({{ experiences_count }})
+                </button>
+                <button type="button"
+                        @click="kind = 'meal'"
+                        :class="kind === 'meal' ? 'btn-primary' : 'btn-outline'"
+                        class="btn btn-xs num">
+                    {% translate "Meals" %} ({{ meals_count }})
+                </button>
+                <button type="button"
+                        @click="kind = 'stay'"
+                        :class="kind === 'stay' ? 'btn-primary' : 'btn-outline'"
+                        class="btn btn-xs num">
+                    {% translate "Stays" %} ({{ stay_matches|length }})
+                </button>
+            </div>
+        {% endif %}
+    </section>
+
+    {% if has_results %}
+        <section class="p2-surface overflow-hidden">
             {% for event in event_matches %}
-                <li>
+                <div x-show="kind === 'all' || kind === '{% if event.category == 3 %}meal{% else %}experience{% endif %}'"
+                     class="p2-compact-row grid-cols-[42px_minmax(0,1fr)_auto]">
+                    <span class="p2-token p2-token-sm {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                        <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block truncate text-sm">
+                            <button type="button"
+                                    class="hover:text-primary cursor-pointer text-left transition-colors"
+                                    hx-get="{% url 'trips:event-detail' event.pk %}"
+                                    hx-target="#dialog"
+                                    hx-swap="innerHTML"
+                                    @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                {{ event.name }}
+                            </button>
+                        </strong>
+                        <div class="text-base-content/60 truncate text-xs">
+                            {% if event.category == 3 %}{% translate "Meal" %}{% else %}{% translate "Experience" %}{% endif %}
+                            · {{ event.trip.title }}
+                            {% if event.day %}· {% translate "Day" %} {{ event.day.number }}{% endif %}
+                            {% if event.address %}· {{ event.address }}{% endif %}
+                        </div>
+                    </div>
                     <button type="button"
-                            class="hover:bg-base-200 flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start"
+                            class="btn btn-xs btn-soft"
                             hx-get="{% url 'trips:event-detail' event.pk %}"
                             hx-target="#dialog"
                             hx-swap="innerHTML"
                             @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <span class="{{ event|event_bg_color }} flex size-9 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-{{ event|event_icon }} {{ event|event_icon_color }}" aria-hidden="true"></i>
-                        </span>
-                        <span class="min-w-0 flex-1 text-start">
-                            <span class="block truncate font-medium">{{ event.name }}</span>
-                            <span class="text-base-content/60 block truncate text-xs">
-                                {% if event.day %}{{ event.day.date|date:"SHORT_DATE_FORMAT" }} · {% endif %}{{ event.trip.title }}
-                            </span>
-                        </span>
+                        {% translate "Open" %}
                     </button>
-                </li>
+                </div>
             {% endfor %}
-        </ul>
-    {% endif %}
-    {% if stay_matches %}
-        <h4 class="text-base-content/60 flex items-center gap-1.5 px-1 pt-3 text-xs font-semibold tracking-wide uppercase">
-            <i class="ph-bold ph-bed i-sm" aria-hidden="true"></i>{% translate "Stays" %}
-        </h4>
-        <ul class="mt-1 grid w-full grid-cols-1 gap-1 md:grid-cols-2 md:gap-2">
+
             {% for stay in stay_matches %}
-                <li>
+                <div x-show="kind === 'all' || kind === 'stay'"
+                     class="p2-compact-row grid-cols-[42px_minmax(0,1fr)_auto]">
+                    <span class="p2-token p2-token-sm p2-token-stay">
+                        <i class="ph-bold ph-bed" aria-hidden="true"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block truncate text-sm">
+                            <button type="button"
+                                    class="hover:text-primary cursor-pointer text-left transition-colors"
+                                    hx-get="{% url 'trips:stay-detail' stay.pk %}"
+                                    hx-target="#dialog"
+                                    hx-swap="innerHTML"
+                                    @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                {{ stay.name }}
+                            </button>
+                        </strong>
+                        <div class="text-base-content/60 truncate text-xs">
+                            {% translate "Stay" %}
+                            {% if stay.days.all %}· {{ stay.days.all.0.trip.title }}{% endif %}
+                            {% if stay.first_day_date %}
+                                · {{ stay.first_day_date|date:"SHORT_DATE_FORMAT" }}{% if stay.last_day_date and stay.last_day_date != stay.first_day_date %} – {{ stay.last_day_date|date:"SHORT_DATE_FORMAT" }}{% endif %}
+                            {% endif %}
+                            {% if stay.city %}· {{ stay.city }}{% endif %}
+                        </div>
+                    </div>
                     <button type="button"
-                            class="hover:bg-base-200 flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start"
+                            class="btn btn-xs btn-soft"
                             hx-get="{% url 'trips:stay-detail' stay.pk %}"
                             hx-target="#dialog"
                             hx-swap="innerHTML"
                             @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <span class="text-secondary bg-secondary/10 flex size-9 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-bed" aria-hidden="true"></i>
-                        </span>
-                        <span class="min-w-0 flex-1 text-start">
-                            <span class="block truncate font-medium">{{ stay.name }}</span>
-                            <span class="text-base-content/60 block truncate text-xs">
-                                {% if stay.first_day_date %}{{ stay.first_day_date|date:"SHORT_DATE_FORMAT" }}{% if stay.last_day_date and stay.last_day_date != stay.first_day_date %} – {{ stay.last_day_date|date:"SHORT_DATE_FORMAT" }}{% endif %} · {% endif %}{% if stay.days.all %}{{ stay.days.all.0.trip.title }}{% endif %}
-                            </span>
-                        </span>
-                        {% if stay.city %}<span class="text-base-content/50 hidden shrink-0 text-xs sm:block">{{ stay.city }}</span>{% endif %}
+                        {% translate "Open" %}
                     </button>
-                </li>
+                </div>
             {% endfor %}
-        </ul>
+
+            {% for trip in trip_matches %}
+                <div x-show="kind === 'all' || kind === 'trip'"
+                     class="p2-compact-row grid-cols-[42px_minmax(0,1fr)_auto]">
+                    <span class="p2-token p2-token-sm p2-token-stay">
+                        <i class="ph-bold ph-compass" aria-hidden="true"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <strong class="block truncate text-sm">
+                            <a href="{% url 'trips:trip-detail' trip.pk %}"
+                               class="hover:text-primary transition-colors">{{ trip.title }}</a>
+                        </strong>
+                        <div class="text-base-content/60 truncate text-xs">
+                            {% translate "Trip" %}
+                            {% if trip.destination %}· {{ trip.destination }}{% endif %}
+                            {% if trip.start_date %}
+                                · {{ trip.start_date|date:"SHORT_DATE_FORMAT" }}{% if trip.end_date %} – {{ trip.end_date|date:"SHORT_DATE_FORMAT" }}{% endif %}
+                            {% else %}
+                                · {% translate "No dates yet" %}
+                            {% endif %}
+                            {% if trip.status == 5 %}· {% translate "Archived" %}{% endif %}
+                        </div>
+                    </div>
+                    <a href="{% url 'trips:trip-detail' trip.pk %}"
+                       class="btn btn-xs btn-outline">{% translate "Go to trip" %}</a>
+                </div>
+            {% endfor %}
+        </section>
+    {% elif query_too_short %}
+        <section class="p2-surface text-base-content/55 flex flex-col items-center gap-2 py-10 text-center">
+            <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
+            <p class="text-sm">{% blocktranslate with count=min_query_length %}Type at least {{ count }} characters to search.{% endblocktranslate %}</p>
+        </section>
+    {% elif query %}
+        <section class="p2-surface text-base-content/55 flex flex-col items-center gap-2 py-10 text-center">
+            <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
+            <p class="text-sm">{% translate "No results found." %}</p>
+        </section>
+    {% else %}
+        <section class="p2-surface p-5" id="gs-examples">
+            <p class="text-base-content/60 text-xs font-semibold tracking-wide uppercase">
+                {% translate "Examples of what you can find" %}
+            </p>
+            <div class="pointer-events-none mt-4 grid gap-4 select-none sm:grid-cols-2">
+                <div class="border-base-300 bg-base-200/40 rounded-xl border border-dashed p-4">
+                    <div class="text-base-content/60 mb-3 flex items-center gap-1.5 text-xs">
+                        <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>
+                        <span>{% translate "Searching" %} <strong class="text-base-content/80 font-medium">“{% translate "Rome" %}”</strong></span>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="p2-token p2-token-sm p2-token-stay">
+                                <i class="ph-bold ph-suitcase-simple" aria-hidden="true"></i>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate text-sm font-medium">{% translate "Weekend in Rome" %}</div>
+                                <div class="text-base-content/60 truncate text-xs">{% translate "Rome" %} · 12/04/2026 – 14/04/2026</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="p2-token p2-token-sm p2-token-stay">
+                                <i class="ph-bold ph-bed" aria-hidden="true"></i>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate text-sm font-medium">{% translate "Rome Center Hotel" %}</div>
+                                <div class="text-base-content/60 truncate text-xs">12/04/2026 – 14/04/2026 · {% translate "Weekend in Rome" %}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-base-300 bg-base-200/40 rounded-xl border border-dashed p-4">
+                    <div class="text-base-content/60 mb-3 flex items-center gap-1.5 text-xs">
+                        <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>
+                        <span>{% translate "Searching" %} <strong class="text-base-content/80 font-medium">“{% translate "Museum" %}”</strong></span>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="p2-token p2-token-sm p2-token-exp">
+                                <i class="ph-bold ph-images" aria-hidden="true"></i>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate text-sm font-medium">{% translate "Science Museum" %}</div>
+                                <div class="text-base-content/60 truncate text-xs">21/06/2026 · {% translate "London Trip" %}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="p2-token p2-token-sm p2-token-meal">
+                                <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate text-sm font-medium">{% translate "Museum Café" %}</div>
+                                <div class="text-base-content/60 truncate text-xs">21/06/2026 · {% translate "London Trip" %}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     {% endif %}
-{% elif query_too_short %}
-    <div class="text-base-content/50 flex flex-col items-center gap-2 py-10 text-center">
-        <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
-        <p class="text-sm">{% blocktranslate with count=min_query_length %}Type at least {{ count }} characters to search.{% endblocktranslate %}</p>
-    </div>
-{% elif query %}
-    <div class="text-base-content/50 flex flex-col items-center gap-2 py-10 text-center">
-        <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
-        <p class="text-sm">{% translate "No results found." %}</p>
-    </div>
-{% else %}
-    <div class="border-base-300 mt-3 border-t pt-6" id="gs-examples">
-        <p class="text-base-content/60 text-xs font-semibold tracking-wide uppercase">
-            {% translate "Examples of what you can find" %}
-        </p>
-        <div class="pointer-events-none mt-4 grid gap-4 select-none sm:grid-cols-2">
-            <div class="border-base-300 bg-base-200/40 rounded-xl border border-dashed p-4">
-                <div class="text-base-content/60 mb-3 flex items-center gap-1.5 text-xs">
-                    <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>
-                    <span>{% translate "Searching" %} <strong class="text-base-content/80 font-medium">“{% translate "Rome" %}”</strong></span>
-                </div>
-                <div class="flex flex-col gap-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-primary bg-primary/10 flex size-8 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-suitcase-simple i-sm" aria-hidden="true"></i>
-                        </span>
-                        <div class="min-w-0 flex-1">
-                            <div class="truncate text-sm font-medium">{% translate "Weekend in Rome" %}</div>
-                            <div class="text-base-content/60 truncate text-xs">{% translate "Rome" %} · 12/04/2026 – 14/04/2026</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-secondary bg-secondary/10 flex size-8 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-bed i-sm" aria-hidden="true"></i>
-                        </span>
-                        <div class="min-w-0 flex-1">
-                            <div class="truncate text-sm font-medium">{% translate "Rome Center Hotel" %}</div>
-                            <div class="text-base-content/60 truncate text-xs">12/04/2026 – 14/04/2026 · {% translate "Weekend in Rome" %}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="border-base-300 bg-base-200/40 rounded-xl border border-dashed p-4">
-                <div class="text-base-content/60 mb-3 flex items-center gap-1.5 text-xs">
-                    <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>
-                    <span>{% translate "Searching" %} <strong class="text-base-content/80 font-medium">“{% translate "Museum" %}”</strong></span>
-                </div>
-                <div class="flex flex-col gap-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="bg-exp-green-100 dark:bg-exp-green-100/30 flex size-8 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-images i-sm text-exp-green-700 dark:text-exp-green-300"
-                               aria-hidden="true"></i>
-                        </span>
-                        <div class="min-w-0 flex-1">
-                            <div class="truncate text-sm font-medium">{% translate "Science Museum" %}</div>
-                            <div class="text-base-content/60 truncate text-xs">21/06/2026 · {% translate "London Trip" %}</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="bg-meal-yellow-100 dark:bg-meal-yellow-100/30 flex size-8 shrink-0 items-center justify-center rounded-lg">
-                            <i class="ph-bold ph-fork-knife i-sm text-meal-yellow-700 dark:text-meal-yellow-300"
-                               aria-hidden="true"></i>
-                        </span>
-                        <div class="min-w-0 flex-1">
-                            <div class="truncate text-sm font-medium">{% translate "Museum Café" %}</div>
-                            <div class="text-base-content/60 truncate text-xs">21/06/2026 · {% translate "London Trip" %}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-{% endif %}
+</div>
