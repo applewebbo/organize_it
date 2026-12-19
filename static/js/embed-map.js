@@ -1,7 +1,8 @@
 /**
  * embed-map.js
  * Leaflet 2.0 + MarkerCluster ES module for embedded trip-events and per-day maps
- * (replaces Folium iframes). Handles HTMX swap lifecycle and Alpine x-show resizes.
+ * (replaces Folium iframes). Handles HTMX swap lifecycle, shared filter delegation,
+ * and Alpine x-show resizes.
  */
 
 import { DivIcon, FeatureGroup, LatLngBounds, LeafletMap, Marker, TileLayer } from "leaflet";
@@ -26,6 +27,7 @@ const DAY_PIN_ICONS = {
 };
 
 const instances = new WeakMap();
+const wrapperStates = new WeakMap();
 
 function esc(str) {
   return String(str || "")
@@ -115,6 +117,77 @@ function addMarker(layer, item, color, iconClass, markersById, onSelect, groupLa
   return marker;
 }
 
+function getWrapperState(wrapper) {
+  let state = wrapperStates.get(wrapper);
+  if (!state) {
+    state = { day: "all", type: "all", applyMapFilters: null };
+    wrapperStates.set(wrapper, state);
+  }
+  return state;
+}
+
+function syncFilterButtons(wrapper, selector, attr, activeValue) {
+  wrapper.querySelectorAll(selector).forEach((btn) => {
+    const isActive = btn.dataset[attr] === activeValue;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
+}
+
+function applyListFilters(wrapper, state) {
+  wrapper.querySelectorAll("[data-day-block]").forEach((dayEl) => {
+    const dayNum = dayEl.dataset.dayBlock;
+    const dayOk = state.day === "all" || state.day === dayNum;
+    const hasStay = Boolean(dayEl.querySelector('[data-list-kind="stay"]'));
+    const stayOnlyHidden = state.type === "stay" && !hasStay;
+    dayEl.classList.toggle("hidden", !dayOk || stayOnlyHidden);
+
+    dayEl.querySelectorAll("[data-list-kind]").forEach((itemEl) => {
+      const kind = itemEl.dataset.listKind;
+      const typeOk = state.type === "all" || state.type === kind;
+      itemEl.classList.toggle("hidden", !typeOk);
+    });
+  });
+}
+
+function applySharedFilters(wrapper) {
+  const state = getWrapperState(wrapper);
+  syncFilterButtons(wrapper, "[data-day-filter]", "dayFilter", state.day);
+  syncFilterButtons(wrapper, "[data-type-filter]", "typeFilter", state.type);
+  applyListFilters(wrapper, state);
+  if (typeof state.applyMapFilters === "function") {
+    state.applyMapFilters();
+  }
+}
+
+function wireWrapperDelegation(root = document) {
+  root.querySelectorAll("[data-embed-map-wrapper]").forEach((wrapper) => {
+    if (wrapper.dataset.filtersDelegated) {
+      applySharedFilters(wrapper);
+      return;
+    }
+    wrapper.dataset.filtersDelegated = "1";
+    const state = getWrapperState(wrapper);
+
+    wrapper.addEventListener("click", (event) => {
+      const dayBtn = event.target.closest("[data-day-filter]");
+      if (dayBtn && wrapper.contains(dayBtn)) {
+        state.day = dayBtn.dataset.dayFilter || "all";
+        applySharedFilters(wrapper);
+        return;
+      }
+
+      const typeBtn = event.target.closest("[data-type-filter]");
+      if (typeBtn && wrapper.contains(typeBtn)) {
+        state.type = typeBtn.dataset.typeFilter || "all";
+        applySharedFilters(wrapper);
+      }
+    });
+
+    applySharedFilters(wrapper);
+  });
+}
+
 function renderTripMap(map, data, container) {
   const wrapper = container.closest("[data-embed-map-wrapper]") || container.parentElement;
   const cluster = new MarkerClusterGroup({
@@ -125,8 +198,6 @@ function renderTripMap(map, data, container) {
 
   const markersById = new Map();
   const markerEntries = [];
-  let selectedDay = "all";
-  let selectedType = "all";
 
   const setActiveItem = (id) => {
     if (!wrapper) return;
@@ -169,6 +240,8 @@ function renderTripMap(map, data, container) {
   }
 
   if (wrapper) {
+    const state = getWrapperState(wrapper);
+
     wrapper.querySelectorAll("[data-day-color]").forEach((label) => {
       label.style.color = label.dataset.dayColor;
     });
@@ -196,12 +269,12 @@ function renderTripMap(map, data, container) {
     });
 
     const getTargetGroup = () =>
-      selectedDay === "unassigned" ? "unassigned" : `day-${selectedDay}`;
+      state.day === "unassigned" ? "unassigned" : `day-${state.day}`;
 
     const matchesFilters = (group, kind) => {
       const targetGroup = getTargetGroup();
-      const dayOk = selectedDay === "all" || group === targetGroup;
-      const typeOk = selectedType === "all" || kind === selectedType;
+      const dayOk = state.day === "all" || group === targetGroup;
+      const typeOk = state.type === "all" || kind === state.type;
       return dayOk && typeOk;
     };
 
@@ -236,19 +309,7 @@ function renderTripMap(map, data, container) {
       }
     };
 
-    const syncFilterButtons = (selector, attr, activeValue) => {
-      wrapper.querySelectorAll(selector).forEach((btn) => {
-        const isActive = btn.dataset[attr] === activeValue;
-        btn.classList.toggle("btn-primary", isActive);
-        btn.classList.toggle("btn-soft", !isActive);
-        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
-    };
-
-    const applyFilters = () => {
-      syncFilterButtons("[data-day-filter]", "dayFilter", selectedDay);
-      syncFilterButtons("[data-type-filter]", "typeFilter", selectedType);
-
+    const applyMapFilters = () => {
       cluster.clearLayers();
       const visibleLatLngs = [];
       markerEntries.forEach(({ marker, group, kind }) => {
@@ -267,28 +328,9 @@ function renderTripMap(map, data, container) {
       updateVisibleList();
     };
 
-    wrapper.querySelectorAll("[data-day-filter]").forEach((btn) => {
-      if (btn.dataset.dayFilterWired) return;
-      btn.dataset.dayFilterWired = "1";
-      btn.addEventListener("click", () => {
-        selectedDay = btn.dataset.dayFilter || "all";
-        selectedType = "all";
-        applyFilters();
-      });
-    });
-
-    wrapper.querySelectorAll("[data-type-filter]").forEach((btn) => {
-      if (btn.dataset.typeFilterWired) return;
-      btn.dataset.typeFilterWired = "1";
-      btn.addEventListener("click", () => {
-        selectedType = btn.dataset.typeFilter || "all";
-        selectedDay = "all";
-        applyFilters();
-      });
-    });
-
+    state.applyMapFilters = applyMapFilters;
     map.on("moveend", updateVisibleList);
-    updateVisibleList();
+    applyMapFilters();
   }
 }
 
@@ -309,6 +351,11 @@ function renderDayMap(map, data) {
 function destroyMap(container) {
   const entry = instances.get(container);
   if (!entry) return;
+  const wrapper = container.closest("[data-embed-map-wrapper]");
+  if (wrapper) {
+    const state = wrapperStates.get(wrapper);
+    if (state) state.applyMapFilters = null;
+  }
   entry.observer.disconnect();
   entry.map.remove();
   instances.delete(container);
@@ -359,6 +406,7 @@ function initEmbedMap(container) {
 
 function initEmbedMaps(root = document) {
   if (!root || !root.querySelectorAll) return;
+  wireWrapperDelegation(root);
   if (root.matches?.("[data-embed-map]")) {
     initEmbedMap(root);
   }
@@ -382,5 +430,10 @@ document.addEventListener("htmx:before:swap", (event) => {
 });
 
 document.addEventListener("htmx:after:swap", (event) => {
-  initEmbedMaps(resolveTarget(event));
+  const target = resolveTarget(event);
+  initEmbedMaps(target);
+  if (target && target !== document) {
+    const wrapper = target.closest?.("[data-embed-map-wrapper]");
+    if (wrapper) applySharedFilters(wrapper);
+  }
 });

@@ -721,6 +721,31 @@ class TestTripDetailView(TestCase):
         assert "p2-detail-aside" in html
         assert "https://example.com" in html
 
+    def test_get_trip_detail_renders_itinerary_toolbar_filters_and_event_dropdown(self):
+        """Trip detail renders unified toolbar, persistent filter bar, and spine rows."""
+        user = self.make_user("user")
+        trip = TripFactory(author=user)
+        day = trip.days.first()
+        exp = ExperienceFactory(day=day, trip=trip, name="Brera Gallery")
+        ExperienceFactory(day=None, trip=trip, name="Unpaired Spot")
+
+        with self.login(user):
+            response = self.get("trips:trip-detail", pk=trip.pk)
+
+        self.response_200(response)
+        html = response.content.decode()
+        assert "p2-detail-toolbar" in html
+        assert "p2-detail-filters" in html
+        assert "p2-day-pills" in html
+        assert "p2-kind-pills" in html
+        assert 'data-day-filter="unassigned"' in html
+        assert "p2-day-card" in html
+        assert "p2-spine" in html
+        assert "p2-node-row" in html
+        assert self.reverse("trips:event-unpair", pk=exp.pk) in html
+        assert self.reverse("trips:event-notes", event_id=exp.pk) in html
+        assert self.reverse("trips:enrich-event", event_id=exp.pk) in html
+
     def test_ai_suggestions_menu_hidden_when_disabled(self):
         user = self.make_user("user")
         trip = TripFactory(author=user)

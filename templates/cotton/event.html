@@ -1,92 +1,147 @@
-{% load i18n %}
-<div class="relative flex flex-col h-full rounded-lg border {{ border_color }} {{ bg_color }} overflow-hidden">
-    {% if meal_badge %}
-        <span class="badge badge-xs badge-warning text-warning-content absolute top-2 right-2 max-w-[100px] truncate sm:hidden"
-              title="{{ meal_badge }}">{{ meal_badge }}</span>
+{% load i18n trip_tags %}
+<span class="p2-token {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}"
+      title="{% if event.category == 3 %}{% translate 'Meal' %}{% if meal_badge %} · {{ meal_badge }}{% endif %}{% else %}{% translate 'Experience' %}{% if event.tag %} · {{ event.tag|capfirst }}{% endif %}{% endif %}">
+    <i class="ph-bold ph-{{ icon }}" aria-hidden="true"></i>
+</span>
+<div class="min-w-0" x-data>
+    <div class="flex items-center gap-1.5">
+        {% if event.day.trip.status != 5 %}
+            <a class="hover:text-primary truncate text-sm font-semibold transition-colors"
+               href="{% url 'trips:event-detail' event.pk %}"
+               hx-get="{% url 'trips:event-detail' event.pk %}"
+               @click="$dispatch('open-modal'); document.activeElement.blur()"
+               hx-target="#dialog"
+               hx-swap="innerHTML"
+               title="{{ event.name }}">{{ event.name }}</a>
+        {% else %}
+            <strong class="truncate text-sm font-semibold" title="{{ event.name }}">{{ event.name }}</strong>
+        {% endif %}
+        {{ collab_badge }}
+    </div>
+</div>
+<span class="ev-addr-col text-base-content/60 truncate text-xs"
+      title="{{ event.address|default:'' }}">
+    {{ event.address|default:"" }}
+</span>
+<div class="flex items-center gap-1.5">
+    {% if event.estimated_duration %}
+        <span class="tag {% if event.category == 3 %}tag-accent{% else %}tag-primary{% endif %} num">
+            {{ event.estimated_duration|duration_display }}
+        </span>
+    {% elif event.start_time %}
+        <span class="tag {% if event.category == 3 %}tag-accent{% else %}tag-primary{% endif %} num">
+            {{ event.start_time|time:"H:i" }}
+        </span>
     {% endif %}
-    <i class="ph-bold ph-dots-six-vertical text-base-content/20 pointer-events-none absolute top-1 right-1 hidden sm:block"
-       aria-hidden="true"></i>
-    <div class="grow px-2 py-3 sm:px-4">
-        <div class="flex items-center">
-            <div class="flex flex-col items-center gap-1">
-                <div class="{{ icon_color }} bg-slate-50 dark:bg-slate-700 mt-0.5 p-1 sm:p-1.5 rounded-md border-2 {{ border_color }}">
-                    <i class="ph-bold ph-{{ icon }} i-sm sm:i-lg"></i>
-                </div>
-                {% if meal_badge %}
-                    <span class="badge badge-xs badge-warning text-warning-content hidden max-w-[100px] truncate sm:inline-flex"
-                          title="{{ meal_badge }}">{{ meal_badge }}</span>
-                {% endif %}
-                {% if event.tag %}
-                    <span class="text-white bg-emerald-800 border-emerald-800 badge badge-xs h-auto max-w-[100px] py-0.5 text-center leading-tight whitespace-normal break-words line-clamp-2 {% if event.category == 2 %}max-sm:hidden{% endif %}"
-                          title="{{ event.tag }}">{{ event.tag|capfirst }}</span>
-                {% endif %}
-            </div>
-            <div class="ms-2" x-data>
-                <div class="flex items-center gap-2">
-                    <h2 class="{{ icon_color }} font-semibold text-base sm:text-lg {% if meal_badge %}pe-16 sm:pe-0{% endif %}"
-                        title="{{ event.name }}">
-                        {% if event.day.trip.status != 5 %}
-                            <a class="link"
-                               href="{% url 'trips:event-detail' event.pk %}"
-                               hx-get="{% url 'trips:event-detail' event.pk %}"
-                               @click="$dispatch('open-modal'); document.activeElement.blur()"
-                               hx-target="#dialog"
-                               hx-swap="innerHTML">{{ event.name|truncatechars:32 }}</a>
-                        {% else %}
-                            {{ event.name|truncatechars:32 }}
-                        {% endif %}
-                    </h2>
-                    {{ collab_badge }}
-                </div>
-                <div class="{{ icon_color }} flex items-center gap-x-2">{{ slot }}</div>
-                {% if event.address %}
-                    <p class="flex gap-1.5 items-center mt-0.5 leading-tight text-sm {{ icon_color }} opacity-70">
-                        <i class="ph-bold ph-map-pin shrink-0" aria-hidden="true"></i>{{ event.address|truncatechars:40 }}
-                    </p>
-                {% endif %}
-            </div>
-        </div>
-        {% if event.category == 2 and event.tag or event.day.trip.status != 5 and event.google_maps_directions_url or swap_url or move_day_url %}
-            <div class="me-2 mt-2 flex flex-row items-center justify-end gap-2 sm:hidden"
-                 x-data>
-                {% if event.category == 2 and event.tag %}
-                    <span class="badge badge-xs me-auto max-w-[140px] truncate border-emerald-800 bg-emerald-800 text-white"
-                          title="{{ event.tag }}">{{ event.tag|capfirst }}</span>
-                {% endif %}
-                {% if event.google_maps_directions_url %}
-                    <a class="btn btn-xs btn-soft sm:hidden {{ border_color }} {{ bg_color }} dark:hover:bg-slate-900/10 hover:bg-white/50"
-                       href="{{ event.google_maps_directions_url }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="{% translate 'Get directions' %}">
-                        <i class="ph-bold ph-path i-sm {{ icon_color }}" aria-hidden="true"></i>
+    {% if event.day.trip.status != 5 and event.google_maps_directions_url %}
+        <a href="{{ event.google_maps_directions_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-xs btn-outline sm:hidden"
+           title="{% translate 'Get directions' %}"
+           aria-label="{% translate 'Get directions' %}">
+            <i class="ph-bold ph-path i-xs" aria-hidden="true"></i>
+        </a>
+    {% endif %}
+    {% if event.day.trip.status != 5 %}
+        <div class="dropdown dropdown-end hidden sm:inline-block" x-data>
+            <button type="button"
+                    tabindex="0"
+                    class="p2-icon-circle h-[26px] w-[26px]"
+                    title="{% translate 'Event actions' %}"
+                    aria-label="{% translate 'Event actions' %}"
+                    aria-haspopup="menu">
+                <i class="ph-bold ph-dots-three" aria-hidden="true"></i>
+            </button>
+            <ul tabindex="0"
+                role="menu"
+                class="dropdown-content menu bg-base-100 rounded-box border-base-300 z-20 w-52 border p-1.5 shadow">
+                <li>
+                    <a hx-get="{% url 'trips:event-detail' event.pk %}"
+                       hx-target="#dialog"
+                       hx-swap="innerHTML"
+                       @click="$dispatch('open-modal'); document.activeElement.blur()">
+                        <i class="ph-bold ph-info i-sm" aria-hidden="true"></i>
+                        {% translate 'Details' %}
                     </a>
+                </li>
+                <li>
+                    <a hx-get="{% url 'trips:event-modify' event.pk %}"
+                       hx-target="#dialog"
+                       hx-swap="innerHTML"
+                       @click="$dispatch('open-modal'); document.activeElement.blur()">
+                        <i class="ph-bold ph-pencil-simple i-sm" aria-hidden="true"></i>
+                        {% translate 'Edit' %}
+                    </a>
+                </li>
+                <li>
+                    <a hx-get="{% url 'trips:event-notes' event.pk %}"
+                       hx-target="#dialog"
+                       hx-swap="innerHTML"
+                       @click="$dispatch('open-modal'); document.activeElement.blur()">
+                        <i class="ph-bold ph-note i-sm" aria-hidden="true"></i>
+                        {% translate 'Notes' %}
+                    </a>
+                </li>
+                {% if event.category != 1 and not event.enriched %}
+                    <li>
+                        <a hx-post="{% url 'trips:enrich-event' event.id %}"
+                           hx-target="#dialog"
+                           hx-swap="innerHTML"
+                           @click="$dispatch('open-modal'); document.activeElement.blur()">
+                            <i class="ph-bold ph-sparkle i-sm" aria-hidden="true"></i>
+                            {% translate 'Enrich via API' %}
+                        </a>
+                    </li>
                 {% endif %}
+                <li class="menu-title p-0" aria-hidden="true">
+                    <div class="border-base-300 my-1 border-t"></div>
+                </li>
                 {% if swap_url %}
-                    <button type="button"
-                            class="btn btn-xs btn-soft sm:hidden {{ border_color }} {{ bg_color }} dark:hover:bg-slate-900/10 hover:bg-white/50"
-                            hx-get="{{ swap_url }}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                            aria-label="{% translate 'Reorder event' %}">
-                        <i class="ph-bold ph-arrows-down-up i-sm {{ icon_color }}"
-                           aria-hidden="true"></i>
-                    </button>
+                    <li>
+                        <a hx-get="{{ swap_url }}"
+                           hx-target="#dialog"
+                           hx-swap="innerHTML"
+                           @click="$dispatch('open-modal'); document.activeElement.blur()">
+                            <i class="ph-bold ph-arrows-down-up i-sm" aria-hidden="true"></i>
+                            {% translate 'Reorder' %}
+                        </a>
+                    </li>
                 {% endif %}
                 {% if move_day_url %}
-                    <button type="button"
-                            class="btn btn-xs btn-soft sm:hidden {{ border_color }} {{ bg_color }} dark:hover:bg-slate-900/10 hover:bg-white/50"
-                            hx-get="{{ move_day_url }}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                            aria-label="{% translate 'Move to another day' %}">
-                        <i class="ph-bold ph-arrow-square-right i-sm {{ icon_color }}"
-                           aria-hidden="true"></i>
-                    </button>
+                    <li>
+                        <a hx-get="{{ move_day_url }}"
+                           hx-target="#dialog"
+                           hx-swap="innerHTML"
+                           @click="$dispatch('open-modal'); document.activeElement.blur()">
+                            <i class="ph-bold ph-arrow-square-right i-sm" aria-hidden="true"></i>
+                            {% translate 'Move day' %}
+                        </a>
+                    </li>
                 {% endif %}
-            </div>
-        {% endif %}
-    </div>
+                <li>
+                    <button type="button"
+                            hx-put="{% url 'trips:event-unpair' event.pk %}"
+                            hx-swap="none"
+                            @click="document.activeElement.blur()">
+                        <i class="ph-bold ph-link-break i-sm" aria-hidden="true"></i>
+                        {% translate 'Unpair' %}
+                    </button>
+                </li>
+                <li class="menu-title p-0" aria-hidden="true">
+                    <div class="border-base-300 my-1 border-t"></div>
+                </li>
+                <li>
+                    <a class="text-error"
+                       hx-get="{% url 'trips:event-modal' event.pk %}"
+                       hx-target="#dialog"
+                       hx-swap="innerHTML"
+                       @click="$dispatch('open-modal'); document.activeElement.blur()">
+                        <i class="ph-bold ph-trash i-sm" aria-hidden="true"></i>
+                        {% translate 'Delete' %}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    {% endif %}
 </div>

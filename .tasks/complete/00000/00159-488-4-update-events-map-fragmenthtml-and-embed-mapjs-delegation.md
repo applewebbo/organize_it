@@ -1,0 +1,1 @@
+../../all/00000/00159-488-4-update-events-map-fragmenthtml-and-embed-mapjs-delegation.md

@@ -804,16 +804,21 @@ class TestTripEventsMapFragment(TestCase):
             longitude=9.1878,
         )
         with self.login(user):
-            response = self.get("trips:trip-events-map", pk=trip.pk)
-        self.response_200(response)
-        html = response.content.decode()
-        assert "data-embed-map-day-filters" in html
-        assert "data-embed-map-type-filters" in html
-        assert f'data-map-item-id="event-{exp.pk}"' in html
+            detail_response = self.get("trips:trip-detail", pk=trip.pk)
+            map_response = self.get("trips:trip-events-map", pk=trip.pk)
+        self.response_200(detail_response)
+        self.response_200(map_response)
+        detail_html = detail_response.content.decode()
+        map_html = map_response.content.decode()
+        assert "data-embed-map-wrapper" in detail_html
+        assert "data-embed-map-day-filters" in detail_html
+        assert "data-embed-map-type-filters" in detail_html
         assert (
             self.reverse("suggestions:plan-day-modal", pk=trip.pk, day_id=day.pk)
-            in html
+            in detail_html
         )
+        assert "p2-map-events-cols" in map_html
+        assert f'data-map-item-id="event-{exp.pk}"' in map_html
 
 
 class TestTripEventsListFragment(TestCase):

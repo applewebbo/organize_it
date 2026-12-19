@@ -1,0 +1,1 @@
+../../all/00000/00158-488-3-update-dayhtml-day-list-contenthtml-and-cottoneventhtml.md
