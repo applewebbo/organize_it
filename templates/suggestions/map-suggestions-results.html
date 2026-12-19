@@ -20,8 +20,8 @@
     </div>
 {% elif cards %}
     {% if from_cache %}
-        <p class="text-base-content/50 mb-2 flex items-center gap-1 text-xs">
-            <i class="ph-bold ph-clock-counter-clockwise i-xs"></i>
+        <p class="text-base-content/55 mb-2 flex items-center gap-1 text-[11.5px]">
+            <i class="ph-bold ph-clock-counter-clockwise i-xs" aria-hidden="true"></i>
             {% translate 'Your last suggestions' %}
         </p>
     {% endif %}
@@ -33,12 +33,13 @@
                 data-address="{{ card.address }}"
                 data-lat="{{ card.lat|unlocalize }}"
                 data-lng="{{ card.lng|unlocalize }}"
-                class="border-base-300 bg-base-100 hover:bg-base-200 rounded-lg border p-3 transition-colors">
+                class="border-base-300 bg-base-100 hover:bg-base-200 rounded-xl border p-3 text-xs transition-colors">
                 <div class="flex items-center gap-2">
-                    <i class="ph-bold {{ card.icon }} {{ card.icon_color }} i-sm shrink-0"
-                       title="{{ card.kind|capfirst }}"
-                       aria-hidden="true"></i>
-                    <p class="grow truncate font-semibold">{{ card.name }}</p>
+                    <span class="p2-token p2-token-sm {% if card.kind == 'meal' %}p2-token-meal{% elif card.kind == 'stay' %}p2-token-stay{% else %}p2-token-exp{% endif %}"
+                          title="{{ card.kind|capfirst }}">
+                        <i class="ph-bold {{ card.icon }}" aria-hidden="true"></i>
+                    </span>
+                    <p class="min-w-0 grow truncate text-sm font-semibold">{{ card.name }}</p>
                     <form hx-post="{% url card.add_url trip.pk %}"
                           class="shrink-0"
                           hx-target="closest li"
@@ -54,21 +55,22 @@
                         <input type="hidden" name="lat" value="{{ card.lat|unlocalize }}">
                         <input type="hidden" name="lng" value="{{ card.lng|unlocalize }}">
                         <button type="submit"
-                                class="btn btn-xs btn-outline btn-success"
-                                title="{% translate 'Add to trip' %}">
-                            <i class="ph-bold ph-plus i-xs"></i>
+                                class="btn btn-xs btn-outline text-primary"
+                                title="{% translate 'Add to trip' %}"
+                                aria-label="{% translate 'Add to trip' %}">
+                            <i class="ph-bold ph-plus i-xs" aria-hidden="true"></i>
                         </button>
                     </form>
                 </div>
                 {% if card.description %}
-                    <p class="line-clamp-3 text-base-content/70 mt-1 text-xs">{{ card.description }}</p>
+                    <p class="line-clamp-3 text-base-content/70 mt-1.5 text-xs">{{ card.description }}</p>
                 {% endif %}
                 <button type="button"
-                        class="btn btn-xs btn-ghost mt-1"
+                        class="btn btn-xs btn-ghost mt-1.5 px-1.5"
                         hx-get="{% url 'suggestions:details' trip.pk %}?place_id={{ card.place_id }}"
                         hx-target="closest li find [data-role='place-details']"
                         hx-swap="innerHTML">
-                    <i class="ph-bold ph-info i-xs"></i>
+                    <i class="ph-bold ph-info i-xs" aria-hidden="true"></i>
                     {% translate "Details" %}
                 </button>
                 <div data-role="place-details"></div>
@@ -77,12 +79,12 @@
     </ul>
 {% elif awaiting_generation %}
     <div class="text-base-content/50 py-8 text-center">
-        <i class="ph-bold ph-sparkle i-lg mb-2"></i>
-        <p>{% translate 'Generate suggestions for your trip' %}</p>
+        <i class="ph-bold ph-sparkle i-lg mb-2" aria-hidden="true"></i>
+        <p class="text-sm">{% translate 'Generate suggestions for your trip' %}</p>
     </div>
 {% else %}
     <div class="text-base-content/50 py-8 text-center">
-        <i class="ph-bold ph-sparkle i-lg mb-2"></i>
-        <p>{% translate 'No suggestions found' %}</p>
+        <i class="ph-bold ph-sparkle i-lg mb-2" aria-hidden="true"></i>
+        <p class="text-sm">{% translate 'No suggestions found' %}</p>
     </div>
 {% endif %}

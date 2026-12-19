@@ -1459,3 +1459,18 @@ body.oi-body {
   white-space: nowrap;
   padding-left: 0.5rem;
 }
+
+/* Proposal 2 Map Workbench */
+.p2-map-bento {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  height: calc(100vh - 140px);
+  min-height: 530px;
+  overflow: hidden;
+}
+@media (max-width: 960px) {
+  .p2-map-bento {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}

@@ -8,11 +8,11 @@
                 data-address="{{ place.address }}"
                 data-lat="{{ place.lat|unlocalize }}"
                 data-lng="{{ place.lng|unlocalize }}"
-                class="border-base-300 bg-base-100 hover:bg-base-200 active:bg-primary/10 cursor-pointer rounded-lg border p-3 transition-colors">
+                class="border-base-300 bg-base-100 hover:bg-base-200 active:bg-primary/10 cursor-pointer rounded-xl border p-3 transition-colors">
                 <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                        <p class="truncate font-semibold">{{ place.name }}</p>
-                        <p class="text-base-content/60 truncate text-sm">{{ place.address }}</p>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">{{ place.name }}</p>
+                        <p class="text-base-content/60 truncate text-xs">{{ place.address }}</p>
                     </div>
                     <div class="flex shrink-0 gap-1">
                         <form hx-post="{% url 'trips:map-add-experience' trip.pk %}"
@@ -26,9 +26,10 @@
                             <input type="hidden" name="lat" value="{{ place.lat }}">
                             <input type="hidden" name="lng" value="{{ place.lng }}">
                             <button type="submit"
-                                    class="btn btn-xs btn-outline btn-success"
-                                    title="{% translate 'Add as Experience' %}">
-                                <i class="ph-bold ph-ticket i-xs"></i>
+                                    class="btn btn-xs btn-outline text-primary"
+                                    title="{% translate 'Add as Experience' %}"
+                                    aria-label="{% translate 'Add as Experience' %}">
+                                <i class="ph-bold ph-ticket i-xs" aria-hidden="true"></i>
                             </button>
                         </form>
                         <form hx-post="{% url 'trips:map-add-meal' trip.pk %}"
@@ -42,9 +43,10 @@
                             <input type="hidden" name="lat" value="{{ place.lat }}">
                             <input type="hidden" name="lng" value="{{ place.lng }}">
                             <button type="submit"
-                                    class="btn btn-xs btn-outline btn-warning"
-                                    title="{% translate 'Add as Meal' %}">
-                                <i class="ph-bold ph-fork-knife i-xs"></i>
+                                    class="btn btn-xs btn-outline text-accent"
+                                    title="{% translate 'Add as Meal' %}"
+                                    aria-label="{% translate 'Add as Meal' %}">
+                                <i class="ph-bold ph-fork-knife i-xs" aria-hidden="true"></i>
                             </button>
                         </form>
                         <form hx-post="{% url 'trips:map-add-stay' trip.pk %}"
@@ -58,9 +60,10 @@
                             <input type="hidden" name="lat" value="{{ place.lat }}">
                             <input type="hidden" name="lng" value="{{ place.lng }}">
                             <button type="submit"
-                                    class="btn btn-xs btn-outline btn-info"
-                                    title="{% translate 'Add as Stay' %}">
-                                <i class="ph-bold ph-bed i-xs"></i>
+                                    class="btn btn-xs btn-outline"
+                                    title="{% translate 'Add as Stay' %}"
+                                    aria-label="{% translate 'Add as Stay' %}">
+                                <i class="ph-bold ph-bed i-xs" aria-hidden="true"></i>
                             </button>
                         </form>
                     </div>
@@ -70,12 +73,12 @@
     </ul>
 {% elif query %}
     <div class="text-base-content/50 py-8 text-center">
-        <i class="ph-bold ph-magnifying-glass i-lg mb-2"></i>
-        <p>{% translate 'No results found' %}</p>
+        <i class="ph-bold ph-magnifying-glass i-lg mb-2" aria-hidden="true"></i>
+        <p class="text-sm">{% translate 'No results found' %}</p>
     </div>
 {% else %}
     <div class="text-base-content/50 py-8 text-center">
-        <i class="ph-bold ph-map-trifold i-lg mb-2"></i>
-        <p>{% translate 'Find places to add to your trip' %}</p>
+        <i class="ph-bold ph-map-trifold i-lg mb-2" aria-hidden="true"></i>
+        <p class="text-sm">{% translate 'Find places to add to your trip' %}</p>
     </div>
 {% endif %}

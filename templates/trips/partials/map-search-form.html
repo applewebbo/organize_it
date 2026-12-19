@@ -3,24 +3,29 @@
       hx-target="#search-results-panel"
       hx-swap="innerHTML"
       hx-indicator="#search-spinner"
-      hx-disable="button[type='submit']">
+      hx-disable="button[type='submit']"
+      class="flex flex-col gap-2">
     {% csrf_token %}
     {% if has_custom_stages %}
         <select name="stage_destination"
-                class="select select-sm select-bordered mb-2 w-full">
+                class="select select-sm select-bordered w-full"
+                aria-label="{% translate 'Filter by stage' %}">
             <option value="">{% translate '— all stages —' %}</option>
             {% for stage in stages %}<option value="{{ stage.destination }}">{{ stage.destination }}</option>{% endfor %}
         </select>
     {% endif %}
-    <div class="flex gap-2">
+    <div class="flex gap-1.5">
         <input type="search"
                name="query"
                placeholder="{% translate 'Search a place…' %}"
                autocomplete="off"
                required
                class="input input-sm input-bordered w-full" />
-        <button type="submit" class="btn btn-sm btn-primary">
-            <i class="ph-bold ph-magnifying-glass i-sm htmx-hide-on-request"></i>
+        <button type="submit"
+                class="btn btn-sm btn-primary"
+                aria-label="{% translate 'Search' %}">
+            <i class="ph-bold ph-magnifying-glass i-sm htmx-hide-on-request"
+               aria-hidden="true"></i>
             <span id="search-spinner"
                   class="loading loading-spinner loading-xs htmx-indicator"></span>
         </button>

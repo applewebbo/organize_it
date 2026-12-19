@@ -8,110 +8,95 @@
     {% include 'includes/leaflet-head.html' %}
 {% endblock extra_head %}
 
-{% block sidebar_actions %}
-    <a href="{% url 'trips:trip-detail' trip.pk %}"
-       class="btn btn-sm btn-ghost justify-start font-normal"
-       :class="collapsed ? 'tooltip tooltip-right' : ''"
-       data-tip="{% translate 'Events' %}"
-       aria-label="{% translate 'Back to events' %}">
-        <i class="ph-bold ph-rows i-md shrink-0" aria-hidden="true"></i>
-        <span x-show="!collapsed" x-cloak>{% translate 'Events' %}</span>
-    </a>
-{% endblock sidebar_actions %}
-
 {% block content %}
-    {# ── Mini-header ── #}
-    <div class="card card-border bg-base-100 mb-4 overflow-hidden shadow">
-        <div class="flex items-center justify-between gap-2 p-3 sm:p-6">
-            <div class="flex min-w-0 grow items-center gap-2">
-                <h1 class="truncate text-2xl font-semibold tracking-tight">{{ trip.title }}</h1>
-            </div>
-            <div class="flex shrink-0 gap-2 md:hidden">
-                <a href="{% url 'trips:trip-detail' trip.pk %}"
-                   class="btn btn-md btn-soft btn-primary gap-1.5"
-                   aria-label="{% translate 'Back to events' %}">
-                    <i class="ph-bold ph-rows i-lg" aria-hidden="true"></i>
-                    {% translate 'Events' %}
-                </a>
-            </div>
-        </div>
-    </div>
-    {# ── Map + sidebar ── #}
-    <div class="card card-border bg-base-100 mb-4 overflow-hidden shadow">
-        <div class="flex h-[calc(100vh-10rem)] flex-col lg:flex-row">
-            {# Left sidebar: search only #}
-            <aside class="border-base-300 flex w-full shrink-0 flex-col border-b lg:w-80 lg:border-r lg:border-b-0">
-                {# Search only, or Search / AI suggestions tabs when AI is enabled #}
-                <div class="border-base-300 border-b p-3">
+    <div class="flex flex-col gap-4">
+        {# ── Mini-header ── #}
+        <section class="p2-surface flex items-center justify-between gap-4 px-5 py-3.5">
+            <h1 class="truncate font-lora text-xl font-semibold tracking-tight sm:text-2xl">{{ trip.title }}</h1>
+            <a href="{% url 'trips:trip-detail' trip.pk %}"
+               class="btn btn-xs btn-outline shrink-0 gap-1.5"
+               aria-label="{% translate 'Back to events' %}">
+                <i class="ph-bold ph-rows i-sm" aria-hidden="true"></i>
+                {% translate 'Events' %}
+            </a>
+        </section>
+
+        {# ── Map + sidebar workbench ── #}
+        <section class="p2-surface p2-map-bento">
+            <aside class="border-base-300 flex flex-col overflow-hidden border-b lg:border-r lg:border-b-0"
+                   x-data="{ tab: 'search' }">
+                <div class="border-base-300 border-b p-3.5">
                     {% if ai_suggestions_enabled %}
-                        <div role="tablist" class="tabs tabs-border tabs-sm">
-                            {# Tab 1: manual search #}
-                            <input type="radio"
-                                   name="map_panel_tab"
-                                   role="tab"
-                                   class="tab"
-                                   aria-label="{% translate 'Search' %}"
-                                   hx-get="{% url 'trips:map-search' trip.pk %}"
-                                   hx-target="#search-results-panel"
-                                   hx-swap="innerHTML"
-                                   checked />
-                            <div role="tabpanel" class="tab-content pt-3">{% include "trips/partials/map-search-form.html" %}</div>
-                            {# Tab 2: AI suggestions #}
-                            <input type="radio"
-                                   name="map_panel_tab"
-                                   role="tab"
-                                   class="tab"
-                                   aria-label="{% translate 'AI suggestions' %}"
-                                   hx-get="{% url 'suggestions:cached' trip.pk %}"
-                                   hx-target="#search-results-panel"
-                                   hx-swap="innerHTML" />
-                            <div role="tabpanel" class="tab-content pt-3">
-                                <form hx-post="{% url 'suggestions:generate' trip.pk %}"
-                                      hx-target="#search-results-panel"
-                                      hx-swap="innerHTML"
-                                      hx-indicator="#ai-spinner"
-                                      hx-disable="button[type='submit']">
-                                    {% csrf_token %}
-                                    {% if has_custom_stages %}
-                                        <select name="stage_destination"
-                                                class="select select-sm select-bordered mb-2 w-full">
-                                            <option value="">{% translate '— all stages —' %}</option>
-                                            {% for stage in stages %}<option value="{{ stage.destination }}">{{ stage.destination }}</option>{% endfor %}
-                                        </select>
-                                    {% endif %}
-                                    <input type="text"
-                                           name="notes"
-                                           placeholder="{% translate 'Notes for this trip (optional)…' %}"
-                                           autocomplete="off"
-                                           class="input input-sm input-bordered mb-2 w-full" />
-                                    {% include "suggestions/ai-kind-filter.html" %}
-                                    <div id="ai-generate-actions">{% include "suggestions/ai-map-actions.html" %}</div>
-                                </form>
-                            </div>
+                        <div class="mb-3 flex gap-1.5">
+                            <button type="button"
+                                    @click="tab = 'search'"
+                                    :class="tab === 'search' ? 'btn-primary is-active' : 'btn-outline'"
+                                    hx-get="{% url 'trips:map-search' trip.pk %}"
+                                    hx-target="#search-results-panel"
+                                    hx-swap="innerHTML"
+                                    class="btn btn-xs flex-1 gap-1">
+                                <i class="ph-bold ph-magnifying-glass i-xs" aria-hidden="true"></i>
+                                {% translate 'Search' %}
+                            </button>
+                            <button type="button"
+                                    @click="tab = 'ai'"
+                                    :class="tab === 'ai' ? 'btn-primary is-active' : 'btn-outline'"
+                                    hx-get="{% url 'suggestions:cached' trip.pk %}"
+                                    hx-target="#search-results-panel"
+                                    hx-swap="innerHTML"
+                                    class="btn btn-xs flex-1 gap-1">
+                                <i class="ph-bold ph-sparkle i-xs" aria-hidden="true"></i>
+                                {% translate 'AI suggestions' %}
+                            </button>
+                        </div>
+                        <div x-show="tab === 'search'">{% include "trips/partials/map-search-form.html" %}</div>
+                        <div x-show="tab === 'ai'" x-cloak>
+                            <form hx-post="{% url 'suggestions:generate' trip.pk %}"
+                                  hx-target="#search-results-panel"
+                                  hx-swap="innerHTML"
+                                  hx-indicator="#ai-spinner"
+                                  hx-disable="button[type='submit']"
+                                  class="flex flex-col gap-2">
+                                {% csrf_token %}
+                                {% if has_custom_stages %}
+                                    <select name="stage_destination"
+                                            class="select select-sm select-bordered w-full"
+                                            aria-label="{% translate 'Filter by stage' %}">
+                                        <option value="">{% translate '— all stages —' %}</option>
+                                        {% for stage in stages %}<option value="{{ stage.destination }}">{{ stage.destination }}</option>{% endfor %}
+                                    </select>
+                                {% endif %}
+                                <input type="text"
+                                       name="notes"
+                                       placeholder="{% translate 'Notes for this trip (optional)…' %}"
+                                       autocomplete="off"
+                                       class="input input-sm input-bordered w-full" />
+                                {% include "suggestions/ai-kind-filter.html" %}
+                                <div id="ai-generate-actions">{% include "suggestions/ai-map-actions.html" %}</div>
+                            </form>
                         </div>
                     {% else %}
                         {% include "trips/partials/map-search-form.html" %}
                     {% endif %}
                 </div>
-                {# Search results #}
-                <div id="search-results-panel" class="flex-1 overflow-y-auto p-3">
+                {# Search / AI results #}
+                <div id="search-results-panel" class="flex-1 overflow-y-auto p-3.5">
                     {% include "trips/partials/map-search-results.html" with results=None query=None %}
                 </div>
             </aside>
             {# ── Map ── #}
-            <div id="trip-map" class="min-h-64 flex-1"></div>
-        </div>
-    </div>
-    {# ── Events below map ── #}
-    <div class="card card-border bg-base-100 shadow">
-        <div class="card-body p-4 sm:p-6">
-            <div class="flex items-center gap-2">
-                <h2 class="text-xl font-medium sm:text-2xl">{% translate 'Trip events' %}</h2>
+            <div id="trip-map" class="min-h-[530px] flex-1"></div>
+        </section>
+
+        {# ── Events below map ── #}
+        <section class="p2-surface p-5">
+            <div class="mb-3.5 flex items-center gap-2">
+                <h2 class="font-lora text-xl font-semibold">{% translate 'Trip events' %}</h2>
                 <span id="save-spinner"
                       class="loading loading-spinner loading-xs htmx-indicator"></span>
             </div>
-            <div id="events-panel" class="lg:columns-2 lg:gap-x-6">{% include "trips/partials/map-events-panel.html" %}</div>
-        </div>
+            <div id="events-panel" class="p2-map-events-cols">{% include "trips/partials/map-events-panel.html" %}</div>
+        </section>
     </div>
 {% endblock content %}
 

@@ -118,14 +118,6 @@
                     </div>
                 </header>
             {% endwith %}
-            <!-- Transitional action slot for pages not yet migrated from sidebar_actions -->
-            <div class="mx-auto w-full max-w-[1420px] px-5 pt-2 empty:hidden"
-                 x-data="{ collapsed: false }">
-                <div class="flex flex-wrap items-center gap-2 empty:hidden">
-                    {% block sidebar_actions %}
-                    {% endblock sidebar_actions %}
-                </div>
-            </div>
             <!-- Main Page Content -->
             <main class="p2-stage">
                 {% block content %}

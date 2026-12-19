@@ -1,12 +1,11 @@
 {% load i18n l10n trip_tags %}
 {% if days_with_events or unassigned_events %}
     {% for day_data in days_with_events %}
-        <div class="mb-4 break-inside-avoid">
-            <div class="mb-2 flex items-baseline gap-2">
-                <span class="text-primary text-sm font-bold">{% translate 'Day' %} {{ forloop.counter }}</span>
-                <span class="text-base-content/60 text-xs">{{ day_data.day.date }}</span>
+        <div>
+            <div class="p2-map-day-heading">
+                {% translate 'Day' %} {{ forloop.counter }}{% if day_data.day.date %} · {{ day_data.day.date|date:"d/m" }}{% endif %}
             </div>
-            <ul class="space-y-1">
+            <ul class="space-y-0.5">
                 {% if day_data.stay %}
                     <li data-role="trip-event"
                         data-kind="stay"
@@ -14,14 +13,17 @@
                         data-address="{{ day_data.stay.address }}"
                         data-lat="{{ day_data.stay.latitude|unlocalize }}"
                         data-lng="{{ day_data.stay.longitude|unlocalize }}"
-                        class="map-sidebar-item flex gap-2 items-center p-2 rounded-md cursor-pointer transition-colors hover:bg-base-200 {% if not day_data.stay.latitude %}opacity-50{% endif %}">
-                        <i class="ph-bold ph-bed i-sm shrink-0 text-sky-500"></i>
-                        <div class="min-w-0 grow">
-                            <p class="truncate text-sm font-medium">{{ day_data.stay.name }}</p>
+                        class="map-sidebar-item p2-map-stop {% if not day_data.stay.latitude %}opacity-50{% endif %}">
+                        <span class="p2-token p2-token-sm p2-token-stay">
+                            <i class="ph-bold ph-bed" aria-hidden="true"></i>
+                        </span>
+                        <span class="p2-map-stop-title">
+                            {{ day_data.stay.name }}
                             {% if day_data.stay.address %}
-                                <p class="text-base-content/50 truncate text-xs">{{ day_data.stay.address }}</p>
+                                <span class="text-base-content/60 block truncate text-[11.5px] font-normal">{{ day_data.stay.address }}</span>
                             {% endif %}
-                        </div>
+                        </span>
+                        <span class="p2-map-stop-date num">{% translate 'Stay' %}</span>
                     </li>
                 {% endif %}
                 {% for event in day_data.events %}
@@ -31,26 +33,28 @@
                         data-address="{{ event.address }}"
                         data-lat="{{ event.latitude|unlocalize }}"
                         data-lng="{{ event.longitude|unlocalize }}"
-                        class="map-sidebar-item flex gap-2 items-center p-2 rounded-md cursor-pointer transition-colors hover:bg-base-200 {% if not event.latitude %}opacity-50{% endif %}">
-                        <i class="{{ event|event_icon_color }} shrink-0 ph-bold ph-{{ event|event_icon }} i-sm"></i>
-                        <div class="min-w-0 grow">
-                            <p class="truncate text-sm font-medium">{{ event.name }}</p>
-                            {% if event.address %}<p class="text-base-content/50 truncate text-xs">{{ event.address }}</p>{% endif %}
-                        </div>
-                        {% if event.estimated_duration %}
-                            <span class="text-base-content/50 shrink-0 text-xs">{{ event.estimated_duration|duration_display }}</span>
-                        {% endif %}
+                        class="map-sidebar-item p2-map-stop {% if not event.latitude %}opacity-50{% endif %}">
+                        <span class="p2-token p2-token-sm {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                            <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
+                        </span>
+                        <span class="p2-map-stop-title">
+                            {{ event.name }}
+                            {% if event.address %}
+                                <span class="text-base-content/60 block truncate text-[11.5px] font-normal">{{ event.address }}</span>
+                            {% endif %}
+                        </span>
+                        <span class="p2-map-stop-date num">
+                            {% if event.estimated_duration %}{{ event.estimated_duration|duration_display }}{% endif %}
+                        </span>
                     </li>
                 {% endfor %}
             </ul>
         </div>
     {% endfor %}
     {% if unassigned_events %}
-        <div class="mb-4 break-inside-avoid">
-            <div class="mb-2 flex items-center gap-2">
-                <span class="bg-base-300 text-base-content/70 rounded-full px-2 py-0.5 text-xs font-bold">{% translate 'Unassigned' %}</span>
-            </div>
-            <ul class="space-y-1">
+        <div>
+            <div class="p2-map-day-heading text-accent">{% translate 'Unassigned' %}</div>
+            <ul class="space-y-0.5">
                 {% for event in unassigned_events %}
                     <li data-role="trip-event"
                         data-kind="{% if event.category == 3 %}meal{% else %}experience{% endif %}"
@@ -58,20 +62,27 @@
                         data-address="{{ event.address }}"
                         data-lat="{{ event.latitude|unlocalize }}"
                         data-lng="{{ event.longitude|unlocalize }}"
-                        class="map-sidebar-item flex gap-2 items-center p-2 rounded-md cursor-pointer transition-colors hover:bg-base-200 {% if not event.latitude %}opacity-50{% endif %}">
-                        <i class="shrink-0 text-base-content/40 ph-bold ph-{{ event|event_icon }} i-sm"></i>
-                        <div class="min-w-0 grow">
-                            <p class="truncate text-sm font-medium">{{ event.name }}</p>
-                            {% if event.address %}<p class="text-base-content/50 truncate text-xs">{{ event.address }}</p>{% endif %}
-                        </div>
+                        class="map-sidebar-item p2-map-stop {% if not event.latitude %}opacity-50{% endif %}">
+                        <span class="p2-token p2-token-sm {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                            <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
+                        </span>
+                        <span class="p2-map-stop-title">
+                            {{ event.name }}
+                            {% if event.address %}
+                                <span class="text-base-content/60 block truncate text-[11.5px] font-normal">{{ event.address }}</span>
+                            {% endif %}
+                        </span>
+                        <span class="p2-map-stop-date num">
+                            {% if event.estimated_duration %}{{ event.estimated_duration|duration_display }}{% endif %}
+                        </span>
                     </li>
                 {% endfor %}
             </ul>
         </div>
     {% endif %}
 {% else %}
-    <div class="text-base-content/40 py-6 text-center">
-        <i class="ph-bold ph-calendar-blank i-lg mb-2"></i>
+    <div class="text-base-content/40 col-span-full py-6 text-center">
+        <i class="ph-bold ph-calendar-blank i-lg mb-2" aria-hidden="true"></i>
         <p class="text-sm">{% translate 'No events yet' %}</p>
     </div>
 {% endif %}
