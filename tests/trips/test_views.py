@@ -383,8 +383,8 @@ class TestTripListView(TestCase):
             f"N+1 detected: {baseline} queries with 1 trip vs {scaled} with 4"
         )
 
-    def test_trip_list_sorted_by_date_asc_default(self):
-        """Test trip list uses date_asc sorting by default"""
+    def test_trip_list_sorted_by_date_desc_default(self):
+        """Test trip list uses date_desc sorting by default"""
         user = self.make_user("user")
         trip1 = TripFactory(author=user, title="Alpha", start_date=date(2026, 3, 1))
         trip2 = TripFactory(author=user, title="Beta", start_date=date(2026, 1, 1))
@@ -395,20 +395,17 @@ class TestTripListView(TestCase):
 
         self.response_200(response)
         active_trips = list(response.context["active_trips"])
-        assert active_trips == [trip2, trip3, trip1]  # sorted by start_date asc
+        assert active_trips == [trip1, trip3, trip2]  # sorted by start_date desc
 
     def test_trip_list_sorted_by_date_asc(self):
         """Test trip list sorting by date ascending"""
         user = self.make_user("user")
-        user.profile.trip_sort_preference = "date_asc"
-        user.profile.save()
-
         trip1 = TripFactory(author=user, title="Alpha", start_date=date(2025, 3, 1))
         trip2 = TripFactory(author=user, title="Beta", start_date=date(2025, 1, 1))
         trip3 = TripFactory(author=user, title="Gamma", start_date=date(2025, 2, 1))
 
         with self.login(user):
-            response = self.get("trips:trip-list")
+            response = self.get("trips:trip-list", data={"sort": "date_asc"})
 
         self.response_200(response)
         active_trips = list(response.context["active_trips"])
@@ -417,15 +414,12 @@ class TestTripListView(TestCase):
     def test_trip_list_sorted_by_date_desc(self):
         """Test trip list sorting by date descending"""
         user = self.make_user("user")
-        user.profile.trip_sort_preference = "date_desc"
-        user.profile.save()
-
         trip1 = TripFactory(author=user, title="Alpha", start_date=date(2025, 3, 1))
         trip2 = TripFactory(author=user, title="Beta", start_date=date(2025, 1, 1))
         trip3 = TripFactory(author=user, title="Gamma", start_date=date(2025, 2, 1))
 
         with self.login(user):
-            response = self.get("trips:trip-list")
+            response = self.get("trips:trip-list", data={"sort": "date_desc"})
 
         self.response_200(response)
         active_trips = list(response.context["active_trips"])
@@ -434,15 +428,12 @@ class TestTripListView(TestCase):
     def test_trip_list_sorted_by_name_asc(self):
         """Test trip list sorting by name ascending"""
         user = self.make_user("user")
-        user.profile.trip_sort_preference = "name_asc"
-        user.profile.save()
-
         trip1 = TripFactory(author=user, title="Gamma Trip")
         trip2 = TripFactory(author=user, title="Alpha Trip")
         trip3 = TripFactory(author=user, title="Beta Trip")
 
         with self.login(user):
-            response = self.get("trips:trip-list")
+            response = self.get("trips:trip-list", data={"sort": "name_asc"})
 
         self.response_200(response)
         active_trips = list(response.context["active_trips"])
@@ -451,31 +442,27 @@ class TestTripListView(TestCase):
     def test_trip_list_sorted_by_name_desc(self):
         """Test trip list sorting by name descending"""
         user = self.make_user("user")
-        user.profile.trip_sort_preference = "name_desc"
-        user.profile.save()
-
         trip1 = TripFactory(author=user, title="Gamma Trip")
         trip2 = TripFactory(author=user, title="Alpha Trip")
         trip3 = TripFactory(author=user, title="Beta Trip")
 
         with self.login(user):
-            response = self.get("trips:trip-list")
+            response = self.get("trips:trip-list", data={"sort": "name_desc"})
 
         self.response_200(response)
         active_trips = list(response.context["active_trips"])
         assert active_trips == [trip1, trip3, trip2]  # sorted by title desc
 
     def test_trip_list_sorting_applies_to_archived(self):
-        """Test that sorting preference applies to archived trips too"""
+        """Test that sorting query param applies to archived trips too"""
         user = self.make_user("user")
-        user.profile.trip_sort_preference = "name_asc"
-        user.profile.save()
-
         archived1 = TripFactory(author=user, status=5, title="Zulu")
         archived2 = TripFactory(author=user, status=5, title="Alpha")
 
         with self.login(user):
-            response = self.get("trips:trip-list")
+            response = self.get(
+                "trips:trip-list", data={"filter": "archived", "sort": "name_asc"}
+            )
 
         self.response_200(response)
         archived_trips = list(response.context["archived_trips"])
@@ -484,18 +471,128 @@ class TestTripListView(TestCase):
     def test_trip_list_with_none_start_dates(self):
         """Test trip list sorting handles None start_dates gracefully"""
         user = self.make_user("user")
-        user.profile.trip_sort_preference = "date_asc"
-        user.profile.save()
-
         TripFactory(author=user, title="Alpha", start_date=None)
         TripFactory(author=user, title="Beta", start_date=date(2025, 1, 1))
 
         with self.login(user):
-            response = self.get("trips:trip-list")
+            response = self.get("trips:trip-list", data={"sort": "date_asc"})
 
         self.response_200(response)
-        # Should not crash, None dates sorted to end or beginning depending on DB
         assert response.status_code == 200
+
+    def test_trip_list_filters_and_bento_split(self):
+        """Filter pills compute counts and split top_active_trips vs table_rows."""
+        user = self.make_user("user")
+        owner = self.make_user("owner")
+        for i in range(4):
+            TripFactory(
+                author=user,
+                title=f"Active {i}",
+                start_date=date(2026, 5, i + 1),
+            )
+        archived = TripFactory(author=user, status=5, title="Old Trip")
+        draft = TripFactory(author=user, wizard_completed=False, title="AI Draft")
+        shared = TripFactory(author=owner, title="Shared Trip")
+        TripCollaboration.objects.create(
+            trip=shared, user=user, color="blue", added_by=owner
+        )
+
+        with self.login(user):
+            res_all = self.get("trips:trip-list")
+            res_active = self.get("trips:trip-list", data={"filter": "active"})
+            res_shared = self.get("trips:trip-list", data={"filter": "shared"})
+            res_draft = self.get("trips:trip-list", data={"filter": "draft"})
+            res_archived = self.get("trips:trip-list", data={"filter": "archived"})
+
+        assert res_all.context["all_count"] == 7
+        assert res_all.context["active_count"] == 4
+        assert res_all.context["shared_count"] == 1
+        assert res_all.context["draft_count"] == 1
+        assert res_all.context["archived_count"] == 1
+        assert len(res_all.context["top_active_trips"]) == 3
+        assert (
+            len(res_all.context["table_rows"]) == 4
+        )  # draft + 1 active + 1 shared + 1 archived
+
+        assert len(res_active.context["top_active_trips"]) == 3
+        assert len(res_active.context["table_rows"]) == 1
+
+        assert res_shared.context["top_active_trips"] == []
+        assert [r["trip"] for r in res_shared.context["table_rows"]] == [shared]
+
+        assert res_draft.context["top_active_trips"] == []
+        assert [r["trip"] for r in res_draft.context["table_rows"]] == [draft]
+
+        assert res_archived.context["top_active_trips"] == []
+        assert [r["trip"] for r in res_archived.context["table_rows"]] == [archived]
+
+    def test_trip_list_annotations(self):
+        """Trip annotations compute events, stays, transfer, expenses, and collaborators."""
+        from decimal import Decimal
+
+        from trips.models import Expense, ExpenseParticipant, MainTransfer
+
+        user = self.make_user("user")
+        trip = TripFactory(
+            author=user,
+            start_date=date(2026, 6, 1),
+            end_date=date(2026, 6, 3),
+            expenses_enabled=True,
+        )
+        stay = StayFactory(author=user)
+        days = list(trip.days.all())
+        days[0].stay = stay
+        days[1].stay = stay
+        days[0].save()
+        days[1].save()
+        ExperienceFactory(trip=trip, day=days[0])
+        ExperienceFactory(trip=trip, day=days[1])
+        MainTransfer.objects.create(
+            trip=trip,
+            type=MainTransfer.Type.TRAIN,
+            direction=MainTransfer.Direction.ARRIVAL,
+            origin_name="Roma",
+            destination_name="Milano",
+        )
+        payer = ExpenseParticipant.objects.create(trip=trip, user=user)
+        Expense.objects.create(
+            trip=trip,
+            title="Tickets",
+            amount=Decimal("45.00"),
+            date=date(2026, 6, 1),
+            payer=payer,
+            created_by=user,
+        )
+        Expense.objects.create(
+            trip=trip,
+            title="Dinner",
+            amount=Decimal("55.00"),
+            date=date(2026, 6, 2),
+            payer=payer,
+            created_by=user,
+        )
+
+        with self.login(user):
+            response = self.get("trips:trip-list")
+
+        annotated = response.context["top_active_trips"][0]
+        assert annotated.events_count == 2
+        assert annotated.distinct_stays_count == 1
+        assert annotated.arrival_transfer_type == MainTransfer.Type.TRAIN
+        assert annotated.expenses_total == Decimal("100.00")
+        assert annotated.collaborators_count == 0
+
+    def test_trip_list_invalid_filter_and_sort_fallback(self):
+        """Invalid filter and sort params fall back to 'all' and 'date_desc'."""
+        user = self.make_user("user")
+        with self.login(user):
+            response = self.get(
+                "trips:trip-list", data={"filter": "bogus", "sort": "bogus"}
+            )
+
+        self.response_200(response)
+        assert response.context["trip_filter"] == "all"
+        assert response.context["sort"] == "date_desc"
 
     def test_shared_trips_appear_in_context(self):
         """Collaborated trips appear in shared_trips context, not active_trips"""

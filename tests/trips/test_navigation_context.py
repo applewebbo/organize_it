@@ -6,10 +6,10 @@ from django.test import RequestFactory
 from django.urls import reverse
 
 from suggestions.models import AICredentials
-from trips.context_processors import navigation
-from trips.models import Trip
 from tests.accounts.factories import UserFactory
 from tests.trips.factories import TripFactory
+from trips.context_processors import navigation
+from trips.models import Trip
 
 pytestmark = pytest.mark.django_db
 

@@ -5,7 +5,20 @@ from io import BytesIO
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_not_required
-from django.db.models import Count, Max, Min, Prefetch, Q, Sum
+from django.db.models import (
+    Count,
+    DecimalField,
+    IntegerField,
+    Max,
+    Min,
+    OuterRef,
+    Prefetch,
+    Q,
+    Subquery,
+    Sum,
+    Value,
+)
+from django.db.models.functions import Coalesce
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
@@ -24,6 +37,7 @@ from trips.forms import TripForm
 from trips.models import (
     Day,
     Event,
+    Expense,
     MainTransfer,
     ShareLink,
     Stay,
@@ -166,50 +180,137 @@ def toggle_guide(request):
     return HttpResponse(status=204)
 
 
+def _annotate_trip_list_qs(qs):
+    """Annotate Trip queryset with summary counts, arrival transfer, and expenses."""
+    events_subq = (
+        Event.objects.filter(trip=OuterRef("pk"))
+        .values("trip")
+        .annotate(c=Count("id"))
+        .values("c")
+    )
+    stays_subq = (
+        Day.objects.filter(trip=OuterRef("pk"), stay__isnull=False)
+        .values("trip")
+        .annotate(c=Count("stay", distinct=True))
+        .values("c")
+    )
+    transfer_subq = MainTransfer.objects.filter(
+        trip=OuterRef("pk"),
+        direction=MainTransfer.Direction.ARRIVAL,
+    ).values("type")[:1]
+    expenses_subq = (
+        Expense.objects.filter(trip=OuterRef("pk"))
+        .values("trip")
+        .annotate(total=Sum("amount"))
+        .values("total")
+    )
+    collabs_subq = (
+        TripCollaboration.objects.filter(trip=OuterRef("pk"))
+        .values("trip")
+        .annotate(c=Count("id"))
+        .values("c")
+    )
+    return qs.annotate(
+        events_count=Coalesce(Subquery(events_subq, output_field=IntegerField()), 0),
+        distinct_stays_count=Coalesce(
+            Subquery(stays_subq, output_field=IntegerField()), 0
+        ),
+        arrival_transfer_type=Subquery(transfer_subq),
+        expenses_total=Coalesce(
+            Subquery(expenses_subq, output_field=DecimalField()),
+            Value(Decimal("0")),
+        ),
+        collaborators_count=Coalesce(
+            Subquery(collabs_subq, output_field=IntegerField()), 0
+        ),
+    )
+
+
 def trip_list(request):
-    """List of all trips"""
+    """List of all trips with HTMX filtering and inline sorting."""
     if request.htmx:
         template = "trips/trip-list.html#trip-list"
     else:
         template = "trips/trip-list.html"
 
-    # Get user's sort preference
-    sort_preference = get_profile(request.user).trip_sort_preference
+    trip_filter = request.GET.get("filter", "all")
+    if trip_filter not in {"all", "active", "shared", "draft", "archived"}:
+        trip_filter = "all"
 
-    # Build base querysets
-    active_trips = (
+    sort = request.GET.get("sort", "date_desc")
+    sort_map = {
+        "date_desc": "-start_date",
+        "date_asc": "start_date",
+        "name_asc": "title",
+        "name_desc": "-title",
+    }
+    if sort not in sort_map:
+        sort = "date_desc"
+    order_by = sort_map[sort]
+
+    active_trips = _annotate_trip_list_qs(
         Trip.objects.filter(author=request.user, wizard_completed=True)
         .exclude(status=5)
         .prefetch_related("days")
-    )
-    archived_trips = Trip.objects.filter(
-        author=request.user, status=5, wizard_completed=True
-    ).prefetch_related("days")
-    shared_trips = (
+    ).order_by(order_by)
+    archived_trips = _annotate_trip_list_qs(
+        Trip.objects.filter(
+            author=request.user, status=5, wizard_completed=True
+        ).prefetch_related("days")
+    ).order_by(order_by)
+    shared_trips = _annotate_trip_list_qs(
         Trip.objects.filter(collaborators=request.user, wizard_completed=True)
         .exclude(status=5)
         .select_related("author__profile")
         .prefetch_related("days")
+    ).order_by(order_by)
+
+    draft_list = list(
+        Trip.objects.filter(author=request.user, wizard_completed=False).order_by(
+            "-wizard_started_at"
+        )
     )
+    wizard_draft = draft_list[0] if draft_list else None
 
-    # Apply sorting based on preference
-    sort_map = {
-        "date_asc": "start_date",
-        "date_desc": "-start_date",
-        "name_asc": "title",
-        "name_desc": "-title",
-    }
+    active_list = list(active_trips)
+    archived_list = list(archived_trips)
+    shared_list = list(shared_trips)
 
-    order_by = sort_map.get(sort_preference, "start_date")
-    active_trips = active_trips.order_by(order_by)
-    archived_trips = archived_trips.order_by(order_by)
-    shared_trips = shared_trips.order_by(order_by)
+    active_count = len(active_list)
+    shared_count = len(shared_list)
+    draft_count = len(draft_list)
+    archived_count = len(archived_list)
+    all_count = active_count + shared_count + draft_count + archived_count
 
-    wizard_draft = (
-        Trip.objects.filter(author=request.user, wizard_completed=False)
-        .order_by("-wizard_started_at")
-        .first()
-    )
+    transfer_labels = dict(MainTransfer.Type.choices)
+
+    def _make_trip_row(trip, *, is_shared=False):
+        return {
+            "kind": "trip",
+            "trip": trip,
+            "is_shared": is_shared,
+            "arrival_transfer_label": transfer_labels.get(
+                trip.arrival_transfer_type, ""
+            ),
+        }
+
+    top_active_trips = active_list[:3] if trip_filter in {"all", "active"} else []
+
+    if trip_filter == "active":
+        table_rows = [_make_trip_row(t) for t in active_list[3:]]
+    elif trip_filter == "shared":
+        table_rows = [_make_trip_row(t, is_shared=True) for t in shared_list]
+    elif trip_filter == "draft":
+        table_rows = [{"kind": "draft", "trip": d} for d in draft_list]
+    elif trip_filter == "archived":
+        table_rows = [_make_trip_row(t) for t in archived_list]
+    else:
+        table_rows = (
+            [{"kind": "draft", "trip": d} for d in draft_list]
+            + [_make_trip_row(t) for t in active_list[3:]]
+            + [_make_trip_row(t, is_shared=True) for t in shared_list]
+            + [_make_trip_row(t) for t in archived_list]
+        )
 
     context = {
         "active_trips": active_trips,
@@ -217,6 +318,15 @@ def trip_list(request):
         "shared_trips": shared_trips,
         "wizard_draft": wizard_draft,
         "wizard_available": has_own_ai_key(request.user),
+        "trip_filter": trip_filter,
+        "sort": sort,
+        "all_count": all_count,
+        "active_count": active_count,
+        "shared_count": shared_count,
+        "draft_count": draft_count,
+        "archived_count": archived_count,
+        "top_active_trips": top_active_trips,
+        "table_rows": table_rows,
     }
     return TemplateResponse(request, template, context)
 

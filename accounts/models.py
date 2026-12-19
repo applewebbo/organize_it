@@ -58,13 +58,6 @@ class Profile(models.Model):
         ("map", _("Map")),
     ]
 
-    SORT_CHOICES = [
-        ("date_asc", _("Date (oldest first)")),
-        ("date_desc", _("Date (newest first)")),
-        ("name_asc", _("Name (A-Z)")),
-        ("name_desc", _("Name (Z-A)")),
-    ]
-
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
     fav_trip = models.ForeignKey(
         "trips.Trip",
@@ -107,12 +100,6 @@ class Profile(models.Model):
         max_length=4,
         choices=MAP_VIEW_CHOICES,
         default="list",
-    )
-    trip_sort_preference = models.CharField(
-        _("Trip sorting"),
-        max_length=10,
-        choices=SORT_CHOICES,
-        default="date_asc",
     )
 
     # Home Address (for transfer pre-fill)

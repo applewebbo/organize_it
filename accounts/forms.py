@@ -70,7 +70,6 @@ class ProfileUpdateForm(forms.ModelForm):
             "currency",
             "language",
             "default_map_view",
-            "trip_sort_preference",
             "use_system_theme",
             "show_transfer_info",
             "show_weather",
@@ -85,7 +84,6 @@ class ProfileUpdateForm(forms.ModelForm):
             "currency": _("Preferred currency"),
             "language": _("Email language"),
             "default_map_view": _("Default event view"),
-            "trip_sort_preference": _("Sort trips by"),
             "use_system_theme": _("Use your device's light/dark system setting."),
             "show_transfer_info": _("Show transfer info"),
             "show_weather": _("Show weather forecast"),
@@ -108,9 +106,6 @@ class ProfileUpdateForm(forms.ModelForm):
             "avatar": AvatarRadioSelect(),
             "currency": forms.Select(attrs={"class": "select select-bordered w-full"}),
             "default_map_view": forms.Select(
-                attrs={"class": "select select-bordered w-full"}
-            ),
-            "trip_sort_preference": forms.Select(
                 attrs={"class": "select select-bordered w-full"}
             ),
             "language": forms.Select(attrs={"class": "select select-bordered w-full"}),
@@ -144,5 +139,4 @@ class ProfileUpdateForm(forms.ModelForm):
             )
         else:
             fav_trip_field.queryset = Trip.objects.none()
-        self.fields["trip_sort_preference"].empty_label = None
         self.fields["default_map_view"].empty_label = None

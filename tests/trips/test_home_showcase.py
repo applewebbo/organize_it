@@ -5,7 +5,6 @@ import pytest
 import time_machine
 from django.urls import reverse
 
-from trips.models import ChecklistItem, MainTransfer
 from tests.accounts.factories import UserFactory
 from tests.trips.factories import (
     ExpenseFactory,
@@ -15,6 +14,7 @@ from tests.trips.factories import (
     StayFactory,
     TripFactory,
 )
+from trips.models import ChecklistItem, MainTransfer
 
 pytestmark = pytest.mark.django_db
 

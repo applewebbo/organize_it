@@ -130,14 +130,6 @@
                                         {% endif %}
                                     </div>
                                     <div>
-                                        <label for="{{ profile_form.trip_sort_preference.id_for_label }}"
-                                               class="mb-2 block font-medium">{{ profile_form.trip_sort_preference.label }}</label>
-                                        {{ profile_form.trip_sort_preference }}
-                                        {% if profile_form.trip_sort_preference.errors %}
-                                            <div class="text-error mt-1 text-sm">{{ profile_form.trip_sort_preference.errors }}</div>
-                                        {% endif %}
-                                    </div>
-                                    <div>
                                         <label for="{{ profile_form.language.id_for_label }}"
                                                class="mb-2 block font-medium">{{ profile_form.language.label }}</label>
                                         {{ profile_form.language }}
