@@ -1,74 +1,80 @@
 {% load i18n %}
-<div x-data="wizardStages()" class="grid gap-4">
+<div x-data="wizardStages()" class="p2-form-grid">
     {% if form.non_field_errors %}
-        <div class="alert alert-error alert-soft alert-sm">
-            <i class="ph-bold ph-warning i-sm"></i>
+        <div class="alert alert-error alert-soft alert-sm col-span-full">
+            <i class="ph-bold ph-warning i-sm" aria-hidden="true"></i>
             <span>{{ form.non_field_errors|join:" " }}</span>
         </div>
     {% endif %}
-    <label class="floating-label">
-        <span>{% translate "Title" %}</span>
-        <input type="text"
+    <div class="p2-field col-span-full">
+        <label for="id_wizard_title">{% translate "Title" %}</label>
+        <input id="id_wizard_title"
+               type="text"
                name="title"
                value="{{ form.title.value|default:'' }}"
                placeholder="{% translate 'Title' %}"
-               class="input input-bordered w-full"
+               class="p2-input"
                required>
-    </label>
-    {% if form.title.errors %}<p class="text-error text-sm">{{ form.title.errors|join:" " }}</p>{% endif %}
-    <div class="grid gap-4 sm:grid-cols-2">
-        <label class="floating-label">
-            <span>{% translate "Start date" %}</span>
-            <input type="date"
-                   name="start_date"
-                   x-model="startDate"
-                   value="{{ form.start_date.value|default:'' }}"
-                   class="input input-bordered w-full"
-                   required>
-        </label>
-        <label class="floating-label">
-            <span>{% translate "End date" %}</span>
-            <input type="date"
-                   name="end_date"
-                   x-model="endDate"
-                   value="{{ form.end_date.value|default:'' }}"
-                   class="input input-bordered w-full"
-                   required>
-        </label>
+        {% if form.title.errors %}<p class="text-error text-sm">{{ form.title.errors|join:" " }}</p>{% endif %}
     </div>
-    {% if form.end_date.errors %}<p class="text-error text-sm">{{ form.end_date.errors|join:" " }}</p>{% endif %}
-    <div class="grid gap-3">
-        <div class="flex items-center justify-between">
-            <h4 class="font-semibold">{% translate "Stages" %}</h4>
-            <span class="text-sm"
-                  :class="nightsMatch ? 'text-success' : 'text-error'"
+    <div class="p2-field">
+        <label for="id_wizard_start_date">{% translate "Start date" %}</label>
+        <input id="id_wizard_start_date"
+               type="date"
+               name="start_date"
+               x-model="startDate"
+               value="{{ form.start_date.value|default:'' }}"
+               class="p2-input num"
+               required>
+    </div>
+    <div class="p2-field">
+        <label for="id_wizard_end_date">{% translate "End date" %}</label>
+        <input id="id_wizard_end_date"
+               type="date"
+               name="end_date"
+               x-model="endDate"
+               value="{{ form.end_date.value|default:'' }}"
+               class="p2-input num"
+               required>
+        {% if form.end_date.errors %}<p class="text-error text-sm">{{ form.end_date.errors|join:" " }}</p>{% endif %}
+    </div>
+    <div class="p2-field col-span-full">
+        <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+            <label class="m-0">{% translate "Stages" %}</label>
+            <span class="tag num"
+                  :class="nightsMatch ? 'tag-primary' : 'tag-accent'"
                   x-text="nightsSummary"></span>
         </div>
-        <template x-for="(stage, index) in stages" :key="index">
-            <div class="join w-full">
-                <input type="text"
-                       class="input input-bordered join-item w-full"
-                       :placeholder="index === 0 ? '{% translate "Main destination" %}' : '{% translate "Destination" %}'"
-                       x-model="stage.destination">
-                <input type="number"
-                       min="1"
-                       class="input input-bordered join-item w-24"
-                       :placeholder="'{% translate "Nights" %}'"
-                       x-model.number="stage.nights">
-                <button type="button"
-                        class="btn btn-outline btn-error join-item"
-                        x-show="stages.length > 1"
-                        x-on:click="removeStage(index)">
-                    <i class="ph-bold ph-trash i-sm"></i>
-                </button>
-            </div>
-        </template>
-        <button type="button"
-                class="btn btn-outline btn-sm w-fit"
-                x-on:click="addStage()">
-            <i class="ph-bold ph-plus i-sm"></i>
-            {% translate "Add stage" %}
-        </button>
+        <div class="flex flex-col gap-2">
+            <template x-for="(stage, index) in stages" :key="index">
+                <div class="grid grid-cols-[minmax(0,1fr)_92px_auto] items-center gap-2">
+                    <input type="text"
+                           class="p2-input"
+                           :placeholder="index === 0 ? '{% translate "Main destination" %}' : '{% translate "Destination" %}'"
+                           x-model="stage.destination">
+                    <input type="number"
+                           min="1"
+                           class="p2-input num"
+                           :placeholder="'{% translate "Nights" %}'"
+                           x-model.number="stage.nights">
+                    <button type="button"
+                            class="p2-icon-circle text-error h-8 w-8"
+                            x-show="stages.length > 1"
+                            x-on:click="removeStage(index)"
+                            aria-label="{% translate 'Remove stage' %}">
+                        <i class="ph-bold ph-trash i-xs" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </template>
+        </div>
+        <div class="mt-2">
+            <button type="button"
+                    class="btn btn-xs btn-outline gap-1"
+                    x-on:click="addStage()">
+                <i class="ph-bold ph-plus i-xs" aria-hidden="true"></i>
+                {% translate "Add stage" %}
+            </button>
+        </div>
         {% if form.stages.errors %}<p class="text-error text-sm">{{ form.stages.errors|join:" " }}</p>{% endif %}
     </div>
     <input type="hidden" name="stages" :value="JSON.stringify(stages)">

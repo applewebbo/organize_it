@@ -1633,3 +1633,53 @@ body.oi-body {
   background: var(--primary-soft);
   color: var(--primary);
 }
+
+/* Proposal 2 Stepper (Wizard) */
+.p2-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.p2-step {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.p2-step.is-done {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  color: var(--text);
+}
+.p2-step.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.p2-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface2);
+  color: var(--text);
+  flex-shrink: 0;
+}
+.p2-step.is-active .p2-step-num {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+@media (max-width: 760px) {
+  .p2-stepper {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,37 +1,37 @@
 {% load i18n %}
-<div id="wizard-content" class="mx-auto max-w-2xl">
+<div id="wizard-content">
     {% include "trips/wizard/steps-indicator.html" with step=2 %}
-    <div class="card bg-base-100 border-base-300 mt-6 border shadow-sm">
-        <div class="card-body">
-            <h2 class="card-title">{% translate "AI day planning" %}</h2>
-            <p class="text-base-content/70 text-sm">
-                {% blocktranslate with title=trip.title %}Let AI draft a day-by-day plan for <strong>{{ title }}</strong>. You choose which days to keep.{% endblocktranslate %}
-            </p>
-            <div id="wizard-ai-results" class="mt-4">
-                <form hx-post="{% url 'trips:wizard-ai-generate' trip.pk %}"
-                      hx-target="#wizard-ai-results"
-                      hx-swap="innerHTML"
-                      hx-disable="button[type='submit']">
-                    {% csrf_token %}
-                    <input type="text"
-                           name="notes"
-                           maxlength="500"
-                           placeholder="{% translate 'Notes for the AI (optional)…' %}"
-                           autocomplete="off"
-                           class="input input-sm input-bordered mb-3 w-full" />
-                    <button type="submit" class="btn btn-primary w-full">
-                        <i class="ph-bold ph-magic-wand i-sm htmx-hide-on-request"></i>
-                        <span class="loading loading-spinner loading-sm htmx-indicator"></span>
-                        {% translate "Generate itinerary" %}
-                    </button>
-                </form>
-            </div>
-            <div class="mt-6 flex items-center justify-end">
-                <a hx-get="{% url 'trips:wizard-stays' trip.pk %}"
-                   hx-target="#wizard-content"
-                   hx-swap="outerHTML"
-                   class="btn btn-ghost btn-sm">{% translate "Skip this step" %}</a>
-            </div>
+    <section class="p2-surface p-5 sm:p-6">
+        <h2 class="font-lora text-xl font-semibold">{% translate "AI day planning" %}</h2>
+        <p class="text-base-content/65 mt-1 text-sm">
+            {% blocktranslate with title=trip.title %}Let AI draft a day-by-day plan for <strong>{{ title }}</strong>. You choose which days to keep.{% endblocktranslate %}
+        </p>
+        <div id="wizard-ai-results" class="mt-4">
+            <form hx-post="{% url 'trips:wizard-ai-generate' trip.pk %}"
+                  hx-target="#wizard-ai-results"
+                  hx-swap="innerHTML"
+                  hx-disable="button[type='submit']"
+                  class="flex flex-col gap-2.5">
+                {% csrf_token %}
+                <input type="text"
+                       name="notes"
+                       maxlength="500"
+                       placeholder="{% translate 'Notes for the AI (optional)…' %}"
+                       autocomplete="off"
+                       class="p2-input" />
+                <button type="submit" class="btn btn-sm btn-outline w-full gap-1.5">
+                    <i class="ph-bold ph-magic-wand i-sm htmx-hide-on-request"
+                       aria-hidden="true"></i>
+                    <span class="loading loading-spinner loading-sm htmx-indicator"></span>
+                    {% translate "Generate itinerary" %}
+                </button>
+            </form>
         </div>
-    </div>
+        <div class="mt-6 flex items-center justify-end">
+            <a hx-get="{% url 'trips:wizard-stays' trip.pk %}"
+               hx-target="#wizard-content"
+               hx-swap="outerHTML"
+               class="btn btn-ghost btn-sm">{% translate "Skip this step" %}</a>
+        </div>
+    </section>
 </div>
