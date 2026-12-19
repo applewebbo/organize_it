@@ -1,0 +1,1 @@
+../../all/00000/00154-487-restyle-p2-detail-cols-grid-and-p2-detail-aside-cards.md

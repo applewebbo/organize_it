@@ -1,385 +1,288 @@
 {% load i18n trip_tags %}
 <section id="main-transfers"
-         class="mb-8"
+         class="p2-surface p2-route-card"
          hx-get="{% url 'trips:main-transfers-section' trip.pk %}"
          hx-target="#main-transfers"
          hx-swap="outerHTML"
          hx-trigger="tripModified from:body">
-    <div class="card card-border bg-base-100 shadow">
-        <div class="card-body p-4 sm:p-6">
-            <h2 class="text-xl font-medium sm:text-2xl">{% translate "How to Get There" %}</h2>
-            <div class="mt-2 grid grid-cols-1 gap-4 sm:mt-3">
-                <!-- Arrival Transfer -->
-                <div class="relative flex flex-col rounded-lg border border-slate-300 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-100/30" x-data>
-                    {% if arrival_transfer %}
-                        <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-lg sm:hidden"
-                             aria-hidden="true">
-                            <div class="absolute top-1/2 right-0 flex w-1/2 -translate-y-1/2 justify-end pr-4 select-none">
-                                {% if arrival_transfer.type == 1 %}
-                                    <i class="ph-bold ph-airplane-takeoff text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% elif arrival_transfer.type == 2 %}
-                                    <i class="ph-bold ph-train text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% elif arrival_transfer.type == 3 %}
-                                    <i class="ph-bold ph-car text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% else %}
-                                    <i class="ph-bold ph-bus text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% endif %}
-                            </div>
-                        </div>
-                    {% endif %}
-                    <div class="flex relative gap-2 justify-between items-start {% if arrival_transfer %}mb-3{% else %}sm:mb-3{% endif %}">
-                        <div class="flex items-center gap-2">
-                            {% if arrival_transfer %}
-                                <div class="hidden shrink-0 self-center rounded-md border-2 border-slate-300 bg-white p-1.5 text-slate-500 sm:block dark:border-slate-700 dark:bg-slate-700 dark:text-slate-300">
-                                    {% if arrival_transfer.type == 1 %}
-                                        <i class="ph-bold ph-airplane-takeoff align-sub text-xl"></i>
-                                    {% elif arrival_transfer.type == 2 %}
-                                        <i class="ph-bold ph-train align-sub text-xl"></i>
-                                    {% elif arrival_transfer.type == 3 %}
-                                        <i class="ph-bold ph-car align-sub text-xl"></i>
-                                    {% else %}
-                                        <i class="ph-bold ph-bus align-sub text-xl"></i>
-                                    {% endif %}
-                                </div>
-                            {% endif %}
-                            <h4 class="text-base font-semibold text-slate-600 dark:text-slate-200">
-                                {% if arrival_transfer %}
-                                    <a hx-get="{% url 'trips:main-transfer-detail' pk=arrival_transfer.pk %}"
-                                       hx-target="#dialog"
-                                       hx-swap="innerHTML"
-                                       @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                       class="link">{% translate "Arrival" %}</a>
-                                {% else %}
-                                    {% translate "Arrival" %}
-                                {% endif %}
-                            </h4>
-                        </div>
-                        {% if not arrival_transfer %}
-                            <button type="button"
-                                    class="btn btn-xs btn-primary btn-soft sm:btn-sm"
-                                    hx-get="{% url 'trips:arrival-transfer-modal' trip.pk %}"
-                                    hx-target="#dialog"
-                                    hx-swap="innerHTML"
-                                    @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                <i class="ph-bold ph-plus i-sm"></i>
-                                {% translate "Add" %}
-                            </button>
+    <!-- Arrival Transfer -->
+    <div x-data>
+        {% if arrival_transfer %}
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span class="inline-flex min-w-0 items-center gap-2">
+                    <span class="p2-token p2-token-sm p2-token-train">
+                        {% if arrival_transfer.type == 1 %}
+                            <i class="ph-bold ph-airplane-takeoff" aria-hidden="true"></i>
+                        {% elif arrival_transfer.type == 2 %}
+                            <i class="ph-bold ph-train" aria-hidden="true"></i>
+                        {% elif arrival_transfer.type == 3 %}
+                            <i class="ph-bold ph-car" aria-hidden="true"></i>
+                        {% else %}
+                            <i class="ph-bold ph-bus" aria-hidden="true"></i>
                         {% endif %}
-                    </div>
-                    {% if arrival_transfer %}
-                        <div class="relative space-y-1 text-sm md:grid md:grid-cols-2 md:items-baseline md:space-y-0 md:gap-x-4 md:gap-y-1">
-                            {% if arrival_transfer.type == 1 or arrival_transfer.type == 2 %}
-                                <p class="md:order-1">
-                                    <strong>{% translate "From:" %}</strong> {{ arrival_transfer.origin_name }}
-                                </p>
-                                <p class="md:order-3">
-                                    <strong>{% translate "To:" %}</strong> {{ arrival_transfer.destination_name }}
-                                </p>
-                            {% else %}
-                                <p class="md:order-1">
-                                    <strong>{% translate "From:" %}</strong> {{ arrival_transfer.origin_address }}
-                                </p>
-                                <p class="md:order-3">
-                                    <strong>{% translate "To:" %}</strong> {{ arrival_transfer.destination_address }}
-                                </p>
-                            {% endif %}
-                            <p class="md:order-2">
-                                <strong>{% translate "Departure:" %}</strong> {{ arrival_transfer.start_time }}
-                            </p>
-                            <p class="md:order-4">
-                                <strong>{% translate "Arrival:" %}</strong> {{ arrival_transfer.end_time }}
-                                {% if arrival_transfer.end_time and arrival_transfer.type == 3 %}
-                                    <span class="text-base-content/50">({% translate "estimated" %})</span>
-                                {% endif %}
-                            </p>
-                        </div>
-                        {# Connection to first event/stay #}
-                        <div class="relative mt-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                {% if arrival_transfer.connection %}
-                                    <p class="flex items-center gap-2 text-sm">
-                                        <strong>{% translate "Transfer:" %}</strong>
-                                        {% with mode=arrival_transfer.connection.transport_mode %}
-                                            <i class="ph-bold i-sm text-base-content/50 {% if mode == 'driving' %}ph-car{% endif %} {% if mode == 'walking' %}ph-person-simple-walk{% endif %} {% if mode == 'bicycling' %}ph-bicycle{% endif %} {% if mode == 'transit' %}ph-train{% endif %}"
-                                               aria-hidden="true"></i>
-                                        {% endwith %}
-                                        → {{ arrival_transfer.connection.destination.name }}
-                                        {% if arrival_transfer.connection.google_maps_url %}
-                                            <a href="{{ arrival_transfer.connection.google_maps_url }}"
-                                               target="_blank"
-                                               rel="noopener noreferrer"
-                                               class="btn btn-xs btn-circle btn-ghost"
-                                               aria-label="{% translate 'Open in Google Maps' %}">
-                                                <i class="ph-bold ph-map-trifold i-sm" aria-hidden="true"></i>
-                                            </a>
-                                        {% endif %}
-                                    </p>
-                                {% endif %}
-                                <div class="ms-auto mt-2 flex flex-wrap items-center justify-end gap-1">
-                                    {# Train status button #}
-                                    {% if arrival_transfer.type == 2 %}
-                                        {% with travel_day=trip.start_date %}
-                                            <span class="{% if today != travel_day %}tooltip tooltip-top{% endif %}"
-                                                  {% if today != travel_day %}data-tip="{% translate 'Available only on the day of travel' %}"{% endif %}>
-                                                <a href="{% url 'trips:train-status-redirect' arrival_transfer.pk %}"
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                   class="btn btn-xs btn-stay-card sm:btn-sm {% if today != travel_day %}btn-disabled{% endif %}"
-                                                   {% if today == travel_day %}title="{% if arrival_transfer.train_number %}{% translate 'Train status' %}{% else %}{% translate 'Station departures' %}{% endif %}"{% endif %}>
-                                                    <i class="ph-bold ph-train-simple i-sm"></i>
-                                                    <span class="hidden sm:inline">
-                                                        {% if arrival_transfer.train_number %}
-                                                            {% translate "Train status" %}
-                                                        {% else %}
-                                                            {% translate "Station departures" %}
-                                                        {% endif %}
-                                                    </span>
-                                                </a>
-                                            </span>
-                                        {% endwith %}
-                                    {% endif %}
-                                    {# Flight status button #}
-                                    {% if arrival_transfer.type == 1 %}
-                                        {% with travel_day=trip.start_date flight_active=arrival_transfer.flight_number|default:arrival_origin_icao %}
-                                            <span class="{% if not today == travel_day or not flight_active %}tooltip tooltip-top{% endif %}"
-                                                  {% if not today == travel_day %}
-                                                  data-tip="{% translate 'Available only on the day of travel' %}"
-                                                  {% elif not flight_active %}
-                                                  data-tip="{% translate 'Add a flight number to enable flight status' %}"
-                                                  {% endif %}>
-                                                <a href="{% url 'trips:flight-status-redirect' arrival_transfer.pk %}"
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                   class="btn btn-xs btn-stay-card sm:btn-sm {% if not today == travel_day or not flight_active %}btn-disabled{% endif %}"
-                                                   {% if today == travel_day and flight_active %}title="{% if arrival_transfer.flight_number %}{% translate 'Flight status' %}{% else %}{% translate 'Airport departures' %}{% endif %}"{% endif %}>
-                                                    <i class="ph-bold ph-airplane i-sm"></i>
-                                                    <span class="hidden sm:inline">
-                                                        {% if arrival_transfer.flight_number %}
-                                                            {% translate "Flight status" %}
-                                                        {% else %}
-                                                            {% translate "Airport departures" %}
-                                                        {% endif %}
-                                                    </span>
-                                                </a>
-                                            </span>
-                                        {% endwith %}
-                                    {% endif %}
-                                    {# Transfer connection #}
-                                    <button type="button"
-                                            class="btn btn-xs btn-stay-card sm:btn-sm"
-                                            hx-get="{% url 'trips:main-transfer-connection-modal' arrival_transfer.pk %}"
-                                            hx-target="#dialog"
-                                            hx-swap="innerHTML"
-                                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                            title="{% if arrival_transfer.connection %}{% translate 'Edit connection' %}{% else %}{% translate 'Add connection' %}{% endif %}">
-                                        <i class="ph-bold ph-line-segment i-sm"></i>
-                                        <span class="hidden sm:inline">{% translate "Transfer" %}</span>
-                                    </button>
-                                    {# Attachment #}
-                                    <button type="button"
-                                            class="btn btn-xs btn-stay-card sm:btn-sm"
-                                            x-data
-                                            hx-get="{% url 'trips:attachment-upload-modal' trip.pk 'main' %}?object_id={{ arrival_transfer.pk }}"
-                                            hx-target="#dialog"
-                                            hx-swap="innerHTML"
-                                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                            title="{% translate 'Add document' %}">
-                                        <i class="ph-bold ph-paperclip i-sm"></i>
-                                        <span class="hidden sm:inline">{% translate "Attachment" %}</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    {% else %}
-                        <p class="text-base-content/60 hidden text-sm sm:block">{% translate "No arrival transfer added yet." %}</p>
-                    {% endif %}
-                </div>
-                <!-- Departure Transfer -->
-                <div class="relative flex flex-col rounded-lg border border-slate-300 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-100/30" x-data>
-                    {% if departure_transfer %}
-                        <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-lg sm:hidden"
-                             aria-hidden="true">
-                            <div class="absolute top-1/2 right-0 flex w-1/2 -translate-y-1/2 justify-end pr-4 select-none">
-                                {% if departure_transfer.type == 1 %}
-                                    <i class="ph-bold ph-airplane-landing text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% elif departure_transfer.type == 2 %}
-                                    <i class="ph-bold ph-train text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% elif departure_transfer.type == 3 %}
-                                    <i class="ph-bold ph-car text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% else %}
-                                    <i class="ph-bold ph-bus text-base-content text-[4rem] opacity-[0.07]"></i>
-                                {% endif %}
-                            </div>
-                        </div>
-                    {% endif %}
-                    <div class="flex relative gap-2 justify-between items-start {% if departure_transfer %}mb-3{% else %}sm:mb-3{% endif %}">
-                        <div class="flex items-center gap-2">
-                            {% if departure_transfer %}
-                                <div class="hidden shrink-0 self-center rounded-md border-2 border-slate-300 bg-white p-1.5 text-slate-500 sm:block dark:border-slate-700 dark:bg-slate-700 dark:text-slate-300">
-                                    {% if departure_transfer.type == 1 %}
-                                        <i class="ph-bold ph-airplane-landing align-sub text-xl"></i>
-                                    {% elif departure_transfer.type == 2 %}
-                                        <i class="ph-bold ph-train align-sub text-xl"></i>
-                                    {% elif departure_transfer.type == 3 %}
-                                        <i class="ph-bold ph-car align-sub text-xl"></i>
-                                    {% else %}
-                                        <i class="ph-bold ph-bus align-sub text-xl"></i>
-                                    {% endif %}
-                                </div>
-                            {% endif %}
-                            <h4 class="text-base font-semibold text-slate-600 dark:text-slate-200">
-                                {% if departure_transfer %}
-                                    <a hx-get="{% url 'trips:main-transfer-detail' pk=departure_transfer.pk %}"
-                                       hx-target="#dialog"
-                                       hx-swap="innerHTML"
-                                       @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                       class="link">{% translate "Departure" %}</a>
-                                {% else %}
-                                    {% translate "Departure" %}
-                                {% endif %}
-                            </h4>
-                        </div>
-                        {% if not departure_transfer %}
-                            <button type="button"
-                                    class="btn btn-xs btn-primary btn-soft sm:btn-sm"
-                                    hx-get="{% url 'trips:departure-transfer-modal' trip.pk %}"
-                                    hx-target="#dialog"
-                                    hx-swap="innerHTML"
-                                    @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                <i class="ph-bold ph-plus i-sm"></i>
-                                {% translate "Add" %}
-                            </button>
+                    </span>
+                    <a hx-get="{% url 'trips:main-transfer-detail' pk=arrival_transfer.pk %}"
+                       hx-target="#dialog"
+                       hx-swap="innerHTML"
+                       @click="$dispatch('open-modal'); document.activeElement.blur()"
+                       class="truncate font-semibold hover:underline">
+                        {% if arrival_transfer.type == 1 or arrival_transfer.type == 2 %}
+                            {{ arrival_transfer.origin_name }} → {{ arrival_transfer.destination_name }}
+                        {% else %}
+                            {{ arrival_transfer.origin_address }} → {{ arrival_transfer.destination_address }}
                         {% endif %}
-                    </div>
-                    {% if departure_transfer %}
-                        <div class="relative space-y-1 text-sm md:grid md:grid-cols-2 md:items-baseline md:space-y-0 md:gap-x-4 md:gap-y-1">
-                            {% if departure_transfer.type == 1 or departure_transfer.type == 2 %}
-                                <p class="md:order-1">
-                                    <strong>{% translate "From:" %}</strong> {{ departure_transfer.origin_name }}
-                                </p>
-                                <p class="md:order-3">
-                                    <strong>{% translate "To:" %}</strong> {{ departure_transfer.destination_name }}
-                                </p>
-                            {% else %}
-                                <p class="md:order-1">
-                                    <strong>{% translate "From:" %}</strong> {{ departure_transfer.origin_address }}
-                                </p>
-                                <p class="md:order-3">
-                                    <strong>{% translate "To:" %}</strong> {{ departure_transfer.destination_address }}
-                                </p>
-                            {% endif %}
-                            <p class="md:order-2">
-                                <strong>{% translate "Departure:" %}</strong> {{ departure_transfer.start_time }}
-                            </p>
-                            <p class="md:order-4">
-                                <strong>{% translate "Arrival:" %}</strong> {{ departure_transfer.end_time }}
-                                {% if departure_transfer.end_time and departure_transfer.type == 3 %}
-                                    <span class="text-base-content/50">({% translate "estimated" %})</span>
-                                {% endif %}
-                            </p>
-                        </div>
-                        {# Connection from last event/stay #}
-                        <div class="relative mt-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                {% if departure_transfer.connection %}
-                                    <p class="flex items-center gap-2 text-sm">
-                                        <strong>{% translate "Transfer:" %}</strong>
-                                        {{ departure_transfer.connection.destination.name }} →
-                                        {% with mode=departure_transfer.connection.transport_mode %}
-                                            <i class="ph-bold i-sm text-base-content/50 {% if mode == 'driving' %}ph-car{% endif %} {% if mode == 'walking' %}ph-person-simple-walk{% endif %} {% if mode == 'bicycling' %}ph-bicycle{% endif %} {% if mode == 'transit' %}ph-train{% endif %}"
-                                               aria-hidden="true"></i>
-                                        {% endwith %}
-                                        {% if departure_transfer.connection.google_maps_url %}
-                                            <a href="{{ departure_transfer.connection.google_maps_url }}"
-                                               target="_blank"
-                                               rel="noopener noreferrer"
-                                               class="btn btn-xs btn-circle btn-ghost"
-                                               aria-label="{% translate 'Open in Google Maps' %}">
-                                                <i class="ph-bold ph-map-trifold i-sm" aria-hidden="true"></i>
-                                            </a>
+                    </a>
+                </span>
+                <span class="tag tag-primary tabular-nums">
+                    {{ trip.start_date|date:"j M" }} · {{ arrival_transfer.start_time|time:"H:i" }}–{{ arrival_transfer.end_time|time:"H:i" }}
+                </span>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                {% if arrival_transfer.connection %}
+                    <span class="text-base-content/70 inline-flex items-center gap-1.5">
+                        {% with mode=arrival_transfer.connection.transport_mode %}
+                            <i class="ph-bold {% if mode == 'driving' %}ph-car{% elif mode == 'walking' %}ph-person-simple-walk{% elif mode == 'bicycling' %}ph-bicycle{% else %}ph-train{% endif %}"
+                               aria-hidden="true"></i>
+                        {% endwith %}
+                        → {{ arrival_transfer.connection.destination.name }}
+                        {% if arrival_transfer.connection.google_maps_url %}
+                            <a href="{{ arrival_transfer.connection.google_maps_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-xs btn-circle btn-ghost"
+                               aria-label="{% translate 'Open in Google Maps' %}">
+                                <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
+                            </a>
+                        {% endif %}
+                    </span>
+                {% endif %}
+                <div class="ms-auto flex flex-wrap items-center gap-1">
+                    {% if arrival_transfer.type == 2 %}
+                        {% with travel_day=trip.start_date %}
+                            <span class="{% if today != travel_day %}tooltip tooltip-top{% endif %}"
+                                  {% if today != travel_day %}data-tip="{% translate 'Available only on the day of travel' %}"{% endif %}>
+                                <a href="{% url 'trips:train-status-redirect' arrival_transfer.pk %}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-xs btn-ghost {% if today != travel_day %}btn-disabled{% endif %}"
+                                   {% if today == travel_day %}title="{% if arrival_transfer.train_number %}{% translate 'Train status' %}{% else %}{% translate 'Station departures' %}{% endif %}"{% endif %}>
+                                    <i class="ph-bold ph-train-simple" aria-hidden="true"></i>
+                                    <span class="hidden sm:inline">
+                                        {% if arrival_transfer.train_number %}
+                                            {% translate "Train status" %}
+                                        {% else %}
+                                            {% translate "Station departures" %}
                                         {% endif %}
-                                    </p>
-                                {% endif %}
-                                <div class="ms-auto mt-2 flex flex-wrap items-center justify-end gap-1">
-                                    {# Train status button #}
-                                    {% if departure_transfer.type == 2 %}
-                                        {% with travel_day=trip.end_date %}
-                                            <span class="{% if today != travel_day %}tooltip tooltip-top{% endif %}"
-                                                  {% if today != travel_day %}data-tip="{% translate 'Available only on the day of travel' %}"{% endif %}>
-                                                <a href="{% url 'trips:train-status-redirect' departure_transfer.pk %}"
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                   class="btn btn-xs btn-stay-card sm:btn-sm {% if today != travel_day %}btn-disabled{% endif %}"
-                                                   {% if today == travel_day %}title="{% if departure_transfer.train_number %}{% translate 'Train status' %}{% else %}{% translate 'Station departures' %}{% endif %}"{% endif %}>
-                                                    <i class="ph-bold ph-train-simple i-sm"></i>
-                                                    <span class="hidden sm:inline">
-                                                        {% if departure_transfer.train_number %}
-                                                            {% translate "Train status" %}
-                                                        {% else %}
-                                                            {% translate "Station departures" %}
-                                                        {% endif %}
-                                                    </span>
-                                                </a>
-                                            </span>
-                                        {% endwith %}
-                                    {% endif %}
-                                    {# Flight status button #}
-                                    {% if departure_transfer.type == 1 %}
-                                        {% with travel_day=trip.end_date flight_active=departure_transfer.flight_number|default:departure_origin_icao %}
-                                            <span class="{% if not today == travel_day or not flight_active %}tooltip tooltip-top{% endif %}"
-                                                  {% if not today == travel_day %}
-                                                  data-tip="{% translate 'Available only on the day of travel' %}"
-                                                  {% elif not flight_active %}
-                                                  data-tip="{% translate 'Add a flight number to enable flight status' %}"
-                                                  {% endif %}>
-                                                <a href="{% url 'trips:flight-status-redirect' departure_transfer.pk %}"
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                   class="btn btn-xs btn-stay-card sm:btn-sm {% if not today == travel_day or not flight_active %}btn-disabled{% endif %}"
-                                                   {% if today == travel_day and flight_active %}title="{% if departure_transfer.flight_number %}{% translate 'Flight status' %}{% else %}{% translate 'Airport departures' %}{% endif %}"{% endif %}>
-                                                    <i class="ph-bold ph-airplane i-sm"></i>
-                                                    <span class="hidden sm:inline">
-                                                        {% if departure_transfer.flight_number %}
-                                                            {% translate "Flight status" %}
-                                                        {% else %}
-                                                            {% translate "Airport departures" %}
-                                                        {% endif %}
-                                                    </span>
-                                                </a>
-                                            </span>
-                                        {% endwith %}
-                                    {% endif %}
-                                    {# Transfer connection #}
-                                    <button type="button"
-                                            class="btn btn-xs btn-stay-card sm:btn-sm"
-                                            hx-get="{% url 'trips:main-transfer-connection-modal' departure_transfer.pk %}"
-                                            hx-target="#dialog"
-                                            hx-swap="innerHTML"
-                                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                            title="{% if departure_transfer.connection %}{% translate 'Edit connection' %}{% else %}{% translate 'Add connection' %}{% endif %}">
-                                        <i class="ph-bold ph-line-segment i-sm"></i>
-                                        <span class="hidden sm:inline">{% translate "Transfer" %}</span>
-                                    </button>
-                                    {# Attachment #}
-                                    <button type="button"
-                                            class="btn btn-xs btn-stay-card sm:btn-sm"
-                                            x-data
-                                            hx-get="{% url 'trips:attachment-upload-modal' trip.pk 'main' %}?object_id={{ departure_transfer.pk }}"
-                                            hx-target="#dialog"
-                                            hx-swap="innerHTML"
-                                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                            title="{% translate 'Add document' %}">
-                                        <i class="ph-bold ph-paperclip i-sm"></i>
-                                        <span class="hidden sm:inline">{% translate "Attachment" %}</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    {% else %}
-                        <p class="text-base-content/60 hidden text-sm sm:block">{% translate "No departure transfer added yet." %}</p>
+                                    </span>
+                                </a>
+                            </span>
+                        {% endwith %}
                     {% endif %}
+                    {% if arrival_transfer.type == 1 %}
+                        {% with travel_day=trip.start_date flight_active=arrival_transfer.flight_number|default:arrival_origin_icao %}
+                            <span class="{% if not today == travel_day or not flight_active %}tooltip tooltip-top{% endif %}"
+                                  {% if not today == travel_day %}
+                                  data-tip="{% translate 'Available only on the day of travel' %}"
+                                  {% elif not flight_active %}
+                                  data-tip="{% translate 'Add a flight number to enable flight status' %}"
+                                  {% endif %}>
+                                <a href="{% url 'trips:flight-status-redirect' arrival_transfer.pk %}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-xs btn-ghost {% if not today == travel_day or not flight_active %}btn-disabled{% endif %}"
+                                   {% if today == travel_day and flight_active %}title="{% if arrival_transfer.flight_number %}{% translate 'Flight status' %}{% else %}{% translate 'Airport departures' %}{% endif %}"{% endif %}>
+                                    <i class="ph-bold ph-airplane" aria-hidden="true"></i>
+                                    <span class="hidden sm:inline">
+                                        {% if arrival_transfer.flight_number %}
+                                            {% translate "Flight status" %}
+                                        {% else %}
+                                            {% translate "Airport departures" %}
+                                        {% endif %}
+                                    </span>
+                                </a>
+                            </span>
+                        {% endwith %}
+                    {% endif %}
+                    <button type="button"
+                            class="btn btn-xs btn-ghost"
+                            hx-get="{% url 'trips:main-transfer-connection-modal' arrival_transfer.pk %}"
+                            hx-target="#dialog"
+                            hx-swap="innerHTML"
+                            @click="$dispatch('open-modal'); document.activeElement.blur()"
+                            title="{% if arrival_transfer.connection %}{% translate 'Edit connection' %}{% else %}{% translate 'Add connection' %}{% endif %}">
+                        <i class="ph-bold ph-line-segment" aria-hidden="true"></i>
+                        <span class="hidden sm:inline">{% translate "Transfer" %}</span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-xs btn-ghost"
+                            hx-get="{% url 'trips:attachment-upload-modal' trip.pk 'main' %}?object_id={{ arrival_transfer.pk }}"
+                            hx-target="#dialog"
+                            hx-swap="innerHTML"
+                            @click="$dispatch('open-modal'); document.activeElement.blur()"
+                            title="{% translate 'Add document' %}">
+                        <i class="ph-bold ph-paperclip" aria-hidden="true"></i>
+                        <span class="hidden sm:inline">{% translate "Attachment" %}</span>
+                    </button>
                 </div>
             </div>
-        </div>
+        {% else %}
+            <div class="flex items-center justify-between gap-2 text-sm">
+                <span class="text-base-content/70 inline-flex items-center gap-2">
+                    <span class="p2-token p2-token-sm p2-token-train">
+                        <i class="ph-bold ph-airplane-takeoff" aria-hidden="true"></i>
+                    </span>
+                    {% translate "No arrival transfer added yet." %}
+                </span>
+                <button type="button"
+                        class="btn btn-xs btn-primary btn-soft"
+                        hx-get="{% url 'trips:arrival-transfer-modal' trip.pk %}"
+                        hx-target="#dialog"
+                        hx-swap="innerHTML"
+                        @click="$dispatch('open-modal'); document.activeElement.blur()">
+                    <i class="ph-bold ph-plus" aria-hidden="true"></i>
+                    {% translate "Add" %}
+                </button>
+            </div>
+        {% endif %}
+    </div>
+    <!-- Departure Transfer -->
+    <div class="p2-route-divider" x-data>
+        {% if departure_transfer %}
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span class="inline-flex min-w-0 items-center gap-2">
+                    <span class="p2-token p2-token-sm p2-token-train">
+                        {% if departure_transfer.type == 1 %}
+                            <i class="ph-bold ph-airplane-landing" aria-hidden="true"></i>
+                        {% elif departure_transfer.type == 2 %}
+                            <i class="ph-bold ph-train" aria-hidden="true"></i>
+                        {% elif departure_transfer.type == 3 %}
+                            <i class="ph-bold ph-car" aria-hidden="true"></i>
+                        {% else %}
+                            <i class="ph-bold ph-bus" aria-hidden="true"></i>
+                        {% endif %}
+                    </span>
+                    <a hx-get="{% url 'trips:main-transfer-detail' pk=departure_transfer.pk %}"
+                       hx-target="#dialog"
+                       hx-swap="innerHTML"
+                       @click="$dispatch('open-modal'); document.activeElement.blur()"
+                       class="truncate font-semibold hover:underline">
+                        {% if departure_transfer.type == 1 or departure_transfer.type == 2 %}
+                            {{ departure_transfer.origin_name }} → {{ departure_transfer.destination_name }}
+                        {% else %}
+                            {{ departure_transfer.origin_address }} → {{ departure_transfer.destination_address }}
+                        {% endif %}
+                    </a>
+                </span>
+                <span class="tag tag-neutral tabular-nums">
+                    {{ trip.end_date|date:"j M" }} · {{ departure_transfer.start_time|time:"H:i" }}–{{ departure_transfer.end_time|time:"H:i" }}
+                </span>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                {% if departure_transfer.connection %}
+                    <span class="text-base-content/70 inline-flex items-center gap-1.5">
+                        {{ departure_transfer.connection.destination.name }} →
+                        {% with mode=departure_transfer.connection.transport_mode %}
+                            <i class="ph-bold {% if mode == 'driving' %}ph-car{% elif mode == 'walking' %}ph-person-simple-walk{% elif mode == 'bicycling' %}ph-bicycle{% else %}ph-train{% endif %}"
+                               aria-hidden="true"></i>
+                        {% endwith %}
+                        {% if departure_transfer.connection.google_maps_url %}
+                            <a href="{{ departure_transfer.connection.google_maps_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-xs btn-circle btn-ghost"
+                               aria-label="{% translate 'Open in Google Maps' %}">
+                                <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
+                            </a>
+                        {% endif %}
+                    </span>
+                {% endif %}
+                <div class="ms-auto flex flex-wrap items-center gap-1">
+                    {% if departure_transfer.type == 2 %}
+                        {% with travel_day=trip.end_date %}
+                            <span class="{% if today != travel_day %}tooltip tooltip-top{% endif %}"
+                                  {% if today != travel_day %}data-tip="{% translate 'Available only on the day of travel' %}"{% endif %}>
+                                <a href="{% url 'trips:train-status-redirect' departure_transfer.pk %}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-xs btn-ghost {% if today != travel_day %}btn-disabled{% endif %}"
+                                   {% if today == travel_day %}title="{% if departure_transfer.train_number %}{% translate 'Train status' %}{% else %}{% translate 'Station departures' %}{% endif %}"{% endif %}>
+                                    <i class="ph-bold ph-train-simple" aria-hidden="true"></i>
+                                    <span class="hidden sm:inline">
+                                        {% if departure_transfer.train_number %}
+                                            {% translate "Train status" %}
+                                        {% else %}
+                                            {% translate "Station departures" %}
+                                        {% endif %}
+                                    </span>
+                                </a>
+                            </span>
+                        {% endwith %}
+                    {% endif %}
+                    {% if departure_transfer.type == 1 %}
+                        {% with travel_day=trip.end_date flight_active=departure_transfer.flight_number|default:departure_origin_icao %}
+                            <span class="{% if not today == travel_day or not flight_active %}tooltip tooltip-top{% endif %}"
+                                  {% if not today == travel_day %}
+                                  data-tip="{% translate 'Available only on the day of travel' %}"
+                                  {% elif not flight_active %}
+                                  data-tip="{% translate 'Add a flight number to enable flight status' %}"
+                                  {% endif %}>
+                                <a href="{% url 'trips:flight-status-redirect' departure_transfer.pk %}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-xs btn-ghost {% if not today == travel_day or not flight_active %}btn-disabled{% endif %}"
+                                   {% if today == travel_day and flight_active %}title="{% if departure_transfer.flight_number %}{% translate 'Flight status' %}{% else %}{% translate 'Airport departures' %}{% endif %}"{% endif %}>
+                                    <i class="ph-bold ph-airplane" aria-hidden="true"></i>
+                                    <span class="hidden sm:inline">
+                                        {% if departure_transfer.flight_number %}
+                                            {% translate "Flight status" %}
+                                        {% else %}
+                                            {% translate "Airport departures" %}
+                                        {% endif %}
+                                    </span>
+                                </a>
+                            </span>
+                        {% endwith %}
+                    {% endif %}
+                    <button type="button"
+                            class="btn btn-xs btn-ghost"
+                            hx-get="{% url 'trips:main-transfer-connection-modal' departure_transfer.pk %}"
+                            hx-target="#dialog"
+                            hx-swap="innerHTML"
+                            @click="$dispatch('open-modal'); document.activeElement.blur()"
+                            title="{% if departure_transfer.connection %}{% translate 'Edit connection' %}{% else %}{% translate 'Add connection' %}{% endif %}">
+                        <i class="ph-bold ph-line-segment" aria-hidden="true"></i>
+                        <span class="hidden sm:inline">{% translate "Transfer" %}</span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-xs btn-ghost"
+                            hx-get="{% url 'trips:attachment-upload-modal' trip.pk 'main' %}?object_id={{ departure_transfer.pk }}"
+                            hx-target="#dialog"
+                            hx-swap="innerHTML"
+                            @click="$dispatch('open-modal'); document.activeElement.blur()"
+                            title="{% translate 'Add document' %}">
+                        <i class="ph-bold ph-paperclip" aria-hidden="true"></i>
+                        <span class="hidden sm:inline">{% translate "Attachment" %}</span>
+                    </button>
+                </div>
+            </div>
+        {% else %}
+            <div class="flex items-center justify-between gap-2 text-sm">
+                <span class="text-base-content/70 inline-flex items-center gap-2">
+                    <span class="p2-token p2-token-sm p2-token-train">
+                        <i class="ph-bold ph-airplane-landing" aria-hidden="true"></i>
+                    </span>
+                    {% translate "No departure transfer added yet." %}
+                </span>
+                <button type="button"
+                        class="btn btn-xs btn-primary btn-soft"
+                        hx-get="{% url 'trips:departure-transfer-modal' trip.pk %}"
+                        hx-target="#dialog"
+                        hx-swap="innerHTML"
+                        @click="$dispatch('open-modal'); document.activeElement.blur()">
+                    <i class="ph-bold ph-plus" aria-hidden="true"></i>
+                    {% translate "Add" %}
+                </button>
+            </div>
+        {% endif %}
     </div>
 </section>

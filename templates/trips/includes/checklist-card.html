@@ -1,13 +1,15 @@
 {% load i18n %}
-<div class="card bg-base-100 shadow">
-    <div class="card-body">
-        <h2 class="card-title flex items-center gap-2 text-xl font-semibold">
-            <i class="ph ph-check-square text-primary"></i>
-            {% translate "Checklist" %}
+<div class="p2-surface p2-aside-card">
+    <div>
+        <div class="flex items-center justify-between gap-2">
+            <h2 class="inline-flex items-center gap-1.5 text-sm font-bold">
+                <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                {% translate "Checklist" %}
+            </h2>
             {% if total_count > 0 %}
-                <span class="badge badge-outline badge-sm">{{ completed_count }}/{{ total_count }}</span>
+                <span class="tag tag-primary tabular-nums">{{ completed_count }}/{{ total_count }}</span>
             {% endif %}
-        </h2>
+        </div>
         {% if add_form %}
             <form hx-post="{% url 'trips:checklist-item-add' trip.pk %}"
                   hx-swap="none"

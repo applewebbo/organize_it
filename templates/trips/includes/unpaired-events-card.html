@@ -1,0 +1,90 @@
+{% load i18n trip_tags %}
+<section id="unpaired-events-card"
+         class="p2-surface p2-aside-card"
+         hx-get="{% url 'trips:trip-detail' trip.pk %}"
+         hx-target="#unpaired-events-card"
+         hx-swap="outerHTML"
+         hx-trigger="unpairedModified from:body, destinationModified from:body">
+    <div class="mb-2 flex items-center justify-between gap-2">
+        <h2 class="inline-flex items-center gap-1.5 text-sm font-bold">
+            <i class="ph-bold ph-sparkle" aria-hidden="true"></i>
+            {% translate "Unassigned" %}
+        </h2>
+        <div class="flex items-center gap-1.5">
+            {% if unpaired_events %}
+                <span class="tag tag-accent tabular-nums">{{ unpaired_events|length }}</span>
+            {% endif %}
+            {% if trip.status != 5 %}
+                <div class="dropdown dropdown-end" x-data>
+                    <div tabindex="0"
+                         role="button"
+                         class="btn btn-xs btn-soft btn-primary"
+                         aria-haspopup="menu"
+                         aria-label="{% translate 'Add event' %}">
+                        <i class="ph-bold ph-plus" aria-hidden="true"></i>
+                    </div>
+                    <ul tabindex="0"
+                        class="dropdown-content menu bg-base-100 border-base-300 rounded-box z-20 w-52 border p-2 shadow">
+                        <li>
+                            <a hx-get="{% url 'trips:add-experience-to-trip' trip.pk %}"
+                               hx-target="#dialog"
+                               hx-swap="innerHTML"
+                               @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                <i class="ph-bold ph-bank" aria-hidden="true"></i>
+                                {% translate 'Experience' %}
+                            </a>
+                        </li>
+                        <li>
+                            <a hx-get="{% url 'trips:add-meal-to-trip' trip.pk %}"
+                               hx-target="#dialog"
+                               hx-swap="innerHTML"
+                               @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
+                                {% translate 'Meal' %}
+                            </a>
+                        </li>
+                        {% if ai_suggestions_enabled %}
+                            <li>
+                                <a hx-get="{% url 'suggestions:modal' trip.pk %}"
+                                   hx-target="#dialog"
+                                   hx-swap="innerHTML"
+                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                    <i class="ph-bold ph-sparkle" aria-hidden="true"></i>
+                                    {% translate 'AI suggestions' %}
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% if unpaired_events %}
+        {% if has_custom_stages %}
+            {% for group in grouped_unpaired_events %}
+                <div class="mt-3">
+                    <p class="text-base-content/50 mb-1.5 text-xs font-semibold tracking-wide uppercase">
+                        {% if group.destination %}
+                            {{ group.destination }}
+                        {% else %}
+                            {% translate 'No stage' %}
+                        {% endif %}
+                    </p>
+                    <ul class="flex flex-col gap-2" x-data>
+                        {% for event in group.events %}
+                            <c-unpaired-event :event="event" :days="trip.days.all" icon="{{ event|event_icon }}" border_color="{{ event|event_border_color }}" bg_color="{{ event|event_bg_color }}" icon_color="{{ event|event_icon_color }}" />
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        {% else %}
+            <ul class="mt-2 flex flex-col gap-2" x-data>
+                {% for event in unpaired_events %}
+                    <c-unpaired-event :event="event" :days="trip.days.all" icon="{{ event|event_icon }}" border_color="{{ event|event_border_color }}" bg_color="{{ event|event_bg_color }}" icon_color="{{ event|event_icon_color }}" />
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% else %}
+        <p class="text-base-content/60 text-xs">{% translate 'No unassigned events yet.' %}</p>
+    {% endif %}
+</section>

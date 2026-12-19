@@ -1,14 +1,16 @@
 {% load i18n %}
-<div class="card bg-base-100 shadow">
-    <div class="card-body">
-        <h2 class="card-title flex items-center gap-2 text-xl font-semibold">
-            <i class="ph ph-paperclip text-primary"></i>
-            {% translate "Documents" %}
+<div class="p2-surface p2-aside-card">
+    <div>
+        <div class="flex items-center justify-between gap-2">
+            <h2 class="inline-flex items-center gap-1.5 text-sm font-bold">
+                <i class="ph-bold ph-paperclip" aria-hidden="true"></i>
+                {% translate "Documents" %}
+            </h2>
             {% if total_count > 0 %}
-                <span class="badge badge-outline badge-sm">{{ total_count }}</span>
+                <span class="tag tag-neutral tabular-nums">{{ total_count }}</span>
             {% endif %}
-        </h2>
-        <div class="mt-2 grid grid-cols-1 gap-3 sm:mt-3 sm:grid-cols-2">
+        </div>
+        <div class="mt-3 grid grid-cols-1 gap-2.5">
             {% for cat in categories %}
                 <div class="bg-base-200 flex flex-col rounded-xl p-3">
                     <div class="mb-2 flex items-center justify-between gap-2">

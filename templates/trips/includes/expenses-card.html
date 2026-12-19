@@ -1,8 +1,11 @@
 {% load expense_tags i18n %}
-<div class="card bg-base-100 shadow">
-    <div class="card-body">
+<div class="p2-surface p2-aside-card">
+    <div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="card-title text-xl font-semibold">{% translate "Expenses" %}</h2>
+            <h2 class="inline-flex items-center gap-1.5 text-sm font-bold">
+                <i class="ph-bold ph-wallet" aria-hidden="true"></i>
+                {% translate "Expenses" %}
+            </h2>
             <div class="flex items-center gap-2">
                 {% if trip.expenses_enabled %}
                     <button type="button"

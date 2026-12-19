@@ -353,6 +353,7 @@ def trip_detail(request, pk):
             "collaborations",
             queryset=TripCollaboration.objects.select_related("user__profile"),
         ),
+        "links",
     ).select_related("author__profile")
 
     trip = get_object_or_404(
@@ -391,6 +392,16 @@ def trip_detail(request, pk):
     # Day is ordered by "number" by default, so reuse the prefetched days
     days = list(trip.days.all())
     day_groups = group_days_by_destination(days)
+    experiences_count = sum(
+        1
+        for d in days
+        for e in d.events.all()
+        if e.category == Event.Category.EXPERIENCE
+    )
+    meals_count = sum(
+        1 for d in days for e in d.events.all() if e.category == Event.Category.MEAL
+    )
+    links = list(trip.links.all())
 
     first_day = days[0] if days else None
     last_day = days[-1] if days else None
@@ -401,6 +412,9 @@ def trip_detail(request, pk):
         "unpaired_events": unpaired_events,
         "grouped_unpaired_events": grouped_unpaired_events,
         "has_custom_stages": any(not s["is_main"] for s in stages),
+        "experiences_count": experiences_count,
+        "meals_count": meals_count,
+        "links": links,
         "arrival_transfer": arrival_transfer,
         "departure_transfer": departure_transfer,
         "both_transfers_exist": arrival_transfer is not None
@@ -434,7 +448,10 @@ def trip_detail(request, pk):
         else None,
     }
     if request.htmx:
-        template = "trips/trip-detail.html#days"
+        if request.htmx.target == "unpaired-events-card":
+            template = "trips/trip-detail.html#unpaired"
+        else:
+            template = "trips/trip-detail.html#days"
     else:
         template = "trips/trip-detail.html"
     return TemplateResponse(request, template, context)

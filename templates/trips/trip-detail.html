@@ -8,99 +8,6 @@
     {% include 'includes/leaflet-head.html' %}
 {% endblock extra_head %}
 
-{% block sidebar_actions %}
-    {% with collaborations=trip.collaborations.all %}
-        {% if trip.status != 5 %}
-            {% if request.user == trip.author or collaborations %}
-                <button type="button"
-                        class="btn btn-sm btn-ghost justify-start font-normal"
-                        :class="collapsed ? 'tooltip tooltip-right' : ''"
-                        data-tip="{% translate 'Stages' %}"
-                        hx-get="{% url 'trips:trip-destinations' trip.pk %}"
-                        hx-target="#dialog"
-                        hx-swap="innerHTML"
-                        @click="$dispatch('open-modal'); document.activeElement.blur()"
-                        aria-label="{% translate 'Manage stages' %}">
-                    <i class="ph-bold ph-line-segments i-md shrink-0" aria-hidden="true"></i>
-                    <span x-show="!collapsed" x-cloak>{% translate 'Stages' %}</span>
-                </button>
-                <a href="{% url 'trips:trip-map' trip.pk %}"
-                   class="btn btn-sm btn-ghost justify-start font-normal"
-                   :class="collapsed ? 'tooltip tooltip-right' : ''"
-                   data-tip="{% translate 'Events' %}"
-                   aria-label="{% translate 'Add events' %}">
-                    <i class="ph-bold ph-map-trifold i-md shrink-0" aria-hidden="true"></i>
-                    <span x-show="!collapsed" x-cloak>{% translate 'Events' %}</span>
-                </a>
-            {% endif %}
-        {% endif %}
-    {% endwith %}
-    {% if trip.status != 5 and request.user == trip.author %}
-        <button type="button"
-                class="btn btn-sm btn-ghost justify-start font-normal"
-                :class="collapsed ? 'tooltip tooltip-right' : ''"
-                data-tip="{% translate 'Edit' %}"
-                hx-get="{% url 'trips:trip-update' trip.pk %}"
-                hx-target="#dialog"
-                hx-swap="innerHTML"
-                @click="$dispatch('open-modal'); document.activeElement.blur()"
-                aria-label="{% translate 'Edit trip' %}">
-            <i class="ph-bold ph-pencil-simple i-md shrink-0" aria-hidden="true"></i>
-            <span x-show="!collapsed" x-cloak>{% translate 'Edit' %}</span>
-        </button>
-    {% endif %}
-    <div class="dropdown dropdown-right">
-        <button type="button"
-                tabindex="0"
-                class="btn btn-sm btn-ghost w-full justify-start font-normal"
-                :class="collapsed ? 'tooltip tooltip-right' : ''"
-                data-tip="{% translate 'Share & Export' %}"
-                aria-label="{% translate 'Share & Export' %}">
-            <i class="ph-bold ph-share-network i-md shrink-0" aria-hidden="true"></i>
-            <span x-show="!collapsed" x-cloak>{% translate 'Share' context 'trip action' %}</span>
-        </button>
-        <ul tabindex="0"
-            class="dropdown-content menu bg-base-100 rounded-box z-10 w-48 p-2 shadow">
-            {% if trip.status != 5 and request.user == trip.author %}
-                <li>
-                    <button type="button"
-                            hx-get="{% url 'trips:share-link-create' trip.pk %}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-link" aria-hidden="true"></i>
-                        {% translate 'Link' %}
-                    </button>
-                </li>
-            {% endif %}
-            <li>
-                <a href="{% url 'trips:trip-export-pdf' trip.pk %}">
-                    <i class="ph-bold ph-file-pdf" aria-hidden="true"></i>
-                    {% translate 'PDF' %}
-                </a>
-            </li>
-            <li>
-                <a href="{% url 'trips:trip-ical' trip.calendar_token %}" target="_blank">
-                    <i class="ph-bold ph-calendar-plus" aria-hidden="true"></i>
-                    {% translate 'Calendar' %}
-                </a>
-            </li>
-            {% if request.user == trip.author %}
-                <li>
-                    <button type="button"
-                            hx-get="{% url 'trips:trip-calendar-settings' trip.pk %}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-arrows-clockwise" aria-hidden="true"></i>
-                        {% translate 'Calendar link' %}
-                    </button>
-                </li>
-            {% endif %}
-        </ul>
-    </div>
-{% endblock sidebar_actions %}
-
 {% block content %}
     <!-- Shared AI key notice (collaborators) -->
     {% if show_shared_key_notice %}
@@ -136,47 +43,70 @@
         </div>
     {% endif %}
     <!-- END Archived Trip Alert -->
-    <!-- Trip Header with Image Section -->
-    <section id="details" class="mb-8">
+    <!-- Trip Header -->
+    <section id="details">
         {% include "trips/includes/trip-header-card.html" %}
     </section>
-    <!-- END Trip Header with Image Section -->
-    <!-- Transfers + Stays -->
-    <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 [&>section]:mb-0">
+    <!-- END Trip Header -->
+    <!-- Transfers + Stays Route Strip -->
+    <div class="p2-route-strip">
         {% if trip.status != 5 %}
             {% include 'trips/includes/main-transfers.html' %}
         {% endif %}
         {% include 'trips/includes/stays-section.html' %}
     </div>
-    <!-- END Transfers + Stays -->
-    {% partialdef days inline %}
-        {% include 'trips/includes/events-section.html' %}
-    {% endpartialdef days %}
-    <!-- Checklist + Documents -->
-    <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div id="checklist-card-container"
-             hx-get="{% url 'trips:checklist-card' trip.pk %}"
-             hx-trigger="load, checklistModified from:body"
-             hx-swap="innerHTML"></div>
-        <div id="attachments-card-container"
-             hx-get="{% url 'trips:attachments-card' trip.pk %}"
-             hx-trigger="load, attachmentsModified from:body"
-             hx-swap="innerHTML"></div>
-    </div>
-    <!-- END Checklist + Documents -->
-    <!-- Expenses + Collaborators -->
-    <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 [&>section]:mb-0">
-        <div id="expenses-card-container"
-             hx-get="{% url 'trips:expenses-card' trip.pk %}"
-             hx-trigger="load, expensesModified from:body"
-             hx-swap="innerHTML"></div>
-        {% with collaborations=trip.collaborations.all %}
-            {% if request.user == trip.author or collaborations %}
-                {% include "trips/includes/collab-inline.html" with collaborations=collaborations %}
+    <!-- END Transfers + Stays Route Strip -->
+    <!-- Main 2-Column Layout: Itinerary + Right Aside -->
+    <div class="p2-detail-cols">
+        <div>
+            {% partialdef days inline %}
+                {% include 'trips/includes/events-section.html' %}
+            {% endpartialdef days %}
+        </div>
+        <aside class="p2-detail-aside">
+            {% partialdef unpaired inline %}
+                {% include "trips/includes/unpaired-events-card.html" %}
+            {% endpartialdef unpaired %}
+            <div id="expenses-card-container"
+                 hx-get="{% url 'trips:expenses-card' trip.pk %}"
+                 hx-trigger="load, expensesModified from:body"
+                 hx-swap="innerHTML"></div>
+            <div id="checklist-card-container"
+                 hx-get="{% url 'trips:checklist-card' trip.pk %}"
+                 hx-trigger="load, checklistModified from:body"
+                 hx-swap="innerHTML"></div>
+            <div id="attachments-card-container"
+                 hx-get="{% url 'trips:attachments-card' trip.pk %}"
+                 hx-trigger="load, attachmentsModified from:body"
+                 hx-swap="innerHTML"></div>
+            {% with collaborations=trip.collaborations.all %}
+                {% if request.user == trip.author or collaborations %}
+                    {% include "trips/includes/collab-inline.html" with collaborations=collaborations %}
+                {% endif %}
+            {% endwith %}
+            {% if links %}
+                <section class="p2-surface p2-aside-card">
+                    <h2 class="mb-2 inline-flex items-center gap-1.5 text-sm font-bold">
+                        <i class="ph-bold ph-link" aria-hidden="true"></i>
+                        {% translate "Useful links" %}
+                    </h2>
+                    <ul class="space-y-1.5 text-xs">
+                        {% for link in links %}
+                            <li>
+                                <a href="{{ link.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="text-primary block truncate hover:underline">
+                                    {{ link.title|default:link.url }} →
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
             {% endif %}
-        {% endwith %}
+        </aside>
     </div>
-    <!-- END Expenses + Collaborators -->
+    <!-- END Main 2-Column Layout -->
 {% endblock content %}
 
 {% block script %}

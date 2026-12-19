@@ -23,7 +23,7 @@ from tests.trips.factories import (
     StayFactory,
     TripFactory,
 )
-from trips.models import MainTransfer, TripCollaboration
+from trips.models import Link, MainTransfer, TripCollaboration
 
 pytestmark = pytest.mark.django_db
 
@@ -678,6 +678,48 @@ class TestTripDetailView(TestCase):
         self.response_200(response)
         assertTemplateUsed(response, "trips/trip-detail.html")
         assert response.context["trip"] == trip
+
+    def test_get_trip_detail_with_htmx_unpaired_target(self):
+        """HTMX requests targeting unpaired-events-card return the unpaired partial."""
+        user = self.make_user("user")
+        trip = TripFactory(author=user)
+
+        with self.login(user):
+            response = self.get(
+                "trips:trip-detail",
+                pk=trip.pk,
+                extra={
+                    "HTTP_HX-Request": "true",
+                    "HTTP_HX-Target": "unpaired-events-card",
+                },
+            )
+
+        self.response_200(response)
+        assertTemplateUsed(response, "trips/includes/unpaired-events-card.html")
+
+    def test_get_trip_detail_renders_counts_route_strip_and_links(self):
+        """Trip detail computes experience/meal counts and renders route strip and aside."""
+        user = self.make_user("user")
+        trip = TripFactory(author=user)
+        day = trip.days.first()
+        ExperienceFactory(day=day, trip=trip)
+        MealFactory(day=day, trip=trip)
+        link = Link.objects.create(
+            title="Museum", url="https://example.com", author=user
+        )
+        trip.links.add(link)
+
+        with self.login(user):
+            response = self.get("trips:trip-detail", pk=trip.pk)
+
+        self.response_200(response)
+        assert response.context["experiences_count"] == 1
+        assert response.context["meals_count"] == 1
+        html = response.content.decode()
+        assert "p2-detail-actions" in html
+        assert "p2-route-strip" in html
+        assert "p2-detail-aside" in html
+        assert "https://example.com" in html
 
     def test_ai_suggestions_menu_hidden_when_disabled(self):
         user = self.make_user("user")

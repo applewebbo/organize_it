@@ -1,0 +1,1 @@
+../../all/00000/00155-487-verify-tests-lint-typecheck-phosphor-100-coverage.md

@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0012_notification'),
+        ("accounts", "0012_notification"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='profile',
-            name='trip_sort_preference',
+            model_name="profile",
+            name="trip_sort_preference",
         ),
     ]
