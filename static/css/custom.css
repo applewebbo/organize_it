@@ -510,6 +510,13 @@ body.oi-body {
 /* Proposal 2 pill buttons & soft outline pills */
 .btn:not(.btn-square) {
   border-radius: var(--radius-btn);
+  box-shadow: none;
+}
+.btn.btn-xs:not(.btn-square) {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 0.7rem;
+  font-size: 12px;
 }
 .btn-outline:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info) {
   border-color: var(--p2-border);
@@ -1163,16 +1170,16 @@ body.oi-body {
   font-size: 1.7rem;
   font-weight: 600;
 }
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .p2-filter-bar {
-    margin-bottom: 1.15rem;
+    display: contents;
   }
 }
 
 .p2-strip-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.15rem;
+  gap: 1.25rem;
   margin-bottom: 2rem;
 }
 @media (max-width: 1080px) {
@@ -1181,17 +1188,51 @@ body.oi-body {
   }
 }
 .p2-trip-bento {
-  padding: 0.85rem;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
 }
-.p2-trip-bento-top {
+.p2-trip-bento-cover {
+  position: relative;
+  display: block;
+  height: 155px;
+  background: var(--surface2);
+  overflow: hidden;
+}
+.p2-trip-bento-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.p2-trip-bento:hover .p2-trip-bento-cover img {
+  transform: scale(1.03);
+}
+.p2-trip-bento-cover .p2-float-status {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.p2-trip-bento-cover .p2-float-chip {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+}
+.p2-trip-bento-body {
+  padding: 1.1rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+.p2-trip-bento-mobile-top {
   display: flex;
   gap: 0.8rem;
   align-items: center;
 }
-.p2-trip-bento-top img {
+.p2-trip-bento-mobile-top img {
   width: 84px;
   height: 70px;
   border-radius: 12px;
@@ -1767,6 +1808,14 @@ body.oi-body {
 .p2-dropdown.is-open .p2-dropdown-menu {
   display: flex;
 }
+.p2-dropdown-end .p2-dropdown-menu {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.p2-dropdown-compact .p2-dropdown-menu {
+  min-width: 150px;
+}
 .p2-dropdown-item {
   display: flex;
   align-items: center;
@@ -1786,6 +1835,10 @@ body.oi-body {
 }
 .p2-dropdown-item:hover {
   background: var(--surface2);
+}
+.p2-dropdown-item.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 .p2-dropdown-item-accent {
   color: var(--accent);

@@ -1,0 +1,80 @@
+{% load i18n %}
+<div class="p2-dropdown p2-dropdown-end p2-dropdown-compact"
+     x-data="{ open: false }"
+     :class="{ 'is-open': open }"
+     @click.outside="open = false"
+     @keydown.escape.window="open = false">
+    <button type="button"
+            class="btn btn-xs btn-outline"
+            @click="open = !open"
+            :aria-expanded="open"
+            aria-label="{% translate 'Sort trips' %}">
+        {% if sort == "name_asc" %}
+            <i class="ph-bold ph-text-aa" aria-hidden="true"></i>
+            <span>{% translate "Name" %}</span>
+            <i class="ph-bold ph-arrow-down i-xs" aria-hidden="true"></i>
+        {% elif sort == "name_desc" %}
+            <i class="ph-bold ph-text-aa" aria-hidden="true"></i>
+            <span>{% translate "Name" %}</span>
+            <i class="ph-bold ph-arrow-up i-xs" aria-hidden="true"></i>
+        {% elif sort == "date_asc" %}
+            <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+            <span>{% translate "Date" %}</span>
+            <i class="ph-bold ph-arrow-up i-xs" aria-hidden="true"></i>
+        {% else %}
+            <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+            <span>{% translate "Date" %}</span>
+            <i class="ph-bold ph-arrow-down i-xs" aria-hidden="true"></i>
+        {% endif %}
+    </button>
+    <div class="p2-dropdown-menu" role="menu">
+        <a href="{% url 'trips:trip-list' %}{% querystring sort='date_desc' %}"
+           hx-get="{% url 'trips:trip-list' %}{% querystring sort='date_desc' %}"
+           hx-target="#trips"
+           hx-swap="outerHTML"
+           hx-push-url="true"
+           class="p2-dropdown-item {% if sort == 'date_desc' or not sort %}is-active{% endif %}"
+           role="menuitem"
+           @click="open = false">
+            <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+            <span>{% translate "Date" %}</span>
+            <i class="ph-bold ph-arrow-down i-xs ms-auto" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'trips:trip-list' %}{% querystring sort='date_asc' %}"
+           hx-get="{% url 'trips:trip-list' %}{% querystring sort='date_asc' %}"
+           hx-target="#trips"
+           hx-swap="outerHTML"
+           hx-push-url="true"
+           class="p2-dropdown-item {% if sort == 'date_asc' %}is-active{% endif %}"
+           role="menuitem"
+           @click="open = false">
+            <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+            <span>{% translate "Date" %}</span>
+            <i class="ph-bold ph-arrow-up i-xs ms-auto" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'trips:trip-list' %}{% querystring sort='name_asc' %}"
+           hx-get="{% url 'trips:trip-list' %}{% querystring sort='name_asc' %}"
+           hx-target="#trips"
+           hx-swap="outerHTML"
+           hx-push-url="true"
+           class="p2-dropdown-item {% if sort == 'name_asc' %}is-active{% endif %}"
+           role="menuitem"
+           @click="open = false">
+            <i class="ph-bold ph-text-aa" aria-hidden="true"></i>
+            <span>{% translate "Name" %}</span>
+            <i class="ph-bold ph-arrow-down i-xs ms-auto" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'trips:trip-list' %}{% querystring sort='name_desc' %}"
+           hx-get="{% url 'trips:trip-list' %}{% querystring sort='name_desc' %}"
+           hx-target="#trips"
+           hx-swap="outerHTML"
+           hx-push-url="true"
+           class="p2-dropdown-item {% if sort == 'name_desc' %}is-active{% endif %}"
+           role="menuitem"
+           @click="open = false">
+            <i class="ph-bold ph-text-aa" aria-hidden="true"></i>
+            <span>{% translate "Name" %}</span>
+            <i class="ph-bold ph-arrow-up i-xs ms-auto" aria-hidden="true"></i>
+        </a>
+    </div>
+</div>

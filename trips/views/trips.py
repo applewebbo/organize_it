@@ -203,6 +203,18 @@ def _annotate_trip_list_qs(qs):
         .annotate(c=Count("id"))
         .values("c")
     )
+    experiences_subq = (
+        Event.objects.filter(trip=OuterRef("pk"), category=Event.Category.EXPERIENCE)
+        .values("trip")
+        .annotate(c=Count("id"))
+        .values("c")
+    )
+    meals_subq = (
+        Event.objects.filter(trip=OuterRef("pk"), category=Event.Category.MEAL)
+        .values("trip")
+        .annotate(c=Count("id"))
+        .values("c")
+    )
     stays_subq = (
         Day.objects.filter(trip=OuterRef("pk"), stay__isnull=False)
         .values("trip")
@@ -228,6 +240,10 @@ def _annotate_trip_list_qs(qs):
     return qs.annotate(
         days_count=Coalesce(Subquery(days_subq, output_field=IntegerField()), 0),
         events_count=Coalesce(Subquery(events_subq, output_field=IntegerField()), 0),
+        experiences_count=Coalesce(
+            Subquery(experiences_subq, output_field=IntegerField()), 0
+        ),
+        meals_count=Coalesce(Subquery(meals_subq, output_field=IntegerField()), 0),
         distinct_stays_count=Coalesce(
             Subquery(stays_subq, output_field=IntegerField()), 0
         ),
