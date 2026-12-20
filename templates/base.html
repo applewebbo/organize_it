@@ -60,61 +60,20 @@
                                 <i class="ph-bold ph-gear" aria-hidden="true"></i>
                                 <span>{% translate 'Settings' %}</span>
                             </a>
-                            {% if user.is_staff %}
-                                <a href="{% url 'admin:index' %}" class="p2-dock-link">
-                                    <i class="ph-bold ph-shield-check" aria-hidden="true"></i>
-                                    <span>{% translate 'Admin' %}</span>
-                                </a>
-                            {% endif %}
                         </nav>
                     {% endif %}
                     <div class="p2-dock-actions">
+                        {% block nav_actions %}
+                        {% endblock nav_actions %}
+                        {% if user.is_authenticated %}
+                            {% include 'includes/account-popover.html' %}
+                        {% else %}
+                            <a href="{% url 'account_login' %}" class="btn btn-sm btn-primary rounded-full">{% translate 'Login' %}</a>
+                        {% endif %}
                         {% if not user.is_authenticated or not use_system_theme %}
                             {% include 'includes/theme-switcher.html' %}
                         {% endif %}
-                        {% if user.is_authenticated %}
-                            <div class="dropdown dropdown-end">
-                                <button tabindex="0"
-                                        type="button"
-                                        class="btn btn-sm btn-ghost border-base-300 bg-base-100 gap-1.5 rounded-full border"
-                                        aria-label="{% translate 'Account menu' %}">
-                                    <i class="ph-bold ph-user-circle i-sm" aria-hidden="true"></i>
-                                    <span class="hidden max-w-[140px] truncate lg:inline">{{ user.email }}</span>
-                                    <i class="ph-bold ph-caret-down i-xs" aria-hidden="true"></i>
-                                </button>
-                                <div tabindex="0"
-                                     class="dropdown-content menu bg-base-100 border-base-300 rounded-box z-30 mt-2 w-60 border p-2 shadow-lg">
-                                    <div class="text-base-content/70 border-base-300 mb-1 truncate border-b px-3 py-2 text-xs">
-                                        {{ user.email }}
-                                    </div>
-                                    <div class="px-3 py-1.5">
-                                        {% include 'includes/language-chooser.html' %}
-                                    </div>
-                                    <ul>
-                                        <li>
-                                            <a href="{% url 'accounts:profile' %}">
-                                                <i class="ph-bold ph-gear" aria-hidden="true"></i>
-                                                {% translate 'Settings' %}
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <form action="{% url 'account_logout' %}" method="post" class="w-full">
-                                                {% csrf_token %}
-                                                <button type="submit" class="flex w-full items-center gap-2 text-left">
-                                                    <i class="ph-bold ph-sign-out" aria-hidden="true"></i>
-                                                    {% translate 'Logout' %}
-                                                </button>
-                                            </form>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        {% else %}
-                            {% include 'includes/language-chooser.html' %}
-                            <a href="{% url 'account_login' %}" class="btn btn-sm btn-primary rounded-full">{% translate 'Login' %}</a>
-                        {% endif %}
-                        {% block nav_actions %}
-                        {% endblock nav_actions %}
+                        {% include 'includes/language-chooser.html' %}
                     </div>
                 </header>
             {% endwith %}

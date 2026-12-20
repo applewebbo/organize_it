@@ -1,17 +1,17 @@
 {% load i18n %}
-<div class="flex items-center">
-    <label for="language-select" class="sr-only">Choose your language:</label>
-    <i class="ph-bold ph-translate i-sm me-1"></i>
-    {% get_current_language as current_language %}
-    <select id="language-select"
-            name="language"
-            class="bg-base-200 text-base-content block w-full rounded-md p-1 text-sm md:p-1.5"
-            hx-post="{% url 'set_language' %}"
-            hx-trigger="change"
-            hx-swap="none"
-            hx-headers:append='{"HX-Request": "true"}'
-            hx-on::after:request="window.location.reload()">
-        <option value="en" {% if current_language == "en" %}selected{% endif %}>ENG</option>
-        <option value="it" {% if current_language == "it" %}selected{% endif %}>ITA</option>
-    </select>
-</div>
+{% get_current_language as current_language %}
+<button type="button"
+        class="p2-icon-circle text-xs font-bold tracking-tight"
+        title="{% if current_language == 'it' %}{% translate 'Switch to English' %}{% else %}{% translate 'Switch to Italian' %}{% endif %}"
+        aria-label="{% if current_language == 'it' %}{% translate 'Switch to English' %}{% else %}{% translate 'Switch to Italian' %}{% endif %}"
+        hx-post="{% url 'set_language' %}"
+        hx-vals='{"language": "{% if current_language == "it" %}en{% else %}it{% endif %}"}'
+        hx-swap="none"
+        hx-headers:append='{"HX-Request": "true"}'
+        hx-on::after:request="window.location.reload()">
+    {% if current_language == "it" %}
+        IT
+    {% else %}
+        EN
+    {% endif %}
+</button>

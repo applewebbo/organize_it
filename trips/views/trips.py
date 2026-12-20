@@ -5,6 +5,7 @@ from io import BytesIO
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_not_required
+from django.core.cache import cache
 from django.db.models import (
     Count,
     DecimalField,
@@ -68,17 +69,23 @@ def _schedule_cover_photo_download(trip, photo_id, photo_source):
     needs to be re-fetched from its source (Unsplash or Wikimedia Commons)
     before handing it to the background download task.
     """
-    if photo_source == "wikimedia":
-        photos = search_wikimedia_photos(trip.destination, per_page=10)
-        task_name = "trips.tasks.download_trip_wikimedia_photo"
-    else:
-        photos = search_unsplash_photos(trip.destination, per_page=10)
-        task_name = "trips.tasks.download_trip_unsplash_photo"
+    task_name = (
+        "trips.tasks.download_trip_wikimedia_photo"
+        if photo_source == "wikimedia"
+        else "trips.tasks.download_trip_unsplash_photo"
+    )
+    photo_data = cache.get(f"cover_photo_{photo_id}")
+    if not photo_data:
+        photos = (
+            search_wikimedia_photos(trip.destination, per_page=10)
+            if photo_source == "wikimedia"
+            else search_unsplash_photos(trip.destination, per_page=10)
+        )
+        if photos:
+            photo_data = next((p for p in photos if p["id"] == photo_id), None)
 
-    if photos:
-        photo_data = next((p for p in photos if p["id"] == photo_id), None)
-        if photo_data:
-            async_task(task_name, trip.pk, photo_data)
+    if photo_data:
+        async_task(task_name, trip.pk, photo_data)
 
 
 def _build_home_showcase_context(context: dict) -> dict:
@@ -166,7 +173,9 @@ def home(request):
             context = get_trips(request.user)
             context.update(_build_home_showcase_context(context))
             context["show_guide"] = request.session.get("show_guide", False)
-            context["wizard_available"] = has_own_ai_key(request.user)
+            wizard_available = has_own_ai_key(request.user)
+            request._wizard_available = wizard_available
+            context["wizard_available"] = wizard_available
         except Profile.DoesNotExist:
             pass
     return TemplateResponse(request, "trips/index.html", context)
@@ -182,6 +191,12 @@ def toggle_guide(request):
 
 def _annotate_trip_list_qs(qs):
     """Annotate Trip queryset with summary counts, arrival transfer, and expenses."""
+    days_subq = (
+        Day.objects.filter(trip=OuterRef("pk"))
+        .values("trip")
+        .annotate(c=Count("id"))
+        .values("c")
+    )
     events_subq = (
         Event.objects.filter(trip=OuterRef("pk"))
         .values("trip")
@@ -211,6 +226,7 @@ def _annotate_trip_list_qs(qs):
         .values("c")
     )
     return qs.annotate(
+        days_count=Coalesce(Subquery(days_subq, output_field=IntegerField()), 0),
         events_count=Coalesce(Subquery(events_subq, output_field=IntegerField()), 0),
         distinct_stays_count=Coalesce(
             Subquery(stays_subq, output_field=IntegerField()), 0
@@ -312,12 +328,14 @@ def trip_list(request):
             + [_make_trip_row(t) for t in archived_list]
         )
 
+    wizard_available = has_own_ai_key(request.user)
+    request._wizard_available = wizard_available
     context = {
         "active_trips": active_trips,
         "archived_trips": archived_trips,
         "shared_trips": shared_trips,
         "wizard_draft": wizard_draft,
-        "wizard_available": has_own_ai_key(request.user),
+        "wizard_available": wizard_available,
         "trip_filter": trip_filter,
         "sort": sort,
         "all_count": all_count,
@@ -705,6 +723,9 @@ def search_trip_images(request):
                 "trips/includes/image-search-results.html",
                 {"error": _("No images found for '{query}'").format(query=query)},
             )
+
+        for photo in unsplash_photos + wikimedia_photos:
+            cache.set(f"cover_photo_{photo['id']}", photo, 3600)
 
         return TemplateResponse(
             request,

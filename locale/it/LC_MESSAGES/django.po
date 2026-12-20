@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 16:26+0100\n"
+"POT-Creation-Date: 2026-12-20 08:11+0100\n"
 "PO-Revision-Date: 2026-01-27 15:19+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -633,8 +633,8 @@ msgstr "Entra"
 #| "a> first."
 msgid ""
 "If you have not created an account yet, then please <a "
-"href=\"%(signup_url)s\" class=\"text-primary font-semibold hover:"
-"underline\">Sign up</a> first."
+"href=\"%(signup_url)s\" class=\"text-primary font-semibold "
+"hover:underline\">Sign up</a> first."
 msgstr ""
 "Se non hai ancora creato un account, allora per favore <a "
 "href=\"%(signup_url)s\" class=\"text-blue-600 hover:underline\">Registrati</"
@@ -824,7 +824,7 @@ msgstr "Invia"
 #: templates/trips/stay-create.html:42 templates/trips/stay-delete.html:42
 #: templates/trips/stay-enrich-preview.html:48
 #: templates/trips/stay-modify.html:18 templates/trips/trip-create.html:35
-#: templates/trips/wizard/basics-step.html:19
+#: templates/trips/wizard/basics-step.html:19 trips/forms/trip.py:226
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -872,10 +872,8 @@ msgid "Trips by status"
 msgstr "Viaggi per stato"
 
 #: templates/base.html:42
-#, fuzzy
-#| msgid "Main destination"
 msgid "Main navigation"
-msgstr "Destinazione principale"
+msgstr "Navigazione principale"
 
 #: templates/base.html:46 templates/includes/footer.html:29
 #: templates/includes/navbar.html:30
@@ -895,8 +893,8 @@ msgstr "Home"
 msgid "Search"
 msgstr "Cerca"
 
-#: templates/base.html:61 templates/base.html:97
-#: templates/includes/footer.html:40 templates/includes/navbar.html:16
+#: templates/base.html:61 templates/includes/footer.html:40
+#: templates/includes/navbar.html:16
 #: templates/trips/includes/expenses-card.html:18
 msgid "Settings"
 msgstr "Impostazioni"
@@ -905,17 +903,15 @@ msgstr "Impostazioni"
 msgid "Admin"
 msgstr "Admin"
 
-#: templates/base.html:80
-#, fuzzy
-#| msgid "Footer menu"
+#: templates/base.html:86 templates/base.html:87
 msgid "Account menu"
-msgstr "Menu del footer"
+msgstr "Menu account"
 
 #: templates/base.html:105 templates/includes/footer.html:47
 msgid "Logout"
 msgstr "Esci"
 
-#: templates/base.html:114 templates/includes/footer.html:54
+#: templates/base.html:111 templates/includes/footer.html:54
 #: templates/includes/navbar.html:20
 msgid "Login"
 msgstr "Entra"
@@ -1239,10 +1235,8 @@ msgid "Read Documentation"
 msgstr "Leggi la documentazione"
 
 #: templates/includes/anonymous-index.html:9
-#, fuzzy
-#| msgid "AI planning"
 msgid "Trip planning"
-msgstr "Pianificazione AI"
+msgstr "Pianificazione viaggi"
 
 #: templates/includes/anonymous-index.html:11
 msgid "Organize your next trip!"
@@ -1264,10 +1258,8 @@ msgid "Map & AI"
 msgstr "Mappa & AI"
 
 #: templates/includes/anonymous-index.html:24
-#, fuzzy
-#| msgid "Generate suggestions for your trip"
 msgid "Targeted suggestions on the map"
-msgstr "Genera suggerimenti per il tuo viaggio"
+msgstr "Suggerimenti mirati sulla mappa"
 
 #: templates/includes/anonymous-index.html:33
 msgid "Collaborate or share read-only links"
@@ -1288,49 +1280,38 @@ msgid "Stops"
 msgstr "Tappe"
 
 #: templates/includes/auth-index.html:97
-#, fuzzy, python-format
-#| msgid "No days planned yet."
+#, python-format
 msgid "%(days)s days planned"
-msgstr "Nessun giorno pianificato."
+msgstr "%(days)s giorni pianificati"
 
 #: templates/includes/auth-index.html:107
-#, fuzzy, python-format
-#| msgid "%(counter)s stop"
-#| msgid_plural "%(counter)s stops"
+#, python-format
 msgid "%(count)s unassigned"
-msgstr "%(counter)s tappa"
+msgstr "%(count)s da assegnare"
 
 #: templates/includes/auth-index.html:109
 msgid "All scheduled"
 msgstr "Tutto programmato"
 
 #: templates/includes/auth-index.html:122
-#, fuzzy
-#| msgid "No dates yet"
 msgid "No stays yet"
-msgstr "Date da definire"
+msgstr "Nessun soggiorno"
 
 #: templates/includes/auth-index.html:130
-#, fuzzy
-#| msgid "Read"
 msgid "Ready"
-msgstr "Letta"
+msgstr "Pronto"
 
 #: templates/includes/auth-index.html:131
 msgid "recorded"
 msgstr "registrate"
 
 #: templates/includes/auth-index.html:139
-#, fuzzy
-#| msgid "Generate itinerary"
 msgid "Open itinerary"
-msgstr "Genera itinerario"
+msgstr "Apri itinerario"
 
 #: templates/includes/auth-index.html:144
-#, fuzzy
-#| msgid "Open trip"
 msgid "Open map"
-msgstr "Apri viaggio"
+msgstr "Apri mappa"
 
 #: templates/includes/auth-index.html:151
 msgid "Toggle guide visibility"
@@ -1341,24 +1322,18 @@ msgid "Hide Guide"
 msgstr "Nascondi guida"
 
 #: templates/includes/auth-index.html:157
-#, fuzzy
-#| msgid "Hide Guide"
 msgid "Quick Guide"
-msgstr "Nascondi guida"
+msgstr "Guida rapida"
 
 #: templates/includes/auth-index.html:168
 #: templates/includes/auth-index.html:227
-#, fuzzy
-#| msgid "Main destination"
 msgid "Upcoming destinations & drafts"
-msgstr "Destinazione principale"
+msgstr "Prossime destinazioni e bozze"
 
 #: templates/includes/auth-index.html:170
-#, fuzzy, python-format
-#| msgid "%(counter)s stop"
-#| msgid_plural "%(counter)s stops"
+#, python-format
 msgid "All %(count)s trips →"
-msgstr "%(counter)s tappa"
+msgstr "Tutti i %(count)s viaggi →"
 
 #: templates/includes/auth-index.html:181
 msgid "AI Wizard Draft"
@@ -1413,6 +1388,16 @@ msgstr "Cerca viaggi, eventi, soggiorni…"
 msgid "Global search"
 msgstr "Ricerca globale"
 
+#: templates/includes/language-chooser.html:5
+#: templates/includes/language-chooser.html:6
+msgid "Switch to English"
+msgstr "Passa a inglese"
+
+#: templates/includes/language-chooser.html:5
+#: templates/includes/language-chooser.html:6
+msgid "Switch to Italian"
+msgstr "Passa a italiano"
+
 #: templates/includes/messages.html:20 templates/suggestions/day-applied.html:7
 #: templates/suggestions/plan-day-modal.html:11
 #: templates/suggestions/plan-day-stop-preview.html:8
@@ -1440,10 +1425,8 @@ msgid "Close"
 msgstr "Chiudi"
 
 #: templates/includes/navbar.html:26
-#, fuzzy
-#| msgid "Social applications"
 msgid "Mobile navigation"
-msgstr "Applicazioni social"
+msgstr "Navigazione mobile"
 
 #: templates/includes/theme-switcher.html:5
 msgid "Toggle theme"
@@ -1708,7 +1691,6 @@ msgstr "Chiudi la finestra"
 
 #: templates/trips/arrival-transfer-modal.html:16
 #: templates/trips/departure-transfer-modal.html:16
-#: templates/trips/trip-list.html:176
 msgid "Type"
 msgstr "Mezzo di Trasporto"
 
@@ -2184,7 +2166,7 @@ msgstr ""
 #: templates/trips/move-event-day-modal.html:20
 #: templates/trips/partials/map-events-panel.html:6
 #: templates/trips/shared-trip-detail.html:44 templates/trips/trip-pdf.html:288
-#: trips/models.py:592
+#: trips/forms/stay.py:136 trips/models.py:592 trips/utils/maps.py:97
 msgid "Day"
 msgstr "Giorno"
 
@@ -3923,7 +3905,9 @@ msgstr "Crea un viaggio"
 msgid ""
 "Set the basics, draft a day-by-day plan with AI, and search stays for each "
 "stage."
-msgstr "Imposta le basi, genera una bozza giorno per giorno con l’AI e cerca i soggiorni per ogni tappa."
+msgstr ""
+"Imposta le basi, genera una bozza giorno per giorno con l’AI e cerca i "
+"soggiorni per ogni tappa."
 
 #: templates/trips/wizard/wizard.html:36
 msgid "Leave the setup?"
@@ -4181,6 +4165,30 @@ msgstr "Seleziona dai suggerimenti per una geolocalizzazione accurata"
 #: trips/forms/trip.py:128
 msgid "Trip Image"
 msgstr "Immagine del viaggio"
+
+#: trips/forms/trip.py:197
+msgid "Trip cover"
+msgstr "Copertina del viaggio"
+
+#: trips/forms/trip.py:201
+msgid "Change image"
+msgstr "Cambia immagine"
+
+#: trips/forms/trip.py:206
+msgid "Tap the photo to replace it"
+msgstr "Tocca la foto per sostituirla"
+
+#: trips/forms/trip.py:216
+msgid ""
+"Pick one of the suggested photos below, or upload your own — whichever you "
+"choose becomes the cover."
+msgstr ""
+"Scegli una delle foto suggerite qui sotto, oppure caricane una tua — "
+"diventerà la copertina del viaggio."
+
+#: trips/forms/trip.py:263
+msgid "Or upload your own"
+msgstr "Oppure carica la tua"
 
 #: trips/forms/trip.py:287
 msgid "End date must be after start date"
@@ -4487,6 +4495,10 @@ msgstr "Come Arrivare"
 msgid "Where to Sleep"
 msgstr "Dove Dormire"
 
+#: trips/views/attachments.py:253
+msgid "Document"
+msgstr "Allegato"
+
 #: trips/views/checklist.py:120
 msgid "Reminder saved"
 msgstr "Promemoria salvato"
@@ -4595,12 +4607,6 @@ msgstr "Tipo di destinazione non valido"
 msgid "No days available in this trip"
 msgstr "Nessun giorno disponibile in questo viaggio"
 
-#: trips/views/transfers.py:356
-#, fuzzy, python-brace-format
-#| msgid "No days available in this trip"
-msgid "No {destination_type} available for this connection"
-msgstr "Nessun giorno disponibile in questo viaggio"
-
 #: trips/views/transfers.py:378
 msgid "Connection created successfully"
 msgstr "Trasferimento salvato con successo"
@@ -4617,47 +4623,52 @@ msgstr "Trasferimento eliminata correttamente"
 msgid "Transfer saved successfully!"
 msgstr "Trasferimento salvato con successo!"
 
-#: trips/views/trips.py:503
+#: trips/views/trips.py:510
 #, python-format
 msgid "<strong>%(title)s</strong> added successfully"
 msgstr "<strong>%(title)s</strong> aggiunta correttamente"
 
-#: trips/views/trips.py:526
+#: trips/views/trips.py:533
 #, python-format
 msgid "<strong>%(title)s</strong> deleted successfully"
 msgstr "<strong>%(title)s</strong> eliminata correttamente"
 
-#: trips/views/trips.py:577
+#: trips/views/trips.py:584
 #, python-format
 msgid "<strong>%(title)s</strong> updated successfully"
 msgstr "<strong>%(title)s</strong> modificata correttamente"
 
-#: trips/views/trips.py:603
+#: trips/views/trips.py:610
 #, python-format
 msgid "<strong>%(title)s</strong> archived successfully"
 msgstr "<strong>%(title)s</strong> archiviata correttamente"
 
-#: trips/views/trips.py:618
+#: trips/views/trips.py:625
 #, python-format
 msgid "<strong>%(title)s</strong> unarchived successfully"
 msgstr "<strong>%(title)s</strong> riaperta correttamente"
 
-#: trips/views/trips.py:652
+#: trips/views/trips.py:659
 msgid "Start date must be after today."
 msgstr "La data di inizio deve essere successiva a quella di oggi."
 
-#: trips/views/trips.py:656
+#: trips/views/trips.py:663
 msgid "Start date cannot be after end date."
 msgstr "La data di inizio deve essere successiva a quella di fine."
 
-#: trips/views/trips.py:696
+#: trips/views/trips.py:703
 msgid "Please enter a destination first"
 msgstr "Per favore compila prima il campo destinazione"
 
-#: trips/views/trips.py:706
+#: trips/views/trips.py:713
 #, python-brace-format
 msgid "No images found for '{query}'"
 msgstr "Nessuna immagine trovata per '{query}'"
+
+#, fuzzy, python-brace-format
+#~| msgid "No days available in this trip"
+#~ msgid "No {destination_type} available for this connection"
+#~ msgstr "Nessun giorno disponibile in questo viaggio"
 
 #~ msgid "Trip sorting"
 #~ msgstr "Ordine Viaggi"
@@ -4688,9 +4699,6 @@ msgstr "Nessuna immagine trovata per '{query}'"
 
 #~ msgid "Collapse sidebar"
 #~ msgstr "Comprimi sidebar"
-
-#~ msgid "Switch language"
-#~ msgstr "Cambia lingua"
 
 #~ msgid "Who's travelling"
 #~ msgstr "Chi viaggia"
@@ -4751,28 +4759,6 @@ msgstr "Nessuna immagine trovata per '{query}'"
 #, fuzzy
 #~ msgid "Are you sure you want to unarchive this trip?"
 #~ msgstr "Sei sicuro di voler riaprire questo viaggio?"
-
-#~ msgid "Trip cover"
-#~ msgstr "Copertina del viaggio"
-
-#~ msgid "Change image"
-#~ msgstr "Cambia immagine"
-
-#~ msgid "Tap the photo to replace it"
-#~ msgstr "Tocca la foto per sostituirla"
-
-#~ msgid ""
-#~ "Pick one of the suggested photos below, or upload your own — whichever "
-#~ "you choose becomes the cover."
-#~ msgstr ""
-#~ "Scegli una delle foto suggerite qui sotto, oppure caricane una tua — "
-#~ "diventerà la copertina del viaggio."
-
-#~ msgid "Or upload your own"
-#~ msgstr "Oppure carica la tua"
-
-#~ msgid "Document"
-#~ msgstr "Allegato"
 
 #~ msgid "Hotels"
 #~ msgstr "Hotel"

@@ -132,7 +132,7 @@ def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
     assert "Trips (1)" in html
     assert 'class="p2-dock-link' in html
     assert reverse("admin:index") not in html
-    assert 'class="m-bottomnav md:hidden"' in html
+    assert 'class="m-bottomnav flex md:hidden"' in html
     assert 'class="is-disabled" aria-disabled="true"' in html
     assert 'class="p2-footer"' in html
 

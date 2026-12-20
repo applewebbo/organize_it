@@ -467,7 +467,7 @@ select ~ .pointer-events-none {
   --bg: #F1F5F9;
   --surface: #FFFFFF;
   --surface2: #E3EBF3;
-  --border: #CBD6E2;
+  --p2-border: #CBD6E2;
   --text: #131B24;
   --muted: #485665;
   --primary: #184775;
@@ -485,7 +485,7 @@ html[data-theme="dark"] {
   --bg: #10151B;
   --surface: #171F27;
   --surface2: #202A35;
-  --border: #2F3D4C;
+  --p2-border: #2F3D4C;
   --text: #ECF1F6;
   --muted: #A3B1C0;
   --primary: #6EB2F5;
@@ -507,6 +507,21 @@ body.oi-body {
   font-family: var(--font-serif);
 }
 
+/* Proposal 2 pill buttons & soft outline pills */
+.btn:not(.btn-square) {
+  border-radius: var(--radius-btn);
+}
+.btn-outline:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info) {
+  border-color: var(--p2-border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+.btn-outline:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info):hover {
+  border-color: var(--primary);
+  background-color: var(--surface2);
+  color: var(--primary);
+}
+
 .oi-app-root {
   min-height: 100dvh;
   display: flex;
@@ -525,7 +540,6 @@ body.oi-body {
   max-width: 1420px;
   margin-inline: auto;
   padding: 1rem 1.35rem 0.4rem;
-  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -552,9 +566,10 @@ body.oi-body {
 }
 .p2-brand-pill strong {
   font-family: "Kalam", cursive;
-  font-size: 1.22rem;
+  font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
+  padding-top: 4px;
 }
 .p2-pill-dock {
   display: inline-flex;
@@ -562,7 +577,7 @@ body.oi-body {
   gap: 0.3rem;
   padding: 0.32rem;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   border-radius: 999px;
   box-shadow: 0 8px 22px -12px rgba(15, 20, 28, 0.16);
 }
@@ -595,7 +610,7 @@ body.oi-body {
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background: var(--surface);
   color: var(--text);
   display: inline-grid;
@@ -616,7 +631,7 @@ body.oi-body {
 }
 .p2-surface {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   border-radius: var(--radius-panel);
   box-shadow: 0 10px 26px -16px rgba(15, 20, 28, 0.14);
 }
@@ -654,7 +669,7 @@ body.oi-body {
   border-radius: 15px 15px 5px 5px;
   background: var(--surface2);
   color: var(--text);
-  border-color: var(--border);
+  border-color: var(--p2-border);
 }
 .p2-token-train {
   border-radius: 9px;
@@ -679,12 +694,11 @@ body.oi-body {
 
 /* Mobile Chrome (Topbar & Sticky Bottom Nav) */
 .m-topbar {
-  display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
 }
 .m-brand {
   display: flex;
@@ -711,12 +725,11 @@ body.oi-body {
   right: 0;
   bottom: 0;
   z-index: 30;
-  display: flex;
   align-items: center;
   justify-content: space-around;
   padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
   background: var(--surface);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--p2-border);
 }
 @media (max-width: 767px) {
   .oi-app-root {
@@ -753,7 +766,7 @@ body.oi-body {
 }
 .p2-footer {
   background: var(--surface2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   border-radius: var(--radius-panel);
   padding: 0.85rem 1.35rem;
 }
@@ -884,7 +897,7 @@ body.oi-body {
   margin-bottom: 1rem;
   padding: 0.9rem 1rem;
   background: var(--primary-soft);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   border-radius: 16px;
 }
 .companion-live-head {
@@ -943,7 +956,7 @@ body.oi-body {
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   font-size: 12.5px;
   font-weight: 700;
 }
@@ -1007,7 +1020,7 @@ body.oi-body {
 .p2-route-line::after {
   content: "";
   flex: 1;
-  border-top: 2px dashed color-mix(in oklab, var(--primary) 45%, var(--border));
+  border-top: 2px dashed color-mix(in oklab, var(--primary) 45%, var(--p2-border));
 }
 .p2-way-tiles {
   display: grid;
@@ -1053,7 +1066,7 @@ body.oi-body {
 }
 .p2-city-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   border-radius: var(--radius-panel);
   overflow: hidden;
   text-decoration: none;
@@ -1105,14 +1118,14 @@ body.oi-body {
 .tag-neutral {
   background: var(--surface2);
   color: var(--muted);
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
 }
 
 .p2-select {
   width: 100%;
   padding: 0.56rem 2rem 0.56rem 0.78rem;
   border-radius: 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background-color: var(--bg);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 256 256'%3E%3Cpath fill='%23485665' d='M216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -1209,7 +1222,7 @@ body.oi-body {
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1.15rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
   background: var(--surface2);
   font-size: 11.5px;
   font-weight: 700;
@@ -1223,7 +1236,7 @@ body.oi-body {
   align-items: center;
   gap: 1rem;
   padding: 0.95rem 1.15rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
   font-size: 13px;
 }
 .p2-compact-row:last-child {
@@ -1276,7 +1289,7 @@ body.oi-body {
 }
 .p2-route-divider {
   padding-top: 0.7rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--p2-border);
 }
 @media (max-width: 960px) {
   .p2-route-strip {
@@ -1347,7 +1360,7 @@ body.oi-body {
 /* Proposal 2 Trip Detail: Itinerary Toolbar, Day Cards, Spine & Inline Map */
 .p2-detail-toolbar {
   padding: 0.95rem 1.3rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1368,11 +1381,11 @@ body.oi-body {
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
 }
 .p2-day-card {
   padding: 1.35rem 1.35rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
 }
 .p2-day-card:last-child {
   border-bottom: none;
@@ -1391,7 +1404,7 @@ body.oi-body {
   top: 18px;
   bottom: 18px;
   width: 2px;
-  background: var(--border);
+  background: var(--p2-border);
 }
 .p2-node-row {
   position: relative;
@@ -1517,11 +1530,14 @@ body.oi-body {
   color: var(--muted);
 }
 .p2-input,
-.p2-textarea {
+.p2-textarea,
+.p2-field .input,
+.p2-field .select,
+.p2-field .textarea {
   width: 100%;
   padding: 0.56rem 0.78rem;
   border-radius: 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -1549,7 +1565,7 @@ body.oi-body {
   justify-content: center;
   padding: 0.7rem;
   border-radius: 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background: var(--surface2);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -1575,7 +1591,7 @@ body.oi-body {
   gap: 0.7rem 1.25rem;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--p2-border);
 }
 @media (max-width: 767px) {
   .p2-switch-list {
@@ -1618,7 +1634,7 @@ body.oi-body {
   gap: 0.35rem;
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background: var(--surface2);
   font-size: 12px;
   font-weight: 600;
@@ -1647,14 +1663,14 @@ body.oi-body {
   gap: 0.55rem;
   padding: 0.65rem 0.85rem;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background: var(--surface);
   font-size: 12.8px;
   font-weight: 600;
   color: var(--muted);
 }
 .p2-step.is-done {
-  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--p2-border));
   color: var(--text);
 }
 .p2-step.is-active {
@@ -1693,7 +1709,7 @@ body.oi-body {
   gap: 0.75rem;
   padding: 0.78rem 1.05rem;
   border-radius: 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--p2-border);
   background: var(--surface);
   font-size: 13.5px;
   margin-bottom: 1rem;
@@ -1705,12 +1721,12 @@ body.oi-body {
 }
 .p2-alert-info {
   background: var(--primary-soft);
-  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--p2-border));
   color: var(--text);
 }
 .p2-alert-warn {
   background: var(--accent-soft);
-  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--p2-border));
   color: var(--text);
 }
 .p2-modal-head {
@@ -1719,10 +1735,80 @@ body.oi-body {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--p2-border);
 }
 .p2-modal-head h3 {
   font-family: var(--font-serif);
   font-size: 1.2rem;
   font-weight: 600;
+}
+
+.p2-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.p2-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  max-width: calc(100vw - 2rem);
+  padding: 0.4rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--p2-border);
+  box-shadow: 0 16px 36px -12px rgba(15, 20, 28, 0.24);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.p2-dropdown.is-open .p2-dropdown-menu {
+  display: flex;
+}
+.p2-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.52rem 0.7rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+.p2-dropdown-item:hover {
+  background: var(--surface2);
+}
+.p2-dropdown-item-accent {
+  color: var(--accent);
+}
+.p2-dropdown-sep {
+  height: 1px;
+  background: var(--p2-border);
+  margin: 0.25rem 0.4rem;
+}
+.p2-dropdown-label {
+  padding: 0.35rem 0.7rem 0.2rem;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.p2-dropdown-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.7rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
 }

@@ -173,7 +173,7 @@
             {% if table_rows %}
                 <section class="p2-surface overflow-hidden">
                     <div class="p2-compact-head">
-                        <span class="sr-only">{% translate "Type" %}</span>
+                        <span aria-hidden="true"></span>
                         <span>{% translate "Trip" %}</span>
                         <span>{% translate "Details" %}</span>
                         <span>{% translate "Dates" %}</span>
@@ -250,7 +250,7 @@
                                     </strong>
                                     <div class="text-base-content/70 truncate text-xs tabular-nums">
                                         {% if row.trip.destination %}{{ row.trip.destination }} ·{% endif %}
-                                        {{ row.trip.get_total_days }} {% translate "d" %} · {{ row.trip.events_count }} {% translate "stops" %}
+                                        {{ row.trip.days_count }} {% translate "d" %} · {{ row.trip.events_count }} {% translate "stops" %}
                                     </div>
                                 </div>
                                 <div class="p2-stat-pills hide-narrow tabular-nums">

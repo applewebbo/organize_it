@@ -1,0 +1,1 @@
+../../all/00000/00183-fix-missing-translations-in-auth-index-and-base.md

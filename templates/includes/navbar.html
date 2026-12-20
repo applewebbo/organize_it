@@ -1,15 +1,19 @@
 {% load i18n static %}
 {% include 'includes/theme-init.html' %}
 {% with url_name=request.resolver_match.url_name %}
-    <header class="m-topbar md:hidden">
+    <header class="m-topbar flex md:hidden">
         <a href="{% url 'trips:home' %}" class="m-brand">
             <img src="{% static 'img/logo.png' %}" alt="Organize It" />
             <span>Organize It</span>
         </a>
         <div class="flex items-center gap-2">
+            {% if user.is_authenticated %}
+                {% include 'includes/account-popover.html' %}
+            {% endif %}
             {% if not user.is_authenticated or not use_system_theme %}
                 {% include 'includes/theme-switcher.html' %}
             {% endif %}
+            {% include 'includes/language-chooser.html' %}
             {% if user.is_authenticated %}
                 <a href="{% url 'accounts:profile' %}"
                    class="p2-icon-circle"
@@ -22,7 +26,7 @@
         </div>
     </header>
     {% if user.is_authenticated %}
-        <nav class="m-bottomnav md:hidden"
+        <nav class="m-bottomnav flex md:hidden"
              aria-label="{% translate 'Mobile navigation' %}">
             <a href="{% url 'trips:home' %}"
                class="{% if url_name == 'home' %}is-active{% endif %}">

@@ -32,8 +32,11 @@ def navigation(request):
         .order_by("start_date", "pk")
         .first()
     )
+    nav_wizard_available = getattr(request, "_wizard_available", None)
+    if nav_wizard_available is None:
+        nav_wizard_available = has_own_ai_key(user)
     return {
         "nav_trips_count": nav_trips_count,
         "nav_in_progress_trip": nav_in_progress_trip,
-        "nav_wizard_available": has_own_ai_key(user),
+        "nav_wizard_available": nav_wizard_available,
     }

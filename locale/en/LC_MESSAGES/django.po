@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 16:26+0100\n"
+"POT-Creation-Date: 2026-12-20 08:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -621,8 +621,8 @@ msgstr ""
 #, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
-"href=\"%(signup_url)s\" class=\"text-primary font-semibold hover:"
-"underline\">Sign up</a> first."
+"href=\"%(signup_url)s\" class=\"text-primary font-semibold "
+"hover:underline\">Sign up</a> first."
 msgstr ""
 
 #: templates/account/password_reset.html:4
@@ -788,7 +788,7 @@ msgstr ""
 #: templates/trips/stay-create.html:42 templates/trips/stay-delete.html:42
 #: templates/trips/stay-enrich-preview.html:48
 #: templates/trips/stay-modify.html:18 templates/trips/trip-create.html:35
-#: templates/trips/wizard/basics-step.html:19
+#: templates/trips/wizard/basics-step.html:19 trips/forms/trip.py:226
 msgid "Cancel"
 msgstr ""
 
@@ -867,8 +867,8 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: templates/base.html:61 templates/base.html:97
-#: templates/includes/footer.html:40 templates/includes/navbar.html:16
+#: templates/base.html:61 templates/includes/footer.html:40
+#: templates/includes/navbar.html:16
 #: templates/trips/includes/expenses-card.html:18
 msgid "Settings"
 msgstr "Settings"
@@ -877,7 +877,7 @@ msgstr "Settings"
 msgid "Admin"
 msgstr ""
 
-#: templates/base.html:80
+#: templates/base.html:86 templates/base.html:87
 msgid "Account menu"
 msgstr ""
 
@@ -885,7 +885,7 @@ msgstr ""
 msgid "Logout"
 msgstr ""
 
-#: templates/base.html:114 templates/includes/footer.html:54
+#: templates/base.html:111 templates/includes/footer.html:54
 #: templates/includes/navbar.html:20
 msgid "Login"
 msgstr ""
@@ -1043,6 +1043,11 @@ msgid "AI Suggestions"
 msgstr "AI Suggestions"
 
 #: templates/cotton/quick_guide.html:106
+#, fuzzy
+#| msgid ""
+#| "Get AI-generated ideas for places to visit, eat, and stay — tailored to "
+#| "your preferences and grounded on real places. Bring your own provider key "
+#| "(Google Gemini or Mistral AI)."
 msgid ""
 "Get AI-generated ideas for places to visit, eat, and stay — tailored to your "
 "preferences and grounded on real places. Bring your own provider key (Google "
@@ -1157,6 +1162,10 @@ msgid "Install & Offline"
 msgstr "Install & Offline"
 
 #: templates/cotton/quick_guide.html:250
+#, fuzzy
+#| msgid ""
+#| "Install Organize It as an app on your phone or desktop, and keep trips "
+#| "you have already opened readable even when you lose connectivity."
 msgid ""
 "Install Organize It as an app on your phone or desktop, and keep trips you "
 "have already opened readable even when you lose connectivity."
@@ -1328,6 +1337,18 @@ msgstr ""
 #: templates/includes/global-search.html:16
 msgid "Global search"
 msgstr ""
+
+#: templates/includes/language-chooser.html:5
+#: templates/includes/language-chooser.html:6
+msgid "Switch to English"
+msgstr ""
+
+#: templates/includes/language-chooser.html:5
+#: templates/includes/language-chooser.html:6
+#, fuzzy
+#| msgid "Switch language"
+msgid "Switch to Italian"
+msgstr "Switch language"
 
 #: templates/includes/messages.html:20 templates/suggestions/day-applied.html:7
 #: templates/suggestions/plan-day-modal.html:11
@@ -1617,7 +1638,6 @@ msgstr ""
 
 #: templates/trips/arrival-transfer-modal.html:16
 #: templates/trips/departure-transfer-modal.html:16
-#: templates/trips/trip-list.html:176
 msgid "Type"
 msgstr ""
 
@@ -2062,7 +2082,7 @@ msgstr ""
 #: templates/trips/move-event-day-modal.html:20
 #: templates/trips/partials/map-events-panel.html:6
 #: templates/trips/shared-trip-detail.html:44 templates/trips/trip-pdf.html:288
-#: trips/models.py:592
+#: trips/forms/stay.py:136 trips/models.py:592 trips/utils/maps.py:97
 msgid "Day"
 msgstr ""
 
@@ -4016,6 +4036,30 @@ msgstr ""
 msgid "Trip Image"
 msgstr ""
 
+#: trips/forms/trip.py:197
+#, fuzzy
+#| msgid "Trip events"
+msgid "Trip cover"
+msgstr "Trip events"
+
+#: trips/forms/trip.py:201
+msgid "Change image"
+msgstr ""
+
+#: trips/forms/trip.py:206
+msgid "Tap the photo to replace it"
+msgstr ""
+
+#: trips/forms/trip.py:216
+msgid ""
+"Pick one of the suggested photos below, or upload your own — whichever you "
+"choose becomes the cover."
+msgstr ""
+
+#: trips/forms/trip.py:263
+msgid "Or upload your own"
+msgstr ""
+
 #: trips/forms/trip.py:287
 msgid "End date must be after start date"
 msgstr ""
@@ -4317,6 +4361,10 @@ msgstr ""
 msgid "Where to Sleep"
 msgstr ""
 
+#: trips/views/attachments.py:253
+msgid "Document"
+msgstr "Document"
+
 #: trips/views/checklist.py:120
 msgid "Reminder saved"
 msgstr ""
@@ -4421,11 +4469,6 @@ msgstr ""
 msgid "No days available in this trip"
 msgstr ""
 
-#: trips/views/transfers.py:356
-#, python-brace-format
-msgid "No {destination_type} available for this connection"
-msgstr ""
-
 #: trips/views/transfers.py:378
 msgid "Connection created successfully"
 msgstr ""
@@ -4442,44 +4485,44 @@ msgstr ""
 msgid "Transfer saved successfully!"
 msgstr ""
 
-#: trips/views/trips.py:503
+#: trips/views/trips.py:510
 #, python-format
 msgid "<strong>%(title)s</strong> added successfully"
 msgstr ""
 
-#: trips/views/trips.py:526
+#: trips/views/trips.py:533
 #, python-format
 msgid "<strong>%(title)s</strong> deleted successfully"
 msgstr ""
 
-#: trips/views/trips.py:577
+#: trips/views/trips.py:584
 #, python-format
 msgid "<strong>%(title)s</strong> updated successfully"
 msgstr ""
 
-#: trips/views/trips.py:603
+#: trips/views/trips.py:610
 #, python-format
 msgid "<strong>%(title)s</strong> archived successfully"
 msgstr ""
 
-#: trips/views/trips.py:618
+#: trips/views/trips.py:625
 #, python-format
 msgid "<strong>%(title)s</strong> unarchived successfully"
 msgstr ""
 
-#: trips/views/trips.py:652
+#: trips/views/trips.py:659
 msgid "Start date must be after today."
 msgstr ""
 
-#: trips/views/trips.py:656
+#: trips/views/trips.py:663
 msgid "Start date cannot be after end date."
 msgstr ""
 
-#: trips/views/trips.py:696
+#: trips/views/trips.py:703
 msgid "Please enter a destination first"
 msgstr ""
 
-#: trips/views/trips.py:706
+#: trips/views/trips.py:713
 #, python-brace-format
 msgid "No images found for '{query}'"
 msgstr ""
@@ -4494,9 +4537,6 @@ msgstr ""
 
 #~ msgid "Collapse sidebar"
 #~ msgstr "Collapse sidebar"
-
-#~ msgid "Switch language"
-#~ msgstr "Switch language"
 
 #, fuzzy
 #~| msgid "Search a place…"
@@ -4522,9 +4562,6 @@ msgstr ""
 
 #~ msgid "Are you sure you want to unarchive this trip?"
 #~ msgstr "Are you sure you want to unarchive this trip?"
-
-#~ msgid "Document"
-#~ msgstr "Document"
 
 #~ msgid "Add cost"
 #~ msgstr "Add cost"
