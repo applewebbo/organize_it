@@ -24,57 +24,57 @@
                 </button>
             {% endif %}
         </div>
-            <ul class="mt-2 flex flex-wrap gap-3 sm:mt-3">
-                <li class="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50/50 px-2.5 py-1.5 sm:px-6 sm:py-3 dark:border-red-800 dark:bg-red-900/10">
-                    {% if trip.author.profile.avatar %}
-                        <img src="{% static 'img/avatars/' %}{{ trip.author.profile.avatar }}"
+        <ul class="mt-2.5 grid grid-cols-2 gap-2">
+            <li class="flex min-w-0 items-center gap-2 rounded-xl border border-red-200 bg-red-50/50 px-2.5 py-2 dark:border-red-800 dark:bg-red-900/10">
+                {% if trip.author.profile.avatar %}
+                    <img src="{% static 'img/avatars/' %}{{ trip.author.profile.avatar }}"
+                         alt=""
+                         class="h-6 w-6 shrink-0">
+                {% else %}
+                    <img src="{% static 'img/avatars/generic.png' %}"
+                         alt=""
+                         class="h-6 w-6 shrink-0">
+                {% endif %}
+                <div class="min-w-0 flex-1">
+                    <span class="block truncate text-xs leading-tight font-semibold">{{ trip.author|user_display_name }}</span>
+                    <span class="block truncate text-[11px] leading-tight text-red-600 dark:text-red-400">{% translate "Organizer" %}</span>
+                </div>
+            </li>
+            {% for collab in collaborations %}
+                <li class="flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 {% if collab.can_edit %} border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-900/10 {% elif collab.is_named_only %} border-base-300 bg-base-200/50 {% else %} border-green-200 dark:border-green-800 bg-green-50/50 dark:bg-green-900/10 {% endif %}">
+                    {% if collab.user and collab.user.profile.avatar %}
+                        <img src="{% static 'img/avatars/' %}{{ collab.user.profile.avatar }}"
                              alt=""
-                             class="mx-2 hidden h-8 w-8 sm:block">
+                             class="h-6 w-6 shrink-0">
                     {% else %}
                         <img src="{% static 'img/avatars/generic.png' %}"
                              alt=""
-                             class="mx-2 hidden h-8 w-8 sm:block">
+                             class="h-6 w-6 shrink-0">
                     {% endif %}
-                    <div>
-                        <span class="text-xs font-medium sm:text-sm">{{ trip.author|user_display_name }}</span>
-                        <span class="block text-xs text-red-600 dark:text-red-400">{% translate "Organizer" %}</span>
+                    <div class="min-w-0 flex-1">
+                        <span class="block truncate text-xs leading-tight font-semibold">
+                            {% if collab.user %}
+                                {% if collab.user.profile.first_name %}
+                                    {{ collab.user.profile.first_name }}
+                                {% else %}
+                                    {{ collab.user.email|truncatechars:18 }}
+                                {% endif %}
+                            {% elif collab.participant_email %}
+                                {{ collab.participant_email|truncatechars:18 }}
+                            {% else %}
+                                {{ collab.participant_name }}
+                            {% endif %}
+                        </span>
+                        <span class="block truncate text-[11px] leading-tight {% if collab.can_edit %}text-blue-600 dark:text-blue-400{% elif collab.is_named_only %}text-base-content/50{% else %}text-green-600 dark:text-green-400{% endif %}">
+                            {% if collab.can_edit %}
+                                {% translate "Editor" %}
+                            {% else %}
+                                {% translate "Guest" %}
+                            {% endif %}
+                        </span>
                     </div>
                 </li>
-                {% for collab in collaborations %}
-                    <li class="flex gap-3 items-center py-1.5 px-2.5 rounded-lg border sm:py-3 sm:px-6 {% if collab.can_edit %} border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-900/10 {% elif collab.is_named_only %} border-base-300 bg-base-200/50 {% else %} border-green-200 dark:border-green-800 bg-green-50/50 dark:bg-green-900/10 {% endif %}">
-                        {% if collab.user and collab.user.profile.avatar %}
-                            <img src="{% static 'img/avatars/' %}{{ collab.user.profile.avatar }}"
-                                 alt=""
-                                 class="mx-2 hidden h-8 w-8 sm:block">
-                        {% else %}
-                            <img src="{% static 'img/avatars/generic.png' %}"
-                                 alt=""
-                                 class="mx-2 hidden h-8 w-8 sm:block">
-                        {% endif %}
-                        <div>
-                            <span class="text-xs font-medium sm:text-sm">
-                                {% if collab.user %}
-                                    {% if collab.user.profile.first_name %}
-                                        {{ collab.user.profile.first_name }}
-                                    {% else %}
-                                        {{ collab.user.email|truncatechars:18 }}
-                                    {% endif %}
-                                {% elif collab.participant_email %}
-                                    {{ collab.participant_email|truncatechars:18 }}
-                                {% else %}
-                                    {{ collab.participant_name }}
-                                {% endif %}
-                            </span>
-                            <span class="block text-xs {% if collab.can_edit %}text-blue-600 dark:text-blue-400{% elif collab.is_named_only %}text-base-content/50{% else %}text-green-600 dark:text-green-400{% endif %}">
-                                {% if collab.can_edit %}
-                                    {% translate "Editor" %}
-                                {% else %}
-                                    {% translate "Guest" %}
-                                {% endif %}
-                            </span>
-                        </div>
-                    </li>
-                {% endfor %}
-            </ul>
+            {% endfor %}
+        </ul>
         </div>
 </section>

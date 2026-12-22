@@ -353,7 +353,12 @@ def plan_day_modal(request, pk, day_id):
     """
     trip, day = _get_accessible_day(request, pk, day_id)
     persisted = list(day.plan_stops.all())
-    context = {"trip": trip, "day": day, "has_events": day.events.exists()}
+    context = {
+        "trip": trip,
+        "day": day,
+        "days": trip.days.order_by("number"),
+        "has_events": day.events.exists(),
+    }
     if persisted:
         context.update(
             {

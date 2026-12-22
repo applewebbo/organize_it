@@ -6,6 +6,64 @@
          hx-target="#stays-section"
          hx-swap="outerHTML"
          hx-trigger="tripModified from:body">
+    <div class="flex items-center justify-between gap-2">
+        <h2 class="inline-flex items-center gap-2 font-lora text-base font-semibold">
+            <i class="ph-bold ph-bed" aria-hidden="true"></i>
+            {% translate "Stays" %}
+        </h2>
+        {% if trip.status != 5 %}
+            {% if request.user == trip.author and stay22_on %}
+                <div class="dropdown dropdown-end" x-data>
+                    <div tabindex="0"
+                         role="button"
+                         class="btn btn-xs btn-soft btn-primary">{% translate 'Stay' %}</div>
+                    <ul tabindex="0"
+                        class="dropdown-content menu bg-base-100 border-base-300 rounded-box z-20 w-52 border p-2 shadow">
+                        <li>
+                            <a hx-get="{% url 'trips:add-stay-for-trip' trip.pk %}"
+                               hx-target="#dialog"
+                               hx-swap="innerHTML"
+                               @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                <i class="ph-bold ph-plus" aria-hidden="true"></i>
+                                {% translate 'Add stay' %}
+                            </a>
+                        </li>
+                        <li>
+                            <a hx-get="{% url 'trips:stay-booking-modal' trip.pk %}"
+                               hx-target="#dialog"
+                               hx-swap="innerHTML"
+                               @click="$dispatch('open-modal'); document.activeElement.blur()">
+                                <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                                {% translate 'Find a stay' %}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            {% elif request.user == trip.author %}
+                <button type="button"
+                        class="btn btn-xs btn-soft btn-primary"
+                        x-data
+                        hx-get="{% url 'trips:add-stay-for-trip' trip.pk %}"
+                        hx-target="#dialog"
+                        hx-swap="innerHTML"
+                        @click="$dispatch('open-modal'); document.activeElement.blur()">
+                    <i class="ph-bold ph-plus" aria-hidden="true"></i>
+                    {% translate 'Add stay' %}
+                </button>
+            {% elif stay22_on %}
+                <button type="button"
+                        class="btn btn-xs btn-soft btn-primary"
+                        x-data
+                        hx-get="{% url 'trips:stay-booking-modal' trip.pk %}"
+                        hx-target="#dialog"
+                        hx-swap="innerHTML"
+                        @click="$dispatch('open-modal'); document.activeElement.blur()">
+                    <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                    {% translate 'Find a stay' %}
+                </button>
+            {% endif %}
+        {% endif %}
+    </div>
     {% if stays %}
         {% for stay in stays %}
             <div class="{% if not forloop.first %}p2-route-divider{% endif %}" x-data>
@@ -37,22 +95,22 @@
                         {% endif %}
                         {% if trip.status != 5 %}
                             {% if stay.google_maps_directions_url %}
-                                <a class="btn btn-xs btn-ghost"
+                                <a class="btn btn-xs btn-soft tooltip tooltip-top"
                                    href="{{ stay.google_maps_directions_url }}"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   title="{% translate 'How to get there' %}"
+                                   data-tip="{% translate 'How to get there' %}"
                                    aria-label="{% translate 'How to get there' %}">
                                     <i class="ph-bold ph-path" aria-hidden="true"></i>
                                 </a>
                             {% endif %}
                             <button type="button"
-                                    class="btn btn-xs btn-ghost"
+                                    class="btn btn-xs btn-soft tooltip tooltip-top"
                                     hx-get="{% url 'trips:attachment-upload-modal' trip.pk 'stay' %}?object_id={{ stay.pk }}"
                                     hx-target="#dialog"
                                     hx-swap="innerHTML"
                                     @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                    title="{% translate 'Add document' %}"
+                                    data-tip="{% translate 'Add document' %}"
                                     aria-label="{% translate 'Add document' %}">
                                 <i class="ph-bold ph-paperclip" aria-hidden="true"></i>
                             </button>
@@ -61,64 +119,6 @@
                 </div>
             </div>
         {% endfor %}
-        {% if trip.status != 5 %}
-            <div class="p2-route-divider flex justify-end">
-                {% if request.user == trip.author and stay22_on %}
-                    <div class="dropdown dropdown-end" x-data>
-                        <div tabindex="0"
-                             role="button"
-                             class="btn btn-xs btn-soft btn-primary">
-                            <i class="ph-bold ph-plus" aria-hidden="true"></i>
-                            {% translate 'Stay' %}
-                            <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
-                        </div>
-                        <ul tabindex="0"
-                            class="dropdown-content menu bg-base-100 border-base-300 rounded-box z-20 w-52 border p-2 shadow">
-                            <li>
-                                <a hx-get="{% url 'trips:add-stay-for-trip' trip.pk %}"
-                                   hx-target="#dialog"
-                                   hx-swap="innerHTML"
-                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                    <i class="ph-bold ph-plus" aria-hidden="true"></i>
-                                    {% translate 'Add stay' %}
-                                </a>
-                            </li>
-                            <li>
-                                <a hx-get="{% url 'trips:stay-booking-modal' trip.pk %}"
-                                   hx-target="#dialog"
-                                   hx-swap="innerHTML"
-                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                    <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-                                    {% translate 'Find a stay' %}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                {% elif request.user == trip.author %}
-                    <button type="button"
-                            class="btn btn-xs btn-soft btn-primary"
-                            x-data
-                            hx-get="{% url 'trips:add-stay-for-trip' trip.pk %}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-plus" aria-hidden="true"></i>
-                        {% translate 'Add stay' %}
-                    </button>
-                {% elif stay22_on %}
-                    <button type="button"
-                            class="btn btn-xs btn-soft btn-primary"
-                            x-data
-                            hx-get="{% url 'trips:stay-booking-modal' trip.pk %}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-                        {% translate 'Find a stay' %}
-                    </button>
-                {% endif %}
-            </div>
-        {% endif %}
     {% else %}
         <div class="flex items-center justify-between gap-2 text-sm">
             <span class="text-base-content/70 inline-flex items-center gap-2">
@@ -127,62 +127,6 @@
                 </span>
                 {% translate "No stays added yet." %}
             </span>
-            {% if trip.status != 5 %}
-                {% if request.user == trip.author and stay22_on %}
-                    <div class="dropdown dropdown-end" x-data>
-                        <div tabindex="0"
-                             role="button"
-                             class="btn btn-xs btn-soft btn-primary">
-                            <i class="ph-bold ph-plus" aria-hidden="true"></i>
-                            {% translate 'Stay' %}
-                            <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
-                        </div>
-                        <ul tabindex="0"
-                            class="dropdown-content menu bg-base-100 border-base-300 rounded-box z-20 w-52 border p-2 shadow">
-                            <li>
-                                <a hx-get="{% url 'trips:add-stay-for-trip' trip.pk %}"
-                                   hx-target="#dialog"
-                                   hx-swap="innerHTML"
-                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                    <i class="ph-bold ph-plus" aria-hidden="true"></i>
-                                    {% translate 'Add stay' %}
-                                </a>
-                            </li>
-                            <li>
-                                <a hx-get="{% url 'trips:stay-booking-modal' trip.pk %}"
-                                   hx-target="#dialog"
-                                   hx-swap="innerHTML"
-                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                    <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-                                    {% translate 'Find a stay' %}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                {% elif request.user == trip.author %}
-                    <button type="button"
-                            class="btn btn-xs btn-soft btn-primary"
-                            x-data
-                            hx-get="{% url 'trips:add-stay-for-trip' trip.pk %}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-plus" aria-hidden="true"></i>
-                        {% translate 'Add stay' %}
-                    </button>
-                {% elif stay22_on %}
-                    <button type="button"
-                            class="btn btn-xs btn-soft btn-primary"
-                            x-data
-                            hx-get="{% url 'trips:stay-booking-modal' trip.pk %}"
-                            hx-target="#dialog"
-                            hx-swap="innerHTML"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()">
-                        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-                        {% translate 'Find a stay' %}
-                    </button>
-                {% endif %}
-            {% endif %}
         </div>
     {% endif %}
 </section>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:23+0100\n"
+"POT-Creation-Date: 2026-12-20 17:08+0100\n"
 "PO-Revision-Date: 2026-01-27 15:19+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -172,9 +172,8 @@ msgid "List"
 msgstr "Lista"
 
 #: accounts/models.py:58 templates/trips/includes/events-section.html:47
-#: templates/trips/trip-list.html:155 templates/trips/trip-list.html:156
-#: templates/trips/trip-list.html:280 templates/trips/trip-list.html:281
-#: templates/trips/trip-map.html:4
+#: templates/trips/trip-list.html:216 templates/trips/trip-list.html:345
+#: templates/trips/trip-list.html:346 templates/trips/trip-map.html:4
 msgid "Map"
 msgstr "Mappa"
 
@@ -277,8 +276,8 @@ msgstr "Giorni"
 #: templates/includes/auth-index.html:95
 #: templates/suggestions/ai-kind-filter.html:11
 #: templates/trips/global-search-results.html:23
-#: templates/trips/includes/events-section.html:177
-#: templates/trips/trip-list.html:127
+#: templates/trips/includes/events-section.html:170
+#: templates/trips/trip-list.html:131 templates/trips/trip-list.html:192
 msgid "Experiences"
 msgstr "Esperienze"
 
@@ -286,8 +285,8 @@ msgstr "Esperienze"
 #: templates/includes/auth-index.html:104
 #: templates/suggestions/ai-kind-filter.html:20
 #: templates/trips/global-search-results.html:29
-#: templates/trips/includes/events-section.html:184
-#: templates/trips/trip-list.html:131
+#: templates/trips/includes/events-section.html:177
+#: templates/trips/trip-list.html:131 templates/trips/trip-list.html:196
 msgid "Meals"
 msgstr "Pasti"
 
@@ -296,8 +295,8 @@ msgstr "Pasti"
 #: templates/suggestions/ai-kind-filter.html:29
 #: templates/trips/global-search-results.html:35
 #: templates/trips/includes/events-map-fragment.html:15
-#: templates/trips/includes/events-section.html:170
-#: templates/trips/trip-list.html:135 templates/trips/trip-pdf.html:229
+#: templates/trips/trip-list.html:131 templates/trips/trip-list.html:200
+#: templates/trips/trip-pdf.html:229
 #: templates/trips/wizard/steps-indicator.html:13
 msgid "Stays"
 msgstr "Soggiorni"
@@ -914,7 +913,6 @@ msgstr "Aggiungi evento"
 #: templates/cotton/dropdown.html:20 templates/cotton/event.html:3
 #: templates/trips/global-search-results.html:61
 #: templates/trips/includes/events-section.html:96
-#: templates/trips/includes/trip-header-card.html:117
 #: templates/trips/includes/unpaired-events-card.html:34 trips/models.py:609
 msgid "Experience"
 msgstr "Esperienza"
@@ -922,7 +920,6 @@ msgstr "Esperienza"
 #: templates/cotton/dropdown.html:29 templates/cotton/event.html:3
 #: templates/trips/global-search-results.html:61
 #: templates/trips/includes/events-section.html:106
-#: templates/trips/includes/trip-header-card.html:127
 #: templates/trips/includes/unpaired-events-card.html:43 trips/models.py:610
 msgid "Meal"
 msgstr "Pasto"
@@ -963,7 +960,7 @@ msgstr "Ottieni indicazioni"
 #: templates/trips/arrival-transfer-modal.html:17
 #: templates/trips/departure-transfer-modal.html:17
 #: templates/trips/includes/expenses-card.html:72
-#: templates/trips/trip-list.html:170
+#: templates/trips/trip-list.html:235
 msgid "Details"
 msgstr "Dettagli"
 
@@ -1349,7 +1346,7 @@ msgstr "Continua"
 
 #: templates/includes/auth-index.html:187
 #: templates/trips/includes/wizard-draft-card.html:20
-#: templates/trips/trip-list.html:204 templates/trips/trip-list.html:205
+#: templates/trips/trip-list.html:269 templates/trips/trip-list.html:270
 msgid "Discard"
 msgstr "Scarta"
 
@@ -1574,8 +1571,6 @@ msgstr "Questa giornata ha già degli eventi"
 #: templates/trips/includes/collab-modal.html:73
 #: templates/trips/includes/collab-modal.html:119
 #: templates/trips/includes/collab-search-result.html:17
-#: templates/trips/includes/main-transfers.html:143
-#: templates/trips/includes/main-transfers.html:283
 #: templates/trips/main-transfer-form.html:28
 msgid "Add"
 msgstr "Aggiungi"
@@ -1703,10 +1698,12 @@ msgstr "Scarica"
 
 #: templates/trips/attachments/upload-modal.html:11
 #: templates/trips/includes/attachments-card.html:30
-#: templates/trips/includes/main-transfers.html:122
-#: templates/trips/includes/main-transfers.html:262
-#: templates/trips/includes/stays-section.html:55
-#: templates/trips/includes/stays-section.html:56
+#: templates/trips/includes/main-transfers.html:85
+#: templates/trips/includes/main-transfers.html:86
+#: templates/trips/includes/main-transfers.html:209
+#: templates/trips/includes/main-transfers.html:210
+#: templates/trips/includes/stays-section.html:109
+#: templates/trips/includes/stays-section.html:110
 msgid "Add document"
 msgstr "Aggiungi allegato"
 
@@ -2254,7 +2251,6 @@ msgid "Add Notes"
 msgstr "Aggiungi Note"
 
 #: templates/trips/expense-create.html:7
-#: templates/trips/includes/expenses-card.html:80
 msgid "Add expense"
 msgstr "Aggiungi spesa"
 
@@ -2461,14 +2457,14 @@ msgstr "Tutti"
 
 #: templates/trips/global-search-results.html:73
 #: templates/trips/global-search-results.html:110
-#: templates/trips/trip-list.html:150 templates/trips/trip-list.html:287
-#: trips/forms/event.py:165
+#: templates/trips/trip-list.html:146 templates/trips/trip-list.html:221
+#: templates/trips/trip-list.html:352 trips/forms/event.py:165
 msgid "Open"
 msgstr "Apri"
 
 #: templates/trips/global-search-results.html:96
-#: templates/trips/includes/stays-section.html:72
-#: templates/trips/includes/stays-section.html:137
+#: templates/trips/includes/stays-section.html:16
+#: templates/trips/includes/stays-section.html:131
 #: templates/trips/main-transfer-connection-create.html:46
 #: templates/trips/main-transfer-connection-create.html:58
 #: templates/trips/main-transfer-connection-edit.html:30
@@ -2478,7 +2474,7 @@ msgid "Stay"
 msgstr "Soggiorno"
 
 #: templates/trips/global-search-results.html:127
-#: templates/trips/trip-list.html:169 trips/views/attachments.py:117
+#: templates/trips/trip-list.html:234 trips/views/attachments.py:117
 msgid "Trip"
 msgstr "Viaggio"
 
@@ -2487,7 +2483,7 @@ msgid "No dates yet"
 msgstr "Date da definire"
 
 #: templates/trips/global-search-results.html:134
-#: templates/trips/trip-list.html:225 trips/models.py:39
+#: templates/trips/trip-list.html:290 trips/models.py:39
 msgid "Archived"
 msgstr "Archiviata"
 
@@ -2561,10 +2557,10 @@ msgid "Assign to family"
 msgstr "Assegna al nucleo"
 
 #: templates/trips/includes/add-stay-stage-chooser.html:4
-#: templates/trips/includes/stays-section.html:83
-#: templates/trips/includes/stays-section.html:106
-#: templates/trips/includes/stays-section.html:148
-#: templates/trips/includes/stays-section.html:171
+#: templates/trips/includes/stays-section.html:25
+#: templates/trips/includes/stays-section.html:48
+#: templates/trips/includes/stays-section.html:140
+#: templates/trips/includes/stays-section.html:163
 msgid "Add stay"
 msgstr "Aggiungi soggiorno"
 
@@ -2836,10 +2832,8 @@ msgid "New event"
 msgstr "Nuovo evento"
 
 #: templates/trips/includes/events-section.html:115
-#, fuzzy
-#| msgid "Search on"
 msgid "Search on map & AI"
-msgstr "Cerca su"
+msgstr "Cerca su mappa e AI"
 
 #: templates/trips/includes/events-section.html:128
 msgid "Filter by day"
@@ -2850,7 +2844,7 @@ msgstr "Filtra per giorno"
 msgid "Filter by type"
 msgstr "Tipo di mezzo"
 
-#: templates/trips/includes/events-section.html:200
+#: templates/trips/includes/events-section.html:193
 msgid "Map view is not available on mobile devices."
 msgstr "La vista mappa non è disponibile su dispositivi mobili."
 
@@ -2872,6 +2866,10 @@ msgstr "Totale"
 msgid "Your balance"
 msgstr "Il tuo saldo"
 
+#: templates/trips/includes/expenses-card.html:80
+msgid "New expense"
+msgstr "Nuova spesa"
+
 #: templates/trips/includes/experience-preview.html:16
 #: templates/trips/includes/experience-preview.html:27
 #: templates/trips/includes/experience-preview.html:38
@@ -2890,76 +2888,106 @@ msgstr ""
 "Clicca su un'immagine per selezionarla per il tuo viaggio, poi salva il "
 "modulo"
 
-#: templates/trips/includes/main-transfers.html:53
-#: templates/trips/includes/main-transfers.html:193
-msgid "Open in Google Maps"
-msgstr "Apri in Google Maps"
+#: templates/trips/includes/main-transfers.html:45
+#: templates/trips/includes/main-transfers.html:169
+msgid "Check live train status"
+msgstr "Controlla lo stato del treno in tempo reale"
 
-#: templates/trips/includes/main-transfers.html:63
-#: templates/trips/includes/main-transfers.html:85
-#: templates/trips/includes/main-transfers.html:203
-#: templates/trips/includes/main-transfers.html:225
-msgid "Available only on the day of travel"
-msgstr "Disponibile solo il giorno del viaggio"
+#: templates/trips/includes/main-transfers.html:45
+#: templates/trips/includes/main-transfers.html:169
+msgid "View live station departures"
+msgstr "Vedi le partenze della stazione in tempo reale"
 
-#: templates/trips/includes/main-transfers.html:68
-#: templates/trips/includes/main-transfers.html:72
-#: templates/trips/includes/main-transfers.html:208
-#: templates/trips/includes/main-transfers.html:212
+#: templates/trips/includes/main-transfers.html:45
+#: templates/trips/includes/main-transfers.html:169
+msgid "Live train status: available only on the day of travel"
+msgstr "Stato treno in tempo reale: disponibile solo il giorno del viaggio"
+
+#: templates/trips/includes/main-transfers.html:45
+#: templates/trips/includes/main-transfers.html:169
+msgid "Live station departures: available only on the day of travel"
+msgstr ""
+"Partenze stazione in tempo reale: disponibile solo il giorno del viaggio"
+
+#: templates/trips/includes/main-transfers.html:50
+#: templates/trips/includes/main-transfers.html:174
 msgid "Train status"
 msgstr "Stato treno"
 
-#: templates/trips/includes/main-transfers.html:68
-#: templates/trips/includes/main-transfers.html:74
-#: templates/trips/includes/main-transfers.html:208
-#: templates/trips/includes/main-transfers.html:214
+#: templates/trips/includes/main-transfers.html:50
+#: templates/trips/includes/main-transfers.html:174
 msgid "Station departures"
 msgstr "Partenze"
 
-#: templates/trips/includes/main-transfers.html:87
-#: templates/trips/includes/main-transfers.html:227
-msgid "Add a flight number to enable flight status"
-msgstr "Aggiungi un numero di volo per abilitare lo stato del volo"
+#: templates/trips/includes/main-transfers.html:58
+#: templates/trips/includes/main-transfers.html:182
+msgid "Live flight status: available only on the day of travel"
+msgstr "Stato volo in tempo reale: disponibile solo il giorno del viaggio"
 
-#: templates/trips/includes/main-transfers.html:93
-#: templates/trips/includes/main-transfers.html:97
-#: templates/trips/includes/main-transfers.html:233
-#: templates/trips/includes/main-transfers.html:237
+#: templates/trips/includes/main-transfers.html:58
+#: templates/trips/includes/main-transfers.html:182
+msgid "Live airport departures: available only on the day of travel"
+msgstr ""
+"Partenze aeroporto in tempo reale: disponibile solo il giorno del viaggio"
+
+#: templates/trips/includes/main-transfers.html:58
+#: templates/trips/includes/main-transfers.html:182
+msgid "Add a flight number or airport code to check live flight status"
+msgstr ""
+"Aggiungi un numero di volo o codice aeroporto per controllare lo stato del "
+"volo"
+
+#: templates/trips/includes/main-transfers.html:58
+#: templates/trips/includes/main-transfers.html:182
+msgid "Check live flight status"
+msgstr "Controlla lo stato del volo in tempo reale"
+
+#: templates/trips/includes/main-transfers.html:58
+#: templates/trips/includes/main-transfers.html:182
+msgid "View live airport departures"
+msgstr "Vedi le partenze dell'aeroporto in tempo reale"
+
+#: templates/trips/includes/main-transfers.html:63
+#: templates/trips/includes/main-transfers.html:187
 msgid "Flight status"
 msgstr "Stato volo"
 
-#: templates/trips/includes/main-transfers.html:93
-#: templates/trips/includes/main-transfers.html:99
-#: templates/trips/includes/main-transfers.html:233
-#: templates/trips/includes/main-transfers.html:239
+#: templates/trips/includes/main-transfers.html:63
+#: templates/trips/includes/main-transfers.html:187
 msgid "Airport departures"
 msgstr "Partenze"
 
-#: templates/trips/includes/main-transfers.html:112
-#: templates/trips/includes/main-transfers.html:252
+#: templates/trips/includes/main-transfers.html:75
+#: templates/trips/includes/main-transfers.html:76
+#: templates/trips/includes/main-transfers.html:199
+#: templates/trips/includes/main-transfers.html:200
 msgid "Edit connection"
 msgstr "Modifica trasferimento"
 
-#: templates/trips/includes/main-transfers.html:112
-#: templates/trips/includes/main-transfers.html:252
+#: templates/trips/includes/main-transfers.html:75
+#: templates/trips/includes/main-transfers.html:76
+#: templates/trips/includes/main-transfers.html:199
+#: templates/trips/includes/main-transfers.html:200
 msgid "Add connection"
 msgstr "Aggiungi trasferimento"
 
-#: templates/trips/includes/main-transfers.html:114
-#: templates/trips/includes/main-transfers.html:254
-msgid "Transfer"
-msgstr "Trasferimento"
+#: templates/trips/includes/main-transfers.html:104
+#: templates/trips/includes/main-transfers.html:105
+#: templates/trips/includes/main-transfers.html:228
+#: templates/trips/includes/main-transfers.html:229
+msgid "Open in Google Maps"
+msgstr "Apri in Google Maps"
 
-#: templates/trips/includes/main-transfers.html:124
-#: templates/trips/includes/main-transfers.html:264
-msgid "Attachment"
-msgstr "Allegato"
-
-#: templates/trips/includes/main-transfers.html:134
+#: templates/trips/includes/main-transfers.html:118
 msgid "No arrival transfer added yet."
 msgstr "Nessun trasferimento di andata aggiunto."
 
-#: templates/trips/includes/main-transfers.html:274
+#: templates/trips/includes/main-transfers.html:127
+#: templates/trips/includes/main-transfers.html:251
+msgid "Transfer"
+msgstr "Trasferimento"
+
+#: templates/trips/includes/main-transfers.html:242
 msgid "No departure transfer added yet."
 msgstr "Nessun trasferimento di ritorno aggiunto."
 
@@ -3042,10 +3070,10 @@ msgstr "Cerca su Stay22"
 
 #: templates/trips/includes/stay-booking-modal.html:4
 #: templates/trips/includes/stay-booking-stage-chooser.html:4
-#: templates/trips/includes/stays-section.html:92
-#: templates/trips/includes/stays-section.html:117
-#: templates/trips/includes/stays-section.html:157
-#: templates/trips/includes/stays-section.html:182
+#: templates/trips/includes/stays-section.html:34
+#: templates/trips/includes/stays-section.html:59
+#: templates/trips/includes/stays-section.html:149
+#: templates/trips/includes/stays-section.html:174
 msgid "Find a stay"
 msgstr "Trova soggiorno"
 
@@ -3061,12 +3089,12 @@ msgstr "dalle"
 msgid "before"
 msgstr "entro le"
 
-#: templates/trips/includes/stays-section.html:44
-#: templates/trips/includes/stays-section.html:45
+#: templates/trips/includes/stays-section.html:98
+#: templates/trips/includes/stays-section.html:99
 msgid "How to get there"
 msgstr "Come arrivare"
 
-#: templates/trips/includes/stays-section.html:128
+#: templates/trips/includes/stays-section.html:124
 #, fuzzy
 #| msgid "No days planned yet."
 msgid "No stays added yet."
@@ -3117,19 +3145,18 @@ msgid "Confirm delete"
 msgstr "Conferma eliminazione"
 
 #: templates/trips/includes/trip-header-card.html:11
-#, fuzzy, python-format
-#| msgid "Experience"
+#, python-format
 msgid "%(c)s experience"
 msgid_plural "%(c)s experiences"
-msgstr[0] "Esperienza"
-msgstr[1] "Esperienza"
+msgstr[0] "%(c)s esperienza"
+msgstr[1] "%(c)s esperienze"
 
 #: templates/trips/includes/trip-header-card.html:12
 #, python-format
 msgid "%(c)s meal"
 msgid_plural "%(c)s meals"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(c)s pasto"
+msgstr[1] "%(c)s pasti"
 
 #: templates/trips/includes/trip-header-card.html:29
 msgid "Manage stages"
@@ -3160,11 +3187,6 @@ msgstr "Calendario"
 msgid "Calendar link"
 msgstr "Link calendario"
 
-#: templates/trips/includes/trip-header-card.html:104
-#: templates/trips/includes/trip-header-card.html:106
-msgid "New stop"
-msgstr "Nuova tappa"
-
 #: templates/trips/includes/trip-sort-dropdown.html:11
 msgid "Sort trips"
 msgstr "Ordina viaggi"
@@ -3192,10 +3214,8 @@ msgid "No stage"
 msgstr "Nessuna tappa"
 
 #: templates/trips/includes/unpaired-events-card.html:88
-#, fuzzy
-#| msgid "No events yet"
 msgid "No unassigned events yet."
-msgstr "Nessun evento"
+msgstr "Nessun evento non assegnato."
 
 #: templates/trips/includes/wizard-draft-card.html:5
 msgid "Draft"
@@ -3677,74 +3697,74 @@ msgctxt "trip filter"
 msgid "Archived"
 msgstr "Archiviati"
 
-#: templates/trips/trip-list.html:120 templates/trips/trip-list.html:193
+#: templates/trips/trip-list.html:185 templates/trips/trip-list.html:258
 msgid "Open dates"
 msgstr "Date da definire"
 
-#: templates/trips/trip-list.html:122 templates/trips/trip-list.html:245
+#: templates/trips/trip-list.html:187 templates/trips/trip-list.html:310
 msgid "d"
 msgstr "g"
 
-#: templates/trips/trip-list.html:129
+#: templates/trips/trip-list.html:194
 msgid "experiences"
 msgstr "esperienze"
 
-#: templates/trips/trip-list.html:133
+#: templates/trips/trip-list.html:198
 msgid "meals"
 msgstr "pasti"
 
-#: templates/trips/trip-list.html:137 templates/trips/trip-list.html:250
+#: templates/trips/trip-list.html:202 templates/trips/trip-list.html:315
 msgid "stays"
 msgstr "soggiorni"
 
-#: templates/trips/trip-list.html:140
+#: templates/trips/trip-list.html:205
 #, fuzzy
 #| msgid "Collaboration"
 msgid "Collaborators"
 msgstr "Collaborazione"
 
-#: templates/trips/trip-list.html:171
+#: templates/trips/trip-list.html:236
 msgid "Dates"
 msgstr "Date"
 
-#: templates/trips/trip-list.html:172
+#: templates/trips/trip-list.html:237
 msgid "Status"
 msgstr "Stato"
 
-#: templates/trips/trip-list.html:173
+#: templates/trips/trip-list.html:238
 msgid "Actions"
 msgstr "Azioni"
 
-#: templates/trips/trip-list.html:179 templates/trips/trip-list.html:197
+#: templates/trips/trip-list.html:244 templates/trips/trip-list.html:262
 msgid "AI Draft"
 msgstr "Bozza AI"
 
-#: templates/trips/trip-list.html:184
+#: templates/trips/trip-list.html:249
 msgid "AI guided creation"
 msgstr "Creazione guidata AI"
 
-#: templates/trips/trip-list.html:184
+#: templates/trips/trip-list.html:249
 #, python-format
 msgid "Step %(step)s of 3"
 msgstr "Passaggio %(step)s di 3"
 
-#: templates/trips/trip-list.html:211
+#: templates/trips/trip-list.html:276
 msgid "Resume"
 msgstr "Riprendi"
 
-#: templates/trips/trip-list.html:220 templates/trips/trip-list.html:269
+#: templates/trips/trip-list.html:285 templates/trips/trip-list.html:334
 msgid "Shared"
 msgstr "Condiviso"
 
-#: templates/trips/trip-list.html:230 trips/models.py:38
+#: templates/trips/trip-list.html:295 trips/models.py:38
 msgid "Completed"
 msgstr "Completata"
 
-#: templates/trips/trip-list.html:245
+#: templates/trips/trip-list.html:310
 msgid "stops"
 msgstr "tappe"
 
-#: templates/trips/trip-list.html:297
+#: templates/trips/trip-list.html:362
 msgid "No trips found for this filter."
 msgstr "Nessun viaggio trovato per questo filtro."
 
@@ -4659,6 +4679,12 @@ msgstr "Per favore compila prima il campo destinazione"
 #, python-brace-format
 msgid "No images found for '{query}'"
 msgstr "Nessuna immagine trovata per '{query}'"
+
+#~ msgid "Attachment"
+#~ msgstr "Allegato"
+
+#~ msgid "New stop"
+#~ msgstr "Nuova tappa"
 
 #~ msgid "Date (newest first)"
 #~ msgstr "Data (più recente prima)"

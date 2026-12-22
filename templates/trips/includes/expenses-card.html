@@ -76,8 +76,8 @@
                         hx-get="{% url 'trips:expense-create' trip.pk %}"
                         hx-target="#dialog"
                         @click="$dispatch('open-modal'); document.activeElement.blur()">
-                    <i class="ph-bold ph-plus"></i>
-                    {% translate "Add expense" %}
+                    <i class="ph-bold ph-plus-circle" aria-hidden="true"></i>
+                    {% translate "New expense" %}
                 </button>
             </div>
         {% endif %}

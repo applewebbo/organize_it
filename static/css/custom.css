@@ -518,12 +518,12 @@ body.oi-body {
   padding: 0 0.7rem;
   font-size: 12px;
 }
-.btn-outline:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info) {
+.btn-outline:not(.is-active):not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info) {
   border-color: var(--p2-border);
   background-color: var(--surface);
   color: var(--text);
 }
-.btn-outline:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info):hover {
+.btn-outline:not(.is-active):not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-error):not(.btn-warning):not(.btn-success):not(.btn-info):hover {
   border-color: var(--primary);
   background-color: var(--surface2);
   color: var(--primary);
@@ -697,6 +697,9 @@ body.oi-body {
   background: var(--primary-soft);
   color: var(--primary);
   border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+.is-filter-hidden {
+  display: none !important;
 }
 
 /* Mobile Chrome (Topbar & Sticky Bottom Nav) */
@@ -1322,10 +1325,11 @@ body.oi-body {
   margin-bottom: 1.55rem;
 }
 .p2-route-card {
+  min-width: 0;
   padding: 1.05rem 1.25rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.7rem;
 }
 .p2-route-divider {
@@ -1334,7 +1338,7 @@ body.oi-body {
 }
 @media (max-width: 960px) {
   .p2-route-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .p2-detail-cols {
@@ -1345,7 +1349,7 @@ body.oi-body {
 }
 @media (max-width: 1080px) {
   .p2-detail-cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .p2-detail-aside {
@@ -1409,7 +1413,6 @@ body.oi-body {
   gap: 0.65rem;
 }
 .p2-detail-pill-toggle {
-  display: inline-flex;
   gap: 0.3rem;
   padding: 0.2rem;
   border-radius: 999px;

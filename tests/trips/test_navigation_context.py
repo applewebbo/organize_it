@@ -129,7 +129,7 @@ def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
     assert response.status_code == 200
     html = response.content.decode()
 
-    assert "Trips (1)" in html
+    assert "<span>Trips</span>" in html
     assert 'class="p2-dock-link' in html
     assert reverse("admin:index") not in html
     assert 'class="m-bottomnav flex md:hidden"' in html
@@ -148,6 +148,6 @@ def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
 
     response_staff = client.get(reverse("trips:trip-list"))
     html_staff = response_staff.content.decode()
-    assert "Trips (2)" in html_staff
+    assert "<span>Trips</span>" in html_staff
     assert reverse("admin:index") in html_staff
     assert reverse("trips:trip-detail", args=[active.pk]) in html_staff

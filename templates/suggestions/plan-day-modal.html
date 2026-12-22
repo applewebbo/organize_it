@@ -1,6 +1,6 @@
 {% load i18n %}
 <div class="p-4 sm:p-6" x-data="{ strategy: '{{ strategy|default:'add' }}' }">
-    <div class="mb-4 flex items-center justify-between">
+    <div class="mb-3 flex items-center justify-between">
         <h3 class="text-lg font-semibold">
             {% translate 'Plan the day' %}
             <span class="text-base-content/50 font-normal">— {{ day.date|date:"j F" }}</span>
@@ -10,6 +10,22 @@
                 class="btn btn-sm btn-circle btn-ghost"
                 aria-label="{% translate 'Close' %}"><i class="ph-bold ph-x i-md"></i></button>
     </div>
+    {% if days|length > 1 %}
+        <div class="mb-4 flex flex-wrap gap-1.5"
+             role="group"
+             aria-label="{% translate 'Select day' %}">
+            {% for d in days %}
+                <button type="button"
+                        hx-get="{% url 'suggestions:plan-day-modal' trip.pk d.pk %}"
+                        hx-target="#dialog"
+                        hx-swap="innerHTML"
+                        aria-pressed="{% if d.pk == day.pk %}true{% else %}false{% endif %}"
+                        class="btn btn-xs {% if d.pk == day.pk %}btn-primary{% else %}btn-outline{% endif %}">
+                    {% translate 'Day' %} {{ d.number }}{% if d.date %} · {{ d.date|date:"d/m" }}{% endif %}
+                </button>
+            {% endfor %}
+        </div>
+    {% endif %}
     <div id="plan-day-top">{% include 'suggestions/plan-day-top.html' %}</div>
     <div id="plan-day-results" class="mt-4 max-h-96 overflow-y-auto">
         {% if stops %}

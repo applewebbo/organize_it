@@ -140,12 +140,12 @@ function applyListFilters(wrapper, state) {
     const dayOk = state.day === "all" || state.day === dayNum;
     const hasStay = Boolean(dayEl.querySelector('[data-list-kind="stay"]'));
     const stayOnlyHidden = state.type === "stay" && !hasStay;
-    dayEl.classList.toggle("hidden", !dayOk || stayOnlyHidden);
+    dayEl.classList.toggle("is-filter-hidden", !dayOk || stayOnlyHidden);
 
     dayEl.querySelectorAll("[data-list-kind]").forEach((itemEl) => {
       const kind = itemEl.dataset.listKind;
       const typeOk = state.type === "all" || state.type === kind;
-      itemEl.classList.toggle("hidden", !typeOk);
+      itemEl.classList.toggle("is-filter-hidden", !typeOk);
     });
   });
 }
