@@ -31,7 +31,7 @@ def global_search(request):
 
         event_matches = list(
             Event.objects.filter(trip__in=accessible_trips, name__icontains=query)
-            .select_related("trip", "day")
+            .select_related("trip", "day", "experience", "meal")
             .order_by("name")[:MAX_RESULTS]
         )
         trip_matches = list(

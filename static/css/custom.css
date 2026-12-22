@@ -1289,6 +1289,21 @@ body.oi-body {
 .p2-compact-row:hover {
   background: var(--surface2);
 }
+.p2-search-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--p2-border);
+  font-size: 13px;
+}
+.p2-search-row:last-child {
+  border-bottom: none;
+}
+.p2-search-row:hover {
+  background: var(--surface2);
+}
 @media (max-width: 920px) {
   .p2-compact-head {
     display: none;
@@ -1298,6 +1313,11 @@ body.oi-body {
   }
   .p2-compact-row > .hide-narrow {
     display: none;
+  }
+  .p2-search-row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
   }
 }
 
