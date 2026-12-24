@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import geocoder
 from allauth.account.signals import user_signed_up
 from django.conf import settings
@@ -28,19 +30,19 @@ class CustomUser(AbstractUser):
         return self.email
 
 
+def get_avatar_choices() -> list[tuple[str, str]]:
+    """Discover available avatar PNGs in static/img/avatars without migrations."""
+    avatars_dir = Path(settings.BASE_DIR) / "static" / "img" / "avatars"
+    if not avatars_dir.is_dir():
+        return []
+    return [
+        (path.name, path.stem.replace("-", " ").replace("_", " ").title())
+        for path in sorted(avatars_dir.glob("*.png"))
+    ]
+
+
 class Profile(models.Model):
     """Profile holds user informations not related to auth"""
-
-    AVATAR_CHOICES = [
-        ("passport.png", "Passport"),
-        ("camping.png", "Camping"),
-        ("car.png", "Car"),
-        ("desert.png", "Desert"),
-        ("hiker.png", "Hiker"),
-        ("scuba-diving.png", "Scuba Diving"),
-        ("tourist.png", "Tourist"),
-        ("traveller.png", "Traveller"),
-    ]
 
     CURRENCY_CHOICES = [
         ("EUR", "Euro (€)"),
@@ -82,7 +84,6 @@ class Profile(models.Model):
     avatar = models.CharField(
         _("Avatar"),
         max_length=50,
-        choices=AVATAR_CHOICES,
         blank=True,
         default="",
     )
@@ -169,6 +170,14 @@ class Profile(models.Model):
                     self.home_address_latitude, self.home_address_longitude = g.latlng
         super().save(*args, **kwargs)
         cache.delete(f"profile_{self.user_id}")
+
+    @property
+    def valid_avatar(self) -> str:
+        """Return avatar filename if it still exists on disk, else empty string."""
+        if not self.avatar:
+            return ""
+        available = {name for name, _ in get_avatar_choices()}
+        return self.avatar if self.avatar in available else ""
 
     def __str__(self):
         return str(self.user)

@@ -66,8 +66,8 @@ class TestProfileView(TestCase):
         self.response_200()
         # Check that avatar choices are rendered with images
         content = response.content.decode()
-        assert "hiker.png" in content
-        assert "tourist.png" in content
+        assert "backpack.png" in content
+        assert "compass.png" in content
         assert "/static/img/avatars/" in content
         assert "p2-avatar-grid" in content
         assert "p2-avatar-choice" in content
@@ -91,6 +91,7 @@ class TestProfileView(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         assert Profile.objects.get(user=user).fav_trip == trip
 
     def test_post_form_invalid(self):
@@ -118,6 +119,7 @@ class TestProfileView(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.first_name == "John"
         assert profile.last_name == "Doe"
@@ -126,7 +128,7 @@ class TestProfileView(TestCase):
         """Test selecting avatar"""
         user = self.make_user("user")
         data = {
-            "avatar": "hiker.png",
+            "avatar": "backpack.png",
             "default_map_view": "list",
             "language": "it",
         }
@@ -135,8 +137,9 @@ class TestProfileView(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
-        assert profile.avatar == "hiker.png"
+        assert profile.avatar == "backpack.png"
 
     def test_post_currency(self):
         """Test updating currency preference"""
@@ -151,6 +154,7 @@ class TestProfileView(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.currency == "USD"
 
@@ -166,6 +170,7 @@ class TestProfileView(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.default_map_view == "map"
 
@@ -182,6 +187,7 @@ class TestProfileView(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.use_system_theme is True
 
@@ -246,7 +252,7 @@ class TestProfileViewAllFields(TestCase):
         data = {
             "first_name": "Jane",
             "last_name": "Smith",
-            "avatar": "tourist.png",
+            "avatar": "compass.png",
             "currency": "GBP",
             "language": "en",
             "default_map_view": "map",
@@ -258,10 +264,11 @@ class TestProfileViewAllFields(TestCase):
             response = self.post("accounts:profile", data=data)
 
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.first_name == "Jane"
         assert profile.last_name == "Smith"
-        assert profile.avatar == "tourist.png"
+        assert profile.avatar == "compass.png"
         assert profile.currency == "GBP"
         assert profile.default_map_view == "map"
         assert profile.use_system_theme is True
@@ -357,6 +364,7 @@ class TestProfileHomeAddressWithCoords(TestCase):
                 response = self.post("accounts:profile", data=data)
                 mock_geocoder.mapbox.assert_not_called()
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.home_address == "Via Roma 1, Milano, Italy"
         assert profile.home_address_latitude == 45.4654
@@ -379,6 +387,7 @@ class TestProfileHomeAddressWithCoords(TestCase):
                 mock_geocoder.mapbox.return_value = mock_result
                 response = self.post("accounts:profile", data=data)
         self.response_302(response)
+        assert response["Location"] == self.reverse("accounts:profile")
         profile = Profile.objects.get(user=user)
         assert profile.home_address == "1 Rue de Rivoli, Paris"
         assert profile.home_address_latitude == 48.8566

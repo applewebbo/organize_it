@@ -15,7 +15,7 @@ def user_theme(request):
         full_name = f"{profile.first_name} {profile.last_name}".strip()
         return {
             "use_system_theme": profile.use_system_theme,
-            "user_avatar": profile.avatar,
+            "user_avatar": profile.valid_avatar,
             "user_display_name": full_name or user.email.lower(),
         }
     except Profile.DoesNotExist:

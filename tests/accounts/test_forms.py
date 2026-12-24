@@ -87,6 +87,16 @@ class TestProfileUpdateForm:
         form = ProfileUpdateForm()
         assert list(form.fields["fav_trip"].queryset) == []
 
+    def test_fav_trip_empty_label_translated(self):
+        """Test that fav_trip empty_label is translated in Italian"""
+        from django.utils import translation
+
+        with translation.override("it"):
+            form = ProfileUpdateForm()
+            assert (
+                str(form.fields["fav_trip"].empty_label) == "- Seleziona un'opzione -"
+            )
+
 
 class TestProfileLanguageField:
     def test_language_field_in_form(self, user_factory):

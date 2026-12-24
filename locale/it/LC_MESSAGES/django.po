@@ -138,6 +138,10 @@ msgstr "Email riepilogo giornaliero"
 msgid "Favourite trip"
 msgstr "Viaggio preferito"
 
+#: accounts/forms.py:132
+msgid "- Select an option -"
+msgstr "- Seleziona un'opzione -"
+
 #: accounts/forms.py:103 templates/account/profile.html:78
 #: trips/forms/transfer.py:475 trips/forms/transfer.py:487
 msgid "Full address (street, city, country)"
@@ -203,7 +207,7 @@ msgstr "Mostra durata e distanza tra le tappe del viaggio."
 
 #: accounts/models.py:140
 msgid "When disabled, weather data is not fetched from the API."
-msgstr "Se disattivo, i dati meteo non vengono recuperati dall’API."
+msgstr "Se disattivato, i dati meteo non vengono recuperati dall’API."
 
 #: accounts/models.py:145
 msgid "Receive a daily summary email of your trip plan during the trip."

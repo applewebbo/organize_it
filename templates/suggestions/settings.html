@@ -1,7 +1,7 @@
 {% load i18n %}
 <section id="ai-settings" class="p2-surface p-5">
     <form method="post"
-          x-data="{ enabled: {{ ai_enabled|yesno:'true,false' }} }"
+          x-data="{ enabled: {{ ai_enabled|yesno:'true,false' }}, editingKey: {% if not has_credentials or credentials_form.provider.errors or credentials_form.api_key_encrypted.errors %}true{% else %}false{% endif %} }"
           hx-post="{% url 'suggestions:settings' %}"
           hx-target="#ai-settings"
           hx-swap="outerHTML">
@@ -11,18 +11,13 @@
                 <i class="ph-bold ph-sparkle i-sm" aria-hidden="true"></i>
                 {% translate "AI suggestions" %}
             </h2>
-            <div class="flex flex-wrap items-center gap-2.5">
-                <label class="p2-chip-check">
-                    <input type="checkbox"
-                           name="ai_suggestions_enabled"
-                           x-model="enabled"
-                           {% if ai_enabled %}checked{% endif %} />
-                    <span>{% translate "Enable AI suggestions" %}</span>
-                </label>
-                {% if has_credentials %}
-                    <span class="tag tag-primary">{% translate "A key is already configured." %}</span>
-                {% endif %}
-            </div>
+            <label class="p2-chip-check">
+                <input type="checkbox"
+                       name="ai_suggestions_enabled"
+                       x-model="enabled"
+                       {% if ai_enabled %}checked{% endif %} />
+                <span>{% translate "Enable AI suggestions" %}</span>
+            </label>
         </div>
         {% if toggle_form.ai_suggestions_enabled.help_text %}
             <p class="text-base-content/60 mb-4 text-xs">{{ toggle_form.ai_suggestions_enabled.help_text }}</p>
@@ -36,14 +31,30 @@
 
         <div x-show="enabled" x-cloak>
             <div class="p2-form-grid">
-                <div class="p2-field">
+                {% if has_credentials %}
+                    <div class="border-base-300 bg-base-200/50 col-span-full flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5"
+                         x-show="!editingKey">
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="ph-bold ph-key text-primary" aria-hidden="true"></i>
+                            <span class="font-medium">{% translate "A key is already configured." %}</span>
+                            <span class="text-base-content/60">({{ credentials_form.instance.get_provider_display }})</span>
+                        </div>
+                        <button type="button"
+                                class="btn btn-sm btn-soft"
+                                @click="editingKey = true">
+                            <i class="ph-bold ph-pencil-simple" aria-hidden="true"></i>
+                            {% translate "Edit" %}
+                        </button>
+                    </div>
+                {% endif %}
+                <div class="p2-field" x-show="editingKey" x-cloak>
                     <label for="{{ credentials_form.provider.id_for_label }}">{{ credentials_form.provider.label }}</label>
                     {{ credentials_form.provider }}
                     {% if credentials_form.provider.errors %}
                         <div class="text-error text-sm">{{ credentials_form.provider.errors }}</div>
                     {% endif %}
                 </div>
-                <div class="p2-field">
+                <div class="p2-field" x-show="editingKey" x-cloak>
                     <label for="{{ credentials_form.api_key_encrypted.id_for_label }}">{{ credentials_form.api_key_encrypted.label }}</label>
                     {{ credentials_form.api_key_encrypted }}
                     {% if credentials_form.api_key_encrypted.help_text %}
@@ -130,7 +141,13 @@
         </div>
 
         <div class="mt-5 flex justify-end">
-            <button type="submit" class="btn btn-sm btn-soft btn-primary">{% translate "Save" %}</button>
+            <button type="submit" class="btn btn-sm btn-primary gap-1.5">
+                <i class="ph-bold ph-floppy-disk i-sm" aria-hidden="true"></i>
+                {% translate "Save" %}
+            </button>
         </div>
     </form>
+    {% if saved %}
+        {% include "includes/messages-oob.html" %}
+    {% endif %}
 </section>

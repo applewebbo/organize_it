@@ -1,9 +1,11 @@
 import json
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.template.response import TemplateResponse
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
 from accounts.models import get_profile
@@ -108,7 +110,9 @@ def settings_view(request):
     Loaded into the profile page via HTMX and re-renders itself on save.
     """
     credentials = AICredentials.objects.filter(user=request.user).first()
-    preferences, _ = SuggestionPreferences.objects.get_or_create(user=request.user)
+    preferences, _created = SuggestionPreferences.objects.get_or_create(
+        user=request.user
+    )
     profile = get_profile(request.user)
 
     credentials_form = AICredentialsForm(request.POST or None, instance=credentials)
@@ -132,6 +136,7 @@ def settings_view(request):
                 creds.user = request.user
                 creds.save()
             saved = True
+            messages.success(request, _("AI settings saved successfully"))
 
     return TemplateResponse(
         request,

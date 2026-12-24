@@ -1614,12 +1614,12 @@ body.oi-body {
 }
 .p2-avatar-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 0.5rem;
 }
 @media (max-width: 560px) {
   .p2-avatar-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   }
 }
 .p2-avatar-choice {
@@ -1627,8 +1627,8 @@ body.oi-body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.7rem;
-  border-radius: 14px;
+  padding: 0.5rem;
+  border-radius: 12px;
   border: 1px solid var(--p2-border);
   background: var(--surface2);
   cursor: pointer;
@@ -1640,8 +1640,8 @@ body.oi-body {
   pointer-events: none;
 }
 .p2-avatar-choice img {
-  width: 54px;
-  height: 54px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   display: block;
 }
@@ -1670,10 +1670,12 @@ body.oi-body {
 }
 .p2-switch-row input[type="checkbox"] {
   margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+.p2-switch-row input[type="checkbox"]:not(.toggle) {
   width: 16px;
   height: 16px;
   accent-color: var(--primary);
-  flex-shrink: 0;
 }
 .p2-switch-title {
   display: block;

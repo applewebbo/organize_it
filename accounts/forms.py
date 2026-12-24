@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 
 from trips.models import Trip
 
-from .models import CustomUser, Profile
+from .models import CustomUser, Profile, get_avatar_choices
 from .widgets import AvatarRadioSelect
 
 
@@ -57,6 +57,12 @@ class CustomUserChangeForm(UserChangeForm):
 
 class ProfileUpdateForm(forms.ModelForm):
     """Form for Profile that allows the user to update personal information and preferences"""
+
+    avatar = forms.ChoiceField(
+        required=False,
+        label=_("Avatar"),
+        widget=AvatarRadioSelect(),
+    )
 
     class Meta:
         model = Profile
@@ -128,7 +134,10 @@ class ProfileUpdateForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        avatar_field = cast(forms.ChoiceField, self.fields["avatar"])
+        avatar_field.choices = get_avatar_choices()
         fav_trip_field = cast(forms.ModelChoiceField, self.fields["fav_trip"])
+        fav_trip_field.empty_label = _("- Select an option -")
         if self.instance and self.instance.user_id:
             fav_trip_field.queryset = (
                 Trip.objects.filter(

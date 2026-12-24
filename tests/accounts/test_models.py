@@ -67,6 +67,11 @@ class TestProfile:
         assert profile.first_name == "John"
         assert profile.last_name == "Doe"
         assert profile.avatar == "hiker.png"
+        assert profile.valid_avatar == ""
+
+        profile.avatar = "backpack.png"
+        profile.save()
+        assert profile.valid_avatar == "backpack.png"
 
     def test_currency_field_choices(self, user_factory):
         """Test that currency field accepts valid choices"""

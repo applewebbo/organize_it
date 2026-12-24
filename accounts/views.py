@@ -46,7 +46,7 @@ def profile(request):
                 messages.SUCCESS,
                 _("Settings modified succesfully"),
             )
-            return redirect(reverse("trips:home"))
+            return redirect(reverse("accounts:profile"))
         context["profile_form"] = form
         return TemplateResponse(request, "account/profile.html", context)
 
