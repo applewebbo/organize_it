@@ -212,8 +212,8 @@
                                     <div class="border-base-300/70 flex items-center justify-end gap-2 border-t pt-3">
                                         <a href="{% url 'trips:trip-map' trip.pk %}"
                                            class="btn btn-sm btn-outline gap-1.5">
-                                            <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
-                                            <span>{% translate "Map" %}</span>
+                                            <i class="ph-bold ph-compass" aria-hidden="true"></i>
+                                            <span>{% translate "Explore & AI" %}</span>
                                         </a>
                                         <a href="{% url 'trips:trip-detail' trip.pk %}"
                                            class="btn btn-sm btn-soft gap-1.5">
@@ -342,9 +342,9 @@
                                     {% if row.trip.status != 5 %}
                                         <a href="{% url 'trips:trip-map' row.trip.pk %}"
                                            class="p2-icon-circle hidden h-7 w-7 md:inline-flex"
-                                           title="{% translate 'Map' %}"
-                                           aria-label="{% translate 'Map' %}">
-                                            <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
+                                           title="{% translate 'Explore & AI' %}"
+                                           aria-label="{% translate 'Explore & AI' %}">
+                                            <i class="ph-bold ph-compass" aria-hidden="true"></i>
                                         </a>
                                     {% endif %}
                                     <a href="{% url 'trips:trip-detail' row.trip.pk %}"

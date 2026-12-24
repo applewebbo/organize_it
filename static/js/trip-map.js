@@ -291,7 +291,8 @@ function rebuildSearchLayer() {
 
     marker.on("click", () => { highlightItem(item); marker.openPopup(); });
     item.addEventListener("mouseenter", () => marker.openPopup());
-    item.addEventListener("click", () => {
+    item.addEventListener("click", (e) => {
+      if (e.target.closest("form, button, a")) return;
       highlightItem(item);
       map.setView([lat, lng], 16, { animate: false });
       marker.openPopup();
@@ -333,10 +334,16 @@ if (document.readyState === "loading") {
   initMap();
 }
 
+function resolveSwapTarget(event) {
+  const raw = event.detail?.ctx?.target ?? event.detail?.target ?? event.target;
+  if (typeof raw === "string") return document.querySelector(raw);
+  return raw || event.target;
+}
+
 document.body.addEventListener("htmx:after:swap", (event) => {
-  const target = event.detail.ctx.target;
-  if (target === "#search-results-panel") rebuildSearchLayer();
-  if (target === "#events-panel") {
+  const target = resolveSwapTarget(event);
+  if (target?.id === "search-results-panel") rebuildSearchLayer();
+  if (target?.id === "events-panel") {
     // After adding an event, update the JSON and rebuild
     // (the JSON is embedded server-side; a full page reload would refresh it,
     //  but for HTMX swap we rebuild from the existing JSON)

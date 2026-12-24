@@ -49,65 +49,11 @@
                 </div>
             </div>
             {% if trip.status != 5 %}
-                <div class="flex flex-wrap items-center gap-1.5" x-data>
-                    {% if ai_suggestions_enabled %}
-                        {% with first_day=trip.days.all|first %}
-                            {% if first_day %}
-                                <button type="button"
-                                        class="btn btn-xs btn-outline gap-1"
-                                        hx-get="{% url 'suggestions:plan-day-modal' trip.pk first_day.pk %}"
-                                        hx-target="#dialog"
-                                        hx-swap="innerHTML"
-                                        @click="$dispatch('open-modal'); document.activeElement.blur()"
-                                        aria-label="{% translate 'Plan day' %}">
-                                    <i class="ph-bold ph-sparkle i-xs" aria-hidden="true"></i>
-                                    <span class="hidden sm:inline">{% translate 'Plan day' %}</span>
-                                </button>
-                            {% endif %}
-                        {% endwith %}
-                    {% endif %}
-                    <div class="dropdown dropdown-end">
-                        <div tabindex="0"
-                             role="button"
-                             class="btn btn-xs btn-primary gap-1"
-                             aria-haspopup="menu">
-                            <i class="ph-bold ph-plus-circle i-xs" aria-hidden="true"></i>
-                            <span class="hidden sm:inline">{% translate 'New event' %}</span>
-                        </div>
-                        <ul tabindex="0"
-                            class="dropdown-content menu bg-base-100 rounded-box border-base-300 z-20 w-56 border p-2 shadow">
-                            <li>
-                                <a hx-get="{% url 'trips:select-day-for-event' trip.pk 'experience' %}"
-                                   hx-target="#dialog"
-                                   hx-swap="innerHTML"
-                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                    <i class="ph-bold ph-bank i-sm text-emerald-700 dark:text-emerald-300"
-                                       aria-hidden="true"></i>
-                                    {% translate 'Experience' %}
-                                </a>
-                            </li>
-                            <li>
-                                <a hx-get="{% url 'trips:select-day-for-event' trip.pk 'meal' %}"
-                                   hx-target="#dialog"
-                                   hx-swap="innerHTML"
-                                   @click="$dispatch('open-modal'); document.activeElement.blur()">
-                                    <i class="ph-bold ph-fork-knife i-sm text-amber-700 dark:text-amber-300"
-                                       aria-hidden="true"></i>
-                                    {% translate 'Meal' %}
-                                </a>
-                            </li>
-                            <li class="menu-title hidden p-0 sm:block" aria-hidden="true">
-                                <div class="border-base-300 my-1 border-t"></div>
-                            </li>
-                            <li class="hidden sm:block">
-                                <a href="{% url 'trips:trip-map' trip.pk %}">
-                                    <i class="ph-bold ph-map-trifold i-sm" aria-hidden="true"></i>
-                                    {% translate 'Search on map & AI' %}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+                <a href="{% url 'trips:trip-map' trip.pk %}"
+                   class="btn btn-xs btn-primary hidden gap-1 sm:inline-flex">
+                    <i class="ph-bold ph-compass i-xs" aria-hidden="true"></i>
+                    {% translate 'Explore & AI' %}
+                </a>
             {% endif %}
         </div>
 

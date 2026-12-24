@@ -1315,8 +1315,8 @@ msgid "Open itinerary"
 msgstr "Apri itinerario"
 
 #: templates/includes/auth-index.html:144
-msgid "Open map"
-msgstr "Apri mappa"
+msgid "Explore & AI"
+msgstr "Esplora & AI"
 
 #: templates/includes/auth-index.html:151
 msgid "Toggle guide visibility"
