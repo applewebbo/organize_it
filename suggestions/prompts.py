@@ -280,9 +280,10 @@ def build_day_prompt(
         lines.extend(f"- {name}" for name in day_stops)
     lines.append("")
     lines.append(
-        "For each stop provide a real name and a precise postal address so it can "
-        "be located on a map, plus an 'estimated_duration_minutes' integer with a "
-        "realistic visit or meal duration."
+        "For each stop provide a real name, a precise postal address so it can "
+        "be located on a map, a concise 1–2 sentence 'description' explaining "
+        "what makes the place worth visiting or eating at, and an "
+        "'estimated_duration_minutes' integer with a realistic visit or meal duration."
     )
     lines.append("Set the integer 'type' field from this legend: " + _TYPE_LEGEND)
     return "\n".join(lines)
@@ -338,9 +339,10 @@ def build_trip_prompt(
     )
     lines.append("")
     lines.append(
-        "For each stop provide a real name and a precise postal address so it can "
-        "be located on a map, plus an 'estimated_duration_minutes' integer with a "
-        "realistic visit or meal duration."
+        "For each stop provide a real name, a precise postal address so it can "
+        "be located on a map, a concise 1–2 sentence 'description' explaining "
+        "what makes the place worth visiting or eating at, and an "
+        "'estimated_duration_minutes' integer with a realistic visit or meal duration."
     )
     lines.append("Set the integer 'type' field from this legend: " + _TYPE_LEGEND)
     return "\n".join(lines)

@@ -1480,6 +1480,12 @@ body.oi-body {
   padding: 0.35rem 0.45rem 0.35rem 0;
   border-radius: 11px;
 }
+.p2-node-row > .p2-token {
+  justify-self: center;
+}
+.p2-node-row.p2-node-row-wide {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+}
 .p2-node-row:hover {
   background: var(--surface2);
 }

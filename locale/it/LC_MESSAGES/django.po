@@ -2419,7 +2419,7 @@ msgstr "Data di fine"
 #: templates/trips/forms/wizard-basics-form.html:43
 #: templates/trips/includes/trip-header-card.html:31
 msgid "Stages"
-msgstr "Tappe"
+msgstr "Destinazioni"
 
 #: templates/trips/forms/wizard-basics-form.html:53
 msgid "Main destination"
@@ -2438,12 +2438,12 @@ msgstr "Notti"
 #, fuzzy
 #| msgid "No stage"
 msgid "Remove stage"
-msgstr "Nessuna tappa"
+msgstr "Rimuovi destinazione"
 
 #: templates/trips/forms/wizard-basics-form.html:75
 #: templates/trips/includes/trip-destinations-modal.html:54
 msgid "Add stage"
-msgstr "Aggiungi tappa"
+msgstr "Aggiungi destinazione"
 
 #: templates/trips/forms/wizard-basics-form.html:115
 msgid "night"
@@ -3866,8 +3866,8 @@ msgid "Keep selected days"
 msgstr "Tieni i giorni selezionati"
 
 #: templates/trips/wizard/ai-step.html:5
-msgid "AI day planning"
-msgstr "Pianificazione AI dei giorni"
+msgid "Draft your itinerary with AI"
+msgstr "Genera l’itinerario con l’AI"
 
 #: templates/trips/wizard/ai-step.html:7
 #, python-format
@@ -3895,8 +3895,8 @@ msgid ""
 "Set the dates and the stages of your trip. The nights across stages must "
 "match the trip duration."
 msgstr ""
-"Imposta le date e le tappe del tuo viaggio. Le notti delle tappe devono "
-"corrispondere alla durata del viaggio."
+"Imposta le date e le destinazioni del tuo viaggio. Le notti delle "
+"destinazioni devono corrispondere alla durata del viaggio."
 
 #: templates/trips/wizard/basics-step.html:21
 msgid "Next"
@@ -3911,8 +3911,8 @@ msgid ""
 "Optionally search accommodation for each stage. You can skip this and add "
 "stays later."
 msgstr ""
-"Se vuoi, cerca un alloggio per ogni tappa. Puoi saltare questo passaggio e "
-"aggiungere i soggiorni in seguito."
+"Se vuoi, cerca un alloggio per ogni destinazione. Puoi saltare questo "
+"passaggio e aggiungere i soggiorni in seguito."
 
 #: templates/trips/wizard/stays-step.html:38
 msgid "Accommodation search is currently unavailable."
@@ -3940,7 +3940,7 @@ msgid ""
 "stage."
 msgstr ""
 "Imposta le basi, genera una bozza giorno per giorno con l’AI e cerca i "
-"soggiorni per ogni tappa."
+"soggiorni per ogni destinazione."
 
 #: templates/trips/wizard/wizard.html:36
 msgid "Leave the setup?"

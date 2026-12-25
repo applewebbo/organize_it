@@ -51,12 +51,19 @@
                     {% if day.stops %}
                         <ul class="p2-spine mt-2.5">
                             {% for stop in day.stops %}
-                                <li class="p2-node-row">
+                                <li class="p2-node-row p2-node-row-wide">
                                     <span class="p2-token p2-token-sm {% if stop.kind == 'meal' %}p2-token-meal{% else %}p2-token-exp{% endif %}">
                                         <i class="ph-bold {{ stop.icon }}" aria-hidden="true"></i>
                                     </span>
-                                    <strong class="truncate text-sm font-semibold">{{ stop.name }}</strong>
-                                    <span class="ev-addr-col"></span>
+                                    <div class="min-w-0">
+                                        <strong class="block truncate text-sm font-semibold">{{ stop.name }}</strong>
+                                        {% if stop.description %}
+                                            <p class="text-base-content/65 line-clamp-2 mt-0.5 text-xs">{{ stop.description }}</p>
+                                        {% endif %}
+                                        {% if stop.address %}
+                                            <p class="text-base-content/55 mt-0.5 truncate text-xs">{{ stop.address }}</p>
+                                        {% endif %}
+                                    </div>
                                     {% if stop.duration_minutes %}
                                         <span class="tag {% if stop.kind == 'meal' %}tag-accent{% else %}tag-primary{% endif %} num">
                                             {{ stop.duration_minutes }}′

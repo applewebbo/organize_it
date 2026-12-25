@@ -120,7 +120,7 @@ class TestWizardResume(TestCase):
         with self.login(user):
             response = self.get("trips:wizard-resume", pk=trip.pk)
         content = response.content.decode()
-        assert "AI day planning" in content
+        assert "Draft your itinerary with AI" in content
         assert "wizardExitGuard(true)" in content
 
     def test_resumes_at_stays_step(self):
