@@ -17,7 +17,7 @@
                     hx-get="{% url 'trips:expense-create' trip.pk %}?ct={{ ct }}&obj={{ obj.pk }}"
                     hx-target="#dialog"
                     @click="$dispatch('open-modal'); document.activeElement.blur()">
-                <i class="ph-bold ph-plus"></i>{% translate "Cost" %}
+                <i class="ph-bold ph-plus-circle"></i>{% translate "Cost" %}
             </button>
         {% endif %}
     </li>

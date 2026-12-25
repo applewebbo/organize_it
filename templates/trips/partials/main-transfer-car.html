@@ -60,7 +60,7 @@
                                     @click="document.getElementById('id_{% if direction == 'departure' %}origin_address{% else %}destination_address{% endif %}').value = '{{ loc.address|escapejs }}'; $nextTick(() => $dispatch('car-estimate-requested'))">
                                 <i class="ph-bold {% if loc.type == 'stay' %}ph-bed{% elif loc.type == 'meal' %}ph-fork-knife{% else %}ph-images{% endif %}"></i>
                                 {{ loc.label }}
-                                <i class="ph-bold ph-plus"></i>
+                                <i class="ph-bold ph-plus-circle"></i>
                             </button>
                         {% endfor %}
                     </div>
