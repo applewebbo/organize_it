@@ -632,19 +632,15 @@ msgid "Sign In"
 msgstr "Entra"
 
 #: templates/account/login.html:48
-#, fuzzy, python-format
-#| msgid ""
-#| "If you have not created an account yet, then please <a "
-#| "href=\"%(signup_url)s\" class=\"text-blue-600 hover:underline\">Sign up</"
-#| "a> first."
+#, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
 "href=\"%(signup_url)s\" class=\"text-primary font-semibold "
 "hover:underline\">Sign up</a> first."
 msgstr ""
 "Se non hai ancora creato un account, allora per favore <a "
-"href=\"%(signup_url)s\" class=\"text-blue-600 hover:underline\">Registrati</"
-"a>  prima."
+"href=\"%(signup_url)s\" class=\"text-primary font-semibold "
+"hover:underline\">Registrati</a> prima."
 
 #: templates/account/password_reset.html:4
 #: templates/account/password_reset.html:17
@@ -667,7 +663,7 @@ msgstr "Resetta la mia password"
 
 #: templates/account/password_reset.html:34
 msgid "Please contact us if you have any trouble resetting your password."
-msgstr "Per favore contattaci se hai problemi a resecare la tua password."
+msgstr "Per favore contattaci se hai problemi a resettare la tua password."
 
 #: templates/account/password_reset_done.html:13
 msgid ""
@@ -770,16 +766,13 @@ msgid "Sign Up"
 msgstr "Registrati"
 
 #: templates/account/signup.html:47
-#, fuzzy, python-format
-#| msgid ""
-#| "Already have an account? Then please <a href=\"%(login_url)s\" "
-#| "class=\"text-blue-600 hover:underline\">sign in</a>"
+#, python-format
 msgid ""
 "Already have an account? Then please <a href=\"%(login_url)s\" class=\"text-"
 "primary font-semibold hover:underline\">sign in</a>"
 msgstr ""
 "Hai già un account? Allora per favore <a href=\"%(login_url)s\" class=\"text-"
-"blue-600 hover:underline\">entra</a>"
+"primary font-semibold hover:underline\">entra</a>"
 
 #: templates/account/verification_sent.html:4
 #: templates/account/verification_sent.html:8
