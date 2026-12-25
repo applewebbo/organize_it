@@ -107,20 +107,20 @@ class TestAutoSelectedCoverBadge(TestCase):
         )
         return trip
 
-    def test_detail_shows_badge_on_auto_selected_cover(self):
+    def test_trip_list_shows_badge_on_auto_selected_cover(self):
         user = self.make_user("owner@example.com")
-        trip = self._trip_with_cover(
+        self._trip_with_cover(
             user, {"source": "unsplash", "auto_selected": True, "photographer": "T"}
         )
         with self.login(user):
-            response = self.get("trips:trip-detail", pk=trip.pk)
+            response = self.get("trips:trip-list")
         self.assertContains(response, self.BADGE)
 
-    def test_detail_hides_badge_on_manually_picked_cover(self):
+    def test_trip_list_hides_badge_on_manually_picked_cover(self):
         user = self.make_user("owner@example.com")
-        trip = self._trip_with_cover(user, {"source": "unsplash", "photographer": "T"})
+        self._trip_with_cover(user, {"source": "unsplash", "photographer": "T"})
         with self.login(user):
-            response = self.get("trips:trip-detail", pk=trip.pk)
+            response = self.get("trips:trip-list")
         self.assertNotContains(response, self.BADGE)
 
     def test_image_status_fragment_shows_badge_when_ready(self):

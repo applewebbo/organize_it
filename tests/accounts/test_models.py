@@ -333,3 +333,11 @@ class TestProfileHomeAddressSignal:
         profile.save()
 
         assert mock_async.call_count == 1
+
+
+def test_get_avatar_choices_missing_dir(settings, tmp_path):
+    """Return an empty list when static/img/avatars does not exist."""
+    from accounts.models import get_avatar_choices
+
+    settings.BASE_DIR = tmp_path
+    assert get_avatar_choices() == []

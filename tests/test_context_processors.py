@@ -82,7 +82,11 @@ def test_footer_is_translated_in_italian():
 def test_user_theme_anonymous():
     request = RequestFactory().get("/")
     request.user = AnonymousUser()
-    assert user_theme(request) == {"use_system_theme": False}
+    assert user_theme(request) == {
+        "use_system_theme": False,
+        "user_avatar": "",
+        "user_display_name": "",
+    }
 
 
 def test_user_theme_authenticated():
@@ -92,7 +96,11 @@ def test_user_theme_authenticated():
 
     request = RequestFactory().get("/")
     request.user = user
-    assert user_theme(request) == {"use_system_theme": True}
+    assert user_theme(request) == {
+        "use_system_theme": True,
+        "user_avatar": user.profile.valid_avatar,
+        "user_display_name": user.email.lower(),
+    }
 
 
 def test_user_theme_without_profile():
@@ -101,4 +109,8 @@ def test_user_theme_without_profile():
 
     request = RequestFactory().get("/")
     request.user = user
-    assert user_theme(request) == {"use_system_theme": False}
+    assert user_theme(request) == {
+        "use_system_theme": False,
+        "user_avatar": "",
+        "user_display_name": user.email.lower(),
+    }

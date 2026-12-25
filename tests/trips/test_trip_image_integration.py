@@ -6,8 +6,15 @@ from unittest.mock import patch
 import pytest
 from django.core.files.uploadedfile import InMemoryUploadedFile, SimpleUploadedFile
 from django.urls import reverse
+from PIL import Image
 
 pytestmark = pytest.mark.django_db
+
+
+def _tiny_jpeg(name="test.jpg"):
+    buf = BytesIO()
+    Image.new("RGB", (2, 2)).save(buf, format="JPEG")
+    return SimpleUploadedFile(name, buf.getvalue(), content_type="image/jpeg")
 
 
 MOCK_PHOTO = {
@@ -55,6 +62,33 @@ class TestTripCreateImageHandling:
         args = mock_async_task.call_args[0]
         assert args[0] == "trips.tasks.download_trip_unsplash_photo"
         assert args[2] == MOCK_PHOTO
+
+    @patch("trips.views.trips.async_task")
+    @patch("trips.views.trips.search_unsplash_photos")
+    def test_create_with_cached_photo_skips_search(
+        self, mock_search, mock_async_task, client, user_factory
+    ):
+        """Cached photo metadata avoids an extra search API call."""
+        from django.core.cache import cache
+
+        user = user_factory()
+        client.force_login(user)
+        cache.set("cover_photo_cached_1", MOCK_PHOTO)
+        try:
+            response = client.post(
+                reverse("trips:trip-create"),
+                {
+                    "title": "Test Trip",
+                    "destination": "Paris",
+                    "selected_photo_id": "cached_1",
+                },
+            )
+        finally:
+            cache.delete("cover_photo_cached_1")
+
+        assert response.status_code in [200, 204, 302]
+        mock_search.assert_not_called()
+        mock_async_task.assert_called_once()
 
     @patch("trips.views.trips.async_task")
     @patch("trips.views.trips.search_unsplash_photos")
@@ -268,9 +302,6 @@ class TestTripFileUpload:
         """When a file is uploaded directly, the Unsplash async task is not fired."""
         user = user_factory()
         client.force_login(user)
-        uploaded = SimpleUploadedFile(
-            "test.jpg", b"file_content", content_type="image/jpeg"
-        )
 
         response = client.post(
             reverse("trips:trip-create"),
@@ -278,8 +309,8 @@ class TestTripFileUpload:
                 "title": "Test Trip",
                 "destination": "Paris",
                 "selected_photo_id": "photo123",
+                "image": _tiny_jpeg(),
             },
-            files={"image": uploaded},
         )
 
         assert response.status_code in [200, 204, 302]
@@ -293,9 +324,6 @@ class TestTripFileUpload:
         user = user_factory()
         trip = trip_factory(author=user, destination="Paris")
         client.force_login(user)
-        uploaded = SimpleUploadedFile(
-            "test.jpg", b"file_content", content_type="image/jpeg"
-        )
 
         response = client.post(
             reverse("trips:trip-update", kwargs={"pk": trip.pk}),
@@ -303,8 +331,8 @@ class TestTripFileUpload:
                 "title": trip.title,
                 "destination": trip.destination,
                 "selected_photo_id": "photo456",
+                "image": _tiny_jpeg(),
             },
-            files={"image": uploaded},
         )
 
         assert response.status_code in [200, 204, 302]

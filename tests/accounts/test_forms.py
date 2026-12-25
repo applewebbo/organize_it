@@ -114,3 +114,13 @@ class TestProfileLanguageField:
         choices = [c[0] for c in form.fields["language"].choices]
         assert "it" in choices
         assert "en" in choices
+
+
+def test_avatar_widget_skips_empty_choice():
+    """AvatarRadioSelect skips blank choice entries when rendering."""
+    from accounts.widgets import AvatarRadioSelect
+
+    widget = AvatarRadioSelect(choices=[("", "---------"), ("test.png", "Test")])
+    html = widget.render("avatar", "test.png")
+    assert "---------" not in html
+    assert "test.png" in html
