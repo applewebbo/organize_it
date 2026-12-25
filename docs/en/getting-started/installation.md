@@ -126,7 +126,9 @@ To verify your installation is correct:
 If port 8000 is already in use, you can specify a different port:
 
 ```bash
-uv run python manage.py runserver 8080
+uv run python manage.py tailwind runserver 8080
+# or without Tailwind watch:
+uv run python manage.py dev 8080
 ```
 
 ### Database Issues

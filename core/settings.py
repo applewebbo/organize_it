@@ -632,7 +632,9 @@ if ENVIRONMENT == "dev":
         "django_browser_reload",
         "django_watchfiles",
         "django_crawl",
+        "dj_spry",
     ]
+    TAILWIND_CLI_SERVER_COMMAND = "dev"
     MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
 
     # django-devbar: insert middleware right after SecurityMiddleware

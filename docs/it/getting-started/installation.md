@@ -126,7 +126,9 @@ Per verificare che l'installazione sia corretta:
 Se la porta 8000 è già in uso, puoi specificare una porta diversa:
 
 ```bash
-uv run python manage.py runserver 8080
+uv run python manage.py tailwind runserver 8080
+# oppure senza Tailwind watch:
+uv run python manage.py dev 8080
 ```
 
 ### Problemi con il Database

@@ -424,6 +424,19 @@ wheels = [
 ]
 
 [[package]]
+dependencies = [
+  { name = "django" },
+  { name = "watchfiles" }
+]
+name = "dj-spry"
+sdist = { url = "https://files.pythonhosted.org/packages/5a/04/86df6b41cd504c62b9d3f9acfcbfaab6fd181e5b597ba73a4aefdbc83eef/dj_spry-0.1.0.tar.gz", hash = "sha256:c5105af38c5417f796162ded0e78cedf53f97e5ae133b2a51d09e797fa4e5ba7", size = 62309, upload-time = "2026-12-15T13:09:20.11Z" }
+source = { registry = "https://pypi.org/simple" }
+version = "0.1.0"
+wheels = [
+  { url = "https://files.pythonhosted.org/packages/e6/3e/6a3c9454fcc9c91b22ca50679b02d4b5e54aaed1a24f1ad1bc0a1ff747ba/dj_spry-0.1.0-py3-none-any.whl", hash = "sha256:7dd83fcf9d5d82eaa7a37346a2cf0de669141318985ab56560fa337990099a50", size = 44986, upload-time = "2026-12-15T13:09:19.042Z" }
+]
+
+[[package]]
 name = "djade"
 sdist = { url = "https://files.pythonhosted.org/packages/d1/1b/9586c504ad29124d73ec36f017cc1b00c1a2f52a75fd0ee26daf51943cf2/djade-1.10.0.tar.gz", hash = "sha256:9d8af77a03000914b516d6be0967b5043094db5a91cec22649f689ee5bf2e5de", size = 40598, upload-time = "2026-10-15T22:19:07.159Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -732,11 +745,11 @@ dependencies = [
   { name = "semver" }
 ]
 name = "django-tailwind-cli"
-sdist = { url = "https://files.pythonhosted.org/packages/03/a5/7eb53c722dad09c135f24c93a74ee94aadcf0abb73778eb495e5337d5bf2/django_tailwind_cli-4.10.1.tar.gz", hash = "sha256:702a17263cc8eeffc88c7d65cb86e9f633c63ca4412a9d84ab89fd4f910dfd66", size = 186892, upload-time = "2026-12-02T21:15:03.799Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bb/ed/97467db6065be2956a172c1bac01fde50dd4212addf65efcaaeb6588bacd/django_tailwind_cli-4.13.0.tar.gz", hash = "sha256:5a7ad9b6f2f25eedcd1dedeef6923cf8be2a0aab09640a17c4a30e493d06a75c", size = 205243, upload-time = "2026-12-24T06:03:26.173Z" }
 source = { registry = "https://pypi.org/simple" }
-version = "4.10.1"
+version = "4.13.0"
 wheels = [
-  { url = "https://files.pythonhosted.org/packages/1f/84/ed8c9c68db6cfc2b71b6d3c0a35a7eeac1d75b89227aa5aa10754e927181/django_tailwind_cli-4.10.1-py3-none-any.whl", hash = "sha256:f57818c656c641a25065081ba23c2dd252e9cd64bc315ce350e08acb54fb353a", size = 56734, upload-time = "2026-12-02T21:15:02.669Z" }
+  { url = "https://files.pythonhosted.org/packages/d3/34/e9c21bb23a3ca927bafe69d6b9e804ca1bb89bdaf08fc8fefdd0f9dd7e15/django_tailwind_cli-4.13.0-py3-none-any.whl", hash = "sha256:4b7707afd2da41447d8940fcfe111c9c47f5856fa0817837d409f5e9f128a5e1", size = 61310, upload-time = "2026-12-24T06:03:24.78Z" }
 ]
 
 [[package]]
@@ -1484,6 +1497,7 @@ version = "2027.1.1"
 [package.dev-dependencies]
 dev = [
   { name = "coverage" },
+  { name = "dj-spry" },
   { name = "djade" },
   { name = "django-coverage-plugin" },
   { name = "django-crawl" },
@@ -1531,7 +1545,7 @@ requires-dist = [
   { name = "django-q2", specifier = ">=1.8.0" },
   { name = "django-redis", specifier = ">=5.4.0" },
   { name = "django-storages", extras = ["dropbox"], specifier = ">=1.14.6" },
-  { name = "django-tailwind-cli", specifier = ">=2.15.0" },
+  { name = "django-tailwind-cli", specifier = ">=4.11.0" },
   { name = "django-unfold", specifier = ">=0.110.1" },
   { name = "dropbox", specifier = ">=12.0.2" },
   { name = "factory-boy", specifier = ">=3.3.1" },
@@ -1555,6 +1569,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
   { name = "coverage", specifier = ">=7.6.1" },
+  { name = "dj-spry", specifier = ">=0.1.0" },
   { name = "djade", specifier = ">=1.9.0" },
   { name = "django-coverage-plugin", specifier = ">=3.1.0" },
   { name = "django-crawl", specifier = ">=1.1.0" },
