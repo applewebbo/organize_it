@@ -1890,3 +1890,93 @@ body.oi-body {
   font-weight: 600;
   color: var(--text);
 }
+
+/* Proposal 2 Map Pins (shared with Esplora & AI map) */
+.oi-map-divicon {
+  background: transparent;
+  border: none;
+}
+.oi-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-fg, #ffffff);
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+  transition: transform 0.15s ease;
+}
+.oi-pin:hover {
+  transform: scale(1.12);
+}
+.oi-pin.pin-meal {
+  background: var(--accent);
+  color: var(--accent-fg, #ffffff);
+}
+.oi-pin.pin-stay {
+  background: var(--text);
+  color: var(--surface);
+}
+.oi-pin.pin-unpaired {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px dashed var(--primary);
+}
+.oi-pin.pin-search {
+  background: #6366f1;
+  color: #ffffff;
+}
+.oi-pin.oi-pin-pictogram {
+  width: 34px;
+  height: 34px;
+}
+.oi-pin.oi-pin-pictogram.pin-exp {
+  border-radius: 10px;
+}
+.oi-pin.oi-pin-pictogram.pin-meal {
+  border-radius: 999px;
+}
+.oi-pin.oi-pin-pictogram.pin-stay {
+  border-radius: 13px 13px 4px 4px;
+}
+
+/* Proposal 2 MarkerCluster overrides (theme-aware, soft-tinted to stand apart from solid event pins) */
+.marker-cluster div {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+.marker-cluster span {
+  line-height: 26px;
+}
+.marker-cluster-small {
+  background-color: color-mix(in oklab, var(--primary) 16%, transparent);
+}
+.marker-cluster-small div {
+  background-color: var(--primary-soft);
+  border: 2px solid color-mix(in oklab, var(--primary) 65%, transparent);
+  color: var(--primary);
+}
+.marker-cluster-medium {
+  background-color: color-mix(in oklab, var(--primary) 24%, transparent);
+}
+.marker-cluster-medium div {
+  background-color: color-mix(in oklab, var(--primary) 28%, var(--surface));
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.marker-cluster-large {
+  background-color: color-mix(in oklab, var(--accent) 20%, transparent);
+}
+.marker-cluster-large div {
+  background-color: var(--accent-soft);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}

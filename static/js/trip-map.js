@@ -9,8 +9,9 @@
  * Search results use data-* attributes (they are swapped by HTMX).
  */
 
-import { DivIcon, FeatureGroup, LatLngBounds, LeafletMap, Marker, TileLayer } from "leaflet";
+import { FeatureGroup, LatLngBounds, LeafletMap, Marker, TileLayer } from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
+import { makeEventPinIcon, makeSearchPinIcon } from "./map-pins.js";
 
 let map = null;
 let searchLayer = null;
@@ -43,45 +44,14 @@ function popup(name, address) {
   return `<strong>${esc(name)}</strong>${address ? `<br><small>${esc(address)}</small>` : ""}`;
 }
 
-const KIND_ICON = {
-  stay: "ph-bed",
-  experience: "ph-ticket",
-  meal: "ph-fork-knife",
-};
-
-// Search result marker: numbered pin
-function makeIcon(color, label) {
-  const inner = label != null
-    ? `<span style="transform:rotate(45deg);font-size:10px;font-weight:700;line-height:1">${label}</span>`
-    : "";
-  return new DivIcon({
-    className: "",
-    html: `<div style="width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;font-size:13px;">${inner}</div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 28],
-    popupAnchor: [0, -30],
-  });
+// Search result marker: numbered pin matching Proposal 2 preview
+function makeIcon(_color, label) {
+  return makeSearchPinIcon(label);
 }
 
-// Trip event marker: type icon + day number (stays show only icon, no day number)
-function makeEventIcon(color, kind, dayIndex) {
-  const iconClass = KIND_ICON[kind] || "ph-map-pin";
-  const showDay = kind !== "stay" && dayIndex > 0;
-  const inner = showDay
-    ? `<div style="transform:rotate(45deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">` +
-      `<i class="ph-bold ${iconClass}" style="font-size:11px;line-height:1"></i>` +
-      `<span style="font-size:11px;font-weight:700;line-height:1">${dayIndex}</span>` +
-      `</div>`
-    : `<i class="ph-bold ${iconClass}" style="font-size:13px;line-height:1;transform:rotate(45deg)"></i>`;
-  return new DivIcon({
-    className: "",
-    html: `<div style="width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff">` +
-          inner +
-          `</div>`,
-    iconSize: [32, 32],
-    iconAnchor: [16, 32],
-    popupAnchor: [0, -34],
-  });
+// Trip event marker: Proposal 2 pictogram pin (distinct shapes & theme tokens)
+function makeEventIcon(_color, kind, dayIndex) {
+  return makeEventPinIcon(kind, !(dayIndex > 0));
 }
 
 function markerKey(name, lat, lng) {

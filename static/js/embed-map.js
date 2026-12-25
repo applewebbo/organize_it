@@ -5,8 +5,9 @@
  * and Alpine x-show resizes.
  */
 
-import { DivIcon, FeatureGroup, LatLngBounds, LeafletMap, Marker, TileLayer } from "leaflet";
+import { FeatureGroup, LatLngBounds, LeafletMap, Marker, TileLayer } from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
+import { makeEventPinIcon } from "./map-pins.js";
 
 const TILE_URL =
   "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
@@ -33,21 +34,6 @@ function esc(str) {
   return String(str || "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-}
-
-function makeCircleIcon(color, iconClass) {
-  return new DivIcon({
-    className: "",
-    html:
-      `<div style="background:${color};width:30px;height:30px;border-radius:50%;` +
-      `display:flex;align-items:center;justify-content:center;` +
-      `border:2px solid rgba(255,255,255,0.85);box-shadow:0 2px 5px rgba(0,0,0,0.35)">` +
-      `<i class="ph-bold ${iconClass}" style="color:#fff;font-size:13px;line-height:1"></i>` +
-      `</div>`,
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-    popupAnchor: [0, -15],
-  });
 }
 
 function buildPopupHtml(item, color, iconClass, groupLabel) {
@@ -98,9 +84,9 @@ function buildPopupHtml(item, color, iconClass, groupLabel) {
   );
 }
 
-function addMarker(layer, item, color, iconClass, markersById, onSelect, groupLabel) {
+function addMarker(layer, item, color, iconClass, markersById, onSelect, groupLabel, kind, isUnpaired = false) {
   const marker = new Marker([item.lat, item.lng], {
-    icon: makeCircleIcon(color, iconClass),
+    icon: makeEventPinIcon(kind || item.kind, isUnpaired),
   });
   marker.bindPopup(buildPopupHtml(item, color, iconClass, groupLabel), { maxWidth: 280 });
   marker.bindTooltip(esc(item.tooltip || item.name), {
@@ -213,8 +199,8 @@ function renderTripMap(map, data, container) {
 
   const onMarkerClick = (id) => setActiveItem(id);
 
-  const registerMarker = (item, color, iconClass, group, kind, groupLabel) => {
-    const marker = addMarker(cluster, item, color, iconClass, markersById, onMarkerClick, groupLabel);
+  const registerMarker = (item, color, iconClass, group, kind, groupLabel, isUnpaired = false) => {
+    const marker = addMarker(cluster, item, color, iconClass, markersById, onMarkerClick, groupLabel, kind, isUnpaired);
     markerEntries.push({ marker, group, kind });
   };
 
@@ -232,7 +218,7 @@ function renderTripMap(map, data, container) {
 
   (data.unassigned || []).forEach((ev) => {
     const iconClass = ev.kind === "meal" ? "ph-fork-knife" : "ph-images";
-    registerMarker(ev, "#9ca3af", iconClass, "unassigned", ev.kind, data.unassigned_label || "");
+    registerMarker(ev, "#9ca3af", iconClass, "unassigned", ev.kind, data.unassigned_label || "", true);
   });
 
   if (data.bounds) {
