@@ -40,12 +40,12 @@ repos:
     types_or: [html]
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.6
+  rev: v0.17.8
   hooks:
   - id: ruff-format
 
 - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-  rev: v2.16.0
+  rev: v2.17.0
   hooks:
   - id: pretty-format-toml
     args: [--autofix]
@@ -56,7 +56,7 @@ repos:
   # LINTERS (after)
   # -------------------------
 - repo: https://github.com/djlint/djLint
-  rev: v1.54.8
+  rev: v1.54.16
   hooks:
   - id: djlint-django
     files: ^templates/.*\.html$
@@ -72,7 +72,7 @@ repos:
     pass_filenames: false
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.6
+  rev: v0.17.8
   hooks:
   - id: ruff
     args: [--fix, --exit-non-zero-on-fix]

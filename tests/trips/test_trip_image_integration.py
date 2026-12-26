@@ -4,11 +4,19 @@ from io import BytesIO
 from unittest.mock import patch
 
 import pytest
+from django.core.cache import cache
 from django.core.files.uploadedfile import InMemoryUploadedFile, SimpleUploadedFile
 from django.urls import reverse
 from PIL import Image
 
 pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture(autouse=True)
+def _clear_cache():
+    cache.clear()
+    yield
+    cache.clear()
 
 
 def _tiny_jpeg(name="test.jpg"):
