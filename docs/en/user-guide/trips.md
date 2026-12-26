@@ -120,8 +120,8 @@ Not Started → Impending (7 days before start)
 3. The trip status becomes "Archived" and is hidden from the main list
 
 To view archived trips:
-- Use the filter dropdown on the homepage
-- Select "Show Archived Trips"
+- Open **Trips** from the top dock
+- Select the **Archived** status filter pill
 
 ### Favoriting Trips
 
@@ -281,7 +281,7 @@ In the **Things to Do** section, switch from the **List** tab to the **Map** tab
 - **Bidirectional Selection**: Click a marker on the map to highlight and scroll to its card in the compact grid below, or click any card in the grid to pan/zoom the map to that pin and open its themed popup.
 - **Quick Controls**: Use **Plan day** (when AI suggestions are enabled) or **Add event** directly from the top-right controls above the map, and click the edit button on any grid item to open its details.
 
-For searching new places or generating AI suggestions directly on a full-screen map, click **Events** in the sidebar:
+For searching new places or generating AI suggestions directly on a full-screen map, click **Explore & AI** in the trip header or itinerary controls (desktop):
 
 ![Full-screen Trip Map](../assets/screenshots/trip-map.png)
 *The full-screen trip map with Search and AI suggestions side panel*

@@ -120,8 +120,8 @@ Non Iniziato → Imminente (7 giorni prima dell'inizio)
 3. Lo stato del viaggio diventa "Archiviato" e viene nascosto dalla lista principale
 
 Per visualizzare i viaggi archiviati:
-- Usa il menu a tendina filtri sulla homepage
-- Seleziona "Mostra Viaggi Archiviati"
+- Apri **Viaggi** dalla barra in alto
+- Seleziona il filtro di stato **Archiviati**
 
 ### Preferire Viaggi
 
@@ -281,7 +281,7 @@ Nella sezione **Cose da Fare**, passa dalla scheda **Elenco** alla scheda **Mapp
 - **Selezione Bidirezionale**: Clicca un marker sulla mappa per evidenziare e scorrere fino alla sua scheda nella griglia compatta, oppure clicca una scheda nella griglia per centrare la mappa su quel pin e aprire il popup.
 - **Controlli Rapidi**: Usa **Pianifica giornata** (quando i suggerimenti AI sono attivi) o **Aggiungi evento** direttamente dai pulsanti in alto a destra sopra la mappa, e clicca il pulsante di modifica su ogni elemento per aprirne i dettagli.
 
-Per cercare nuovi luoghi o generare suggerimenti AI direttamente su una mappa a schermo intero, clicca **Eventi** nella barra laterale:
+Per cercare nuovi luoghi o generare suggerimenti AI direttamente su una mappa a schermo intero, clicca **Esplora & AI** nell'intestazione del viaggio o nei controlli dell'itinerario (desktop):
 
 ![Mappa Viaggio a Schermo Intero](../assets/screenshots/trip-map.png)
 *La mappa viaggio a schermo intero con il pannello laterale Cerca e Suggerimenti AI*

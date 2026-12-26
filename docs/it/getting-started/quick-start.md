@@ -133,7 +133,7 @@ Ripeti per pasti e altre attività!
 Il tuo viaggio è ora organizzato! Puoi:
 
 - Visualizzare tutti gli eventi nella scheda **Elenco** o **Mappa** (con filtri per giorno e tipo, clustering e selezione bidirezionale dei pin)
-- Aprire **Eventi** nella barra laterale per la mappa a schermo intero con ricerca luoghi e suggerimenti AI
+- Cliccare **Esplora & AI** nella pagina del viaggio (desktop) per la mappa a schermo intero con ricerca luoghi e suggerimenti AI
 - Vedere gli eventi organizzati per giorno e cliccare su qualsiasi evento per i dettagli completi
 - Modificare, riordinare o eliminare eventi secondo necessità
 - Contrassegnare i viaggi preferiti con una stella

@@ -133,7 +133,7 @@ Repeat for meals and other activities!
 Your trip is now organized! You can:
 
 - View all events in the **List** or **Map** tab (with day/type filters, clustering, and bidirectional pin selection)
-- Open **Events** in the sidebar for the full-screen trip map with place search and AI suggestions
+- Click **Explore & AI** on the trip page (desktop) for the full-screen map workbench with place search and AI suggestions
 - See events organized by day and click any event to view full details
 - Edit, reorder, or delete events as needed
 - Mark favorite trips with a star

@@ -1,0 +1,1 @@
+../../all/00000/00179-494-1-restyle-quickguidehtml-to-proposal-2-and-update-translations.md
