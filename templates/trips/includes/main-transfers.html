@@ -1,6 +1,6 @@
 {% load i18n trip_tags %}
 <section id="main-transfers"
-         class="p2-surface p2-route-card"
+         class="surface-panel route-card"
          hx-get="{% url 'trips:main-transfers-section' trip.pk %}"
          hx-target="#main-transfers"
          hx-swap="outerHTML"
@@ -16,7 +16,7 @@
         {% if arrival_transfer %}
             <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span class="inline-flex max-w-full min-w-0 flex-1 items-center gap-2.5">
-                    <span class="p2-token p2-token-sm p2-token-train shrink-0">
+                    <span class="token token-sm token-train shrink-0">
                         {% if arrival_transfer.type == 1 %}
                             <i class="ph-bold ph-airplane-takeoff" aria-hidden="true"></i>
                         {% elif arrival_transfer.type == 2 %}
@@ -118,7 +118,7 @@
         {% else %}
             <div class="flex items-center justify-between gap-2 text-sm">
                 <span class="text-base-content/70 inline-flex items-center gap-2">
-                    <span class="p2-token p2-token-sm p2-token-train">
+                    <span class="token token-sm token-train">
                         <i class="ph-bold ph-airplane-takeoff" aria-hidden="true"></i>
                     </span>
                     {% translate "No arrival transfer added yet." %}
@@ -136,11 +136,11 @@
         {% endif %}
     </div>
     <!-- Departure Transfer -->
-    <div class="p2-route-divider" x-data>
+    <div class="route-divider" x-data>
         {% if departure_transfer %}
             <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span class="inline-flex max-w-full min-w-0 flex-1 items-center gap-2.5">
-                    <span class="p2-token p2-token-sm p2-token-train shrink-0">
+                    <span class="token token-sm token-train shrink-0">
                         {% if departure_transfer.type == 1 %}
                             <i class="ph-bold ph-airplane-landing" aria-hidden="true"></i>
                         {% elif departure_transfer.type == 2 %}
@@ -242,7 +242,7 @@
         {% else %}
             <div class="flex items-center justify-between gap-2 text-sm">
                 <span class="text-base-content/70 inline-flex items-center gap-2">
-                    <span class="p2-token p2-token-sm p2-token-train">
+                    <span class="token token-sm token-train">
                         <i class="ph-bold ph-airplane-landing" aria-hidden="true"></i>
                     </span>
                     {% translate "No departure transfer added yet." %}

@@ -51,30 +51,30 @@
                 {% csrf_token %}
 
                 {# Section 1: Personal Information #}
-                <section class="p2-surface p-5">
+                <section class="surface-panel p-5">
                     <h2 class="mb-4 font-lora text-xl font-semibold">{% translate "Personal Information" %}</h2>
-                    <div class="p2-form-grid">
-                        <div class="p2-field">
+                    <div class="form-grid">
+                        <div class="form-field">
                             <label for="{{ profile_form.first_name.id_for_label }}">{{ profile_form.first_name.label }}</label>
                             {{ profile_form.first_name }}
                             {% if profile_form.first_name.errors %}
                                 <div class="text-error text-sm">{{ profile_form.first_name.errors }}</div>
                             {% endif %}
                         </div>
-                        <div class="p2-field">
+                        <div class="form-field">
                             <label for="{{ profile_form.last_name.id_for_label }}">{{ profile_form.last_name.label }}</label>
                             {{ profile_form.last_name }}
                             {% if profile_form.last_name.errors %}
                                 <div class="text-error text-sm">{{ profile_form.last_name.errors }}</div>
                             {% endif %}
                         </div>
-                        <div class="p2-field col-span-full" x-data="homeAddressForm()">
+                        <div class="form-field col-span-full" x-data="homeAddressForm()">
                             <label for="id_home_address">{{ profile_form.home_address.label }}</label>
                             <input type="text"
                                    id="id_home_address"
                                    name="home_address"
                                    value="{{ profile_form.home_address.value|default:'' }}"
-                                   class="p2-input"
+                                   class="field-input"
                                    placeholder="{% translate 'Full address (street, city, country)' %}"
                                    hx-post="{% url 'accounts:autocomplete-home-address' %}"
                                    hx-trigger="input changed delay:500ms"
@@ -85,13 +85,13 @@
                             {{ profile_form.home_address_longitude }}
                             <div id="home-address-results"></div>
                             {% if profile_form.home_address.help_text %}
-                                <span class="p2-help">{{ profile_form.home_address.help_text }}</span>
+                                <span class="form-help">{{ profile_form.home_address.help_text }}</span>
                             {% endif %}
                             {% if profile_form.home_address.errors %}
                                 <div class="text-error text-sm">{{ profile_form.home_address.errors }}</div>
                             {% endif %}
                         </div>
-                        <div class="p2-field col-span-full">
+                        <div class="form-field col-span-full">
                             <label>{{ profile_form.avatar.label }}</label>
                             {{ profile_form.avatar }}
                             {% if profile_form.avatar.errors %}
@@ -102,10 +102,10 @@
                 </section>
 
                 {# Section 2: Travel & Display Preferences #}
-                <section class="p2-surface p-5">
+                <section class="surface-panel p-5">
                     <h2 class="mb-4 font-lora text-xl font-semibold">{% translate "Preferences" %}</h2>
-                    <div class="p2-form-grid">
-                        <div class="p2-field">
+                    <div class="form-grid">
+                        <div class="form-field">
                             <label for="{{ profile_form.fav_trip.id_for_label }}"
                                    class="inline-flex items-center gap-1.5">
                                 <i class="ph-bold ph-star text-accent i-xs" aria-hidden="true"></i>
@@ -116,21 +116,21 @@
                                 <div class="text-error text-sm">{{ profile_form.fav_trip.errors }}</div>
                             {% endif %}
                         </div>
-                        <div class="p2-field">
+                        <div class="form-field">
                             <label for="{{ profile_form.currency.id_for_label }}">{{ profile_form.currency.label }}</label>
                             {{ profile_form.currency }}
                             {% if profile_form.currency.errors %}
                                 <div class="text-error text-sm">{{ profile_form.currency.errors }}</div>
                             {% endif %}
                         </div>
-                        <div class="p2-field">
+                        <div class="form-field">
                             <label for="{{ profile_form.default_map_view.id_for_label }}">{{ profile_form.default_map_view.label }}</label>
                             {{ profile_form.default_map_view }}
                             {% if profile_form.default_map_view.errors %}
                                 <div class="text-error text-sm">{{ profile_form.default_map_view.errors }}</div>
                             {% endif %}
                         </div>
-                        <div class="p2-field">
+                        <div class="form-field">
                             <label for="{{ profile_form.language.id_for_label }}">{{ profile_form.language.label }}</label>
                             {{ profile_form.language }}
                             {% if profile_form.language.errors %}
@@ -139,14 +139,14 @@
                         </div>
                     </div>
 
-                    <div class="p2-switch-list">
+                    <div class="switch-list">
                         <div>
-                            <label class="p2-switch-row">
+                            <label class="switch-row">
                                 {{ profile_form.use_system_theme }}
                                 <span>
-                                    <span class="p2-switch-title">{{ profile_form.use_system_theme.label }}</span>
+                                    <span class="switch-title">{{ profile_form.use_system_theme.label }}</span>
                                     {% if profile_form.use_system_theme.help_text %}
-                                        <span class="p2-switch-help">{{ profile_form.use_system_theme.help_text }}</span>
+                                        <span class="switch-help">{{ profile_form.use_system_theme.help_text }}</span>
                                     {% endif %}
                                 </span>
                             </label>
@@ -155,12 +155,12 @@
                             {% endif %}
                         </div>
                         <div>
-                            <label class="p2-switch-row">
+                            <label class="switch-row">
                                 {{ profile_form.show_transfer_info }}
                                 <span>
-                                    <span class="p2-switch-title">{{ profile_form.show_transfer_info.label }}</span>
+                                    <span class="switch-title">{{ profile_form.show_transfer_info.label }}</span>
                                     {% if profile_form.show_transfer_info.help_text %}
-                                        <span class="p2-switch-help">{{ profile_form.show_transfer_info.help_text }}</span>
+                                        <span class="switch-help">{{ profile_form.show_transfer_info.help_text }}</span>
                                     {% endif %}
                                 </span>
                             </label>
@@ -169,12 +169,12 @@
                             {% endif %}
                         </div>
                         <div>
-                            <label class="p2-switch-row">
+                            <label class="switch-row">
                                 {{ profile_form.show_weather }}
                                 <span>
-                                    <span class="p2-switch-title">{{ profile_form.show_weather.label }}</span>
+                                    <span class="switch-title">{{ profile_form.show_weather.label }}</span>
                                     {% if profile_form.show_weather.help_text %}
-                                        <span class="p2-switch-help">{{ profile_form.show_weather.help_text }}</span>
+                                        <span class="switch-help">{{ profile_form.show_weather.help_text }}</span>
                                     {% endif %}
                                 </span>
                             </label>
@@ -183,12 +183,12 @@
                             {% endif %}
                         </div>
                         <div>
-                            <label class="p2-switch-row">
+                            <label class="switch-row">
                                 {{ profile_form.notify_daily_digest }}
                                 <span>
-                                    <span class="p2-switch-title">{{ profile_form.notify_daily_digest.label }}</span>
+                                    <span class="switch-title">{{ profile_form.notify_daily_digest.label }}</span>
                                     {% if profile_form.notify_daily_digest.help_text %}
-                                        <span class="p2-switch-help">{{ profile_form.notify_daily_digest.help_text }}</span>
+                                        <span class="switch-help">{{ profile_form.notify_daily_digest.help_text }}</span>
                                     {% endif %}
                                 </span>
                             </label>

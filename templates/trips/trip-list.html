@@ -11,12 +11,12 @@
 {% block content %}
     {% partialdef trip-list inline %}
         <div id="trips"
-             class="p2-stage flex flex-col md:block"
+             class="app-stage flex flex-col md:block"
              hx-swap="outerHTML"
              hx-trigger="tripSaved from:body"
              hx-get="{% url 'trips:trip-list' %}{% querystring %}"
              hx-target="#trips">
-            <div class="p2-filter-bar">
+            <div class="filter-bar">
                 <div class="order-1 mb-4 flex flex-wrap items-center gap-2.5 md:order-none md:mb-0">
                     <h1>{% translate "My Trips" %}</h1>
                     <span class="tag tag-primary tabular-nums">
@@ -76,14 +76,14 @@
                 {% include "trips/includes/create-trip-cta.html" with compact=True id_suffix="-mobile" %}
             </div>
             {% if top_active_trips %}
-                <div class="p2-strip-grid order-2 md:order-none">
+                <div class="strip-grid order-2 md:order-none">
                     {% for trip in top_active_trips %}
                         {% if trip.status == 2 or trip.status == 3 %}
                             {% trip_current_day_weather trip as day_weather %}
                         {% endif %}
-                        <article class="p2-surface p2-trip-bento" id="{{ trip.id }}">
+                        <article class="surface-panel trip-bento" id="{{ trip.id }}">
                             <div class="flex flex-col gap-3 p-3.5 md:hidden">
-                                <div class="p2-trip-bento-mobile-top">
+                                <div class="trip-bento-mobile-top">
                                     <a href="{% url 'trips:trip-detail' trip.pk %}"
                                        class="block h-[70px] w-[84px] shrink-0 overflow-hidden rounded-[12px]">
                                         {% include "trips/includes/trip-image.html" with trip=trip image_loading="lazy" %}
@@ -94,22 +94,22 @@
                                                 <a href="{% url 'trips:trip-detail' trip.pk %}" class="no-underline">{{ trip.title }}</a>
                                             </h2>
                                             {% if trip.status == 4 %}
-                                                <span class="p2-token p2-token-sm p2-token-stay"
+                                                <span class="token token-sm token-stay"
                                                       title="{{ trip.get_status_display }}">
                                                     <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
                                                 </span>
                                             {% elif trip.status == 2 %}
-                                                <span class="p2-token p2-token-sm p2-token-exp"
+                                                <span class="token token-sm token-exp"
                                                       title="{{ trip.get_status_display }}">
                                                     <i class="ph-bold ph-clock" aria-hidden="true"></i>
                                                 </span>
                                             {% elif trip.status == 1 %}
-                                                <span class="p2-token p2-token-sm p2-token-exp"
+                                                <span class="token token-sm token-exp"
                                                       title="{{ trip.get_status_display }}">
                                                     <i class="ph-bold ph-calendar" aria-hidden="true"></i>
                                                 </span>
                                             {% else %}
-                                                <span class="p2-token p2-token-sm p2-token-exp"
+                                                <span class="token token-sm token-exp"
                                                       title="{{ trip.get_status_display }}">
                                                     <i class="ph-bold ph-compass" aria-hidden="true"></i>
                                                 </span>
@@ -126,8 +126,8 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <div class="p2-stat-pills tabular-nums">
-                                        <span class="p2-stat-pill gap-2.5"
+                                    <div class="stat-pills tabular-nums">
+                                        <span class="stat-pill gap-2.5"
                                               title="{% translate 'Experiences' %} / {% translate 'Meals' %} / {% translate 'Stays' %}">
                                             <span class="inline-flex items-center gap-1">
                                                 <i class="ph-bold ph-compass" aria-hidden="true"></i>
@@ -148,12 +148,12 @@
                             </div>
                             <div class="hidden flex-col md:flex md:flex-1">
                                 <a href="{% url 'trips:trip-detail' trip.pk %}"
-                                   class="p2-trip-bento-cover">
+                                   class="trip-bento-cover">
                                     {% include "trips/includes/trip-image.html" with trip=trip image_loading="lazy" %}
-                                    <span class="p2-float-status">{{ trip.get_status_display }}</span>
+                                    <span class="float-status">{{ trip.get_status_display }}</span>
                                     {% if trip.destination or trip.status == 2 or trip.status == 3 %}
                                         {% if trip.destination or day_weather %}
-                                            <span class="p2-float-chip truncate">
+                                            <span class="float-chip truncate">
                                                 {% if trip.status == 2 or trip.status == 3 %}
                                                     {% if day_weather %}
                                                         <i class="ph-bold {{ day_weather.weather_icon }}" aria-hidden="true"></i>
@@ -170,7 +170,7 @@
                                         {% endif %}
                                     {% endif %}
                                 </a>
-                                <div class="p2-trip-bento-body">
+                                <div class="trip-bento-body">
                                     <div class="space-y-2.5">
                                         <div>
                                             <h2 class="truncate font-serif text-[1.28rem] leading-snug font-semibold">
@@ -188,21 +188,21 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="p2-stat-pills tabular-nums">
-                                            <span class="p2-stat-pill" title="{% translate 'Experiences' %}">
+                                        <div class="stat-pills tabular-nums">
+                                            <span class="stat-pill" title="{% translate 'Experiences' %}">
                                                 <i class="ph-bold ph-compass" aria-hidden="true"></i>
                                                 {{ trip.experiences_count }} {% translate "experiences" %}
                                             </span>
-                                            <span class="p2-stat-pill" title="{% translate 'Meals' %}">
+                                            <span class="stat-pill" title="{% translate 'Meals' %}">
                                                 <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
                                                 {{ trip.meals_count }} {% translate "meals" %}
                                             </span>
-                                            <span class="p2-stat-pill" title="{% translate 'Stays' %}">
+                                            <span class="stat-pill" title="{% translate 'Stays' %}">
                                                 <i class="ph-bold ph-bed" aria-hidden="true"></i>
                                                 {{ trip.distinct_stays_count }} {% translate "stays" %}
                                             </span>
                                             {% if trip.collaborators_count %}
-                                                <span class="p2-stat-pill" title="{% translate 'Collaborators' %}">
+                                                <span class="stat-pill" title="{% translate 'Collaborators' %}">
                                                     <i class="ph-bold ph-users" aria-hidden="true"></i>
                                                     {{ trip.collaborators_count }}
                                                 </span>
@@ -228,8 +228,8 @@
                 </div>
             {% endif %}
             {% if table_rows %}
-                <section class="p2-surface order-5 overflow-hidden md:order-none">
-                    <div class="p2-compact-head">
+                <section class="surface-panel order-5 overflow-hidden md:order-none">
+                    <div class="compact-head">
                         <span aria-hidden="true"></span>
                         <span>{% translate "Trip" %}</span>
                         <span>{% translate "Details" %}</span>
@@ -239,8 +239,8 @@
                     </div>
                     {% for row in table_rows %}
                         {% if row.kind == "draft" %}
-                            <div class="p2-compact-row" id="wizard-draft-{{ row.trip.pk }}">
-                                <span class="p2-token p2-token-sm p2-token-meal"
+                            <div class="compact-row" id="wizard-draft-{{ row.trip.pk }}">
+                                <span class="token token-sm token-meal"
                                       title="{% translate 'AI Draft' %}">
                                     <i class="ph-bold ph-sparkle" aria-hidden="true"></i>
                                 </span>
@@ -248,8 +248,8 @@
                                     <strong class="block truncate">{{ row.trip.title }}</strong>
                                     <div class="text-base-content/70 truncate text-xs">{% translate "AI guided creation" %} · {% blocktranslate with step=row.trip.wizard_step %}Step {{ step }} of 3{% endblocktranslate %}</div>
                                 </div>
-                                <div class="p2-stat-pills hide-narrow tabular-nums">
-                                    {% if row.trip.destination %}<span class="p2-stat-pill">{{ row.trip.destination }}</span>{% endif %}
+                                <div class="stat-pills hide-narrow tabular-nums">
+                                    {% if row.trip.destination %}<span class="stat-pill">{{ row.trip.destination }}</span>{% endif %}
                                 </div>
                                 <span class="hide-narrow text-base-content/70 text-xs">
                                     {% if row.trip.start_date and row.trip.end_date %}
@@ -278,25 +278,25 @@
                                 </div>
                             </div>
                         {% else %}
-                            <div class="p2-compact-row"
+                            <div class="compact-row"
                                  id="{% if row.is_shared %}shared-{% elif row.trip.status == 5 %}archived-{% endif %}{{ row.trip.pk }}">
                                 {% if row.is_shared %}
-                                    <span class="p2-token p2-token-sm p2-token-meal"
+                                    <span class="token token-sm token-meal"
                                           title="{% translate 'Shared' %}">
                                         <i class="ph-bold ph-users" aria-hidden="true"></i>
                                     </span>
                                 {% elif row.trip.status == 5 %}
-                                    <span class="p2-token p2-token-sm p2-token-train"
+                                    <span class="token token-sm token-train"
                                           title="{% translate 'Archived' %}">
                                         <i class="ph-bold ph-archive" aria-hidden="true"></i>
                                     </span>
                                 {% elif row.trip.status == 4 %}
-                                    <span class="p2-token p2-token-sm p2-token-stay"
+                                    <span class="token token-sm token-stay"
                                           title="{% translate 'Completed' %}">
                                         <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
                                     </span>
                                 {% else %}
-                                    <span class="p2-token p2-token-sm p2-token-exp"
+                                    <span class="token token-sm token-exp"
                                           title="{{ row.trip.get_status_display }}">
                                         <i class="ph-bold ph-compass" aria-hidden="true"></i>
                                     </span>
@@ -310,15 +310,15 @@
                                         {{ row.trip.days_count }} {% translate "d" %} · {{ row.trip.events_count }} {% translate "stops" %}
                                     </div>
                                 </div>
-                                <div class="p2-stat-pills hide-narrow tabular-nums">
+                                <div class="stat-pills hide-narrow tabular-nums">
                                     {% if row.trip.distinct_stays_count %}
-                                        <span class="p2-stat-pill">{{ row.trip.distinct_stays_count }} {% translate "stays" %}</span>
+                                        <span class="stat-pill">{{ row.trip.distinct_stays_count }} {% translate "stays" %}</span>
                                     {% endif %}
                                     {% if row.arrival_transfer_label %}
-                                        <span class="p2-stat-pill">{{ row.arrival_transfer_label }}</span>
+                                        <span class="stat-pill">{{ row.arrival_transfer_label }}</span>
                                     {% endif %}
                                     {% if row.trip.expenses_enabled and row.trip.expenses_total %}
-                                        <span class="p2-stat-pill">{{ row.trip.expenses_total|floatformat:2 }} {{ row.trip.expense_currency }}</span>
+                                        <span class="stat-pill">{{ row.trip.expenses_total|floatformat:2 }} {{ row.trip.expense_currency }}</span>
                                     {% endif %}
                                 </div>
                                 <span class="hide-narrow text-base-content/70 text-xs tabular-nums">
@@ -341,7 +341,7 @@
                                 <div class="flex items-center justify-end gap-1.5">
                                     {% if row.trip.status != 5 %}
                                         <a href="{% url 'trips:trip-map' row.trip.pk %}"
-                                           class="p2-icon-circle hidden h-7 w-7 md:inline-flex"
+                                           class="icon-circle hidden h-7 w-7 md:inline-flex"
                                            title="{% translate 'Explore & AI' %}"
                                            aria-label="{% translate 'Explore & AI' %}">
                                             <i class="ph-bold ph-compass" aria-hidden="true"></i>
@@ -358,7 +358,7 @@
                 </section>
             {% endif %}
             {% if not top_active_trips and not table_rows %}
-                <div class="p2-surface order-5 p-8 text-center md:order-none">
+                <div class="surface-panel order-5 p-8 text-center md:order-none">
                     <p class="text-base-content/70 mb-4">{% translate "No trips found for this filter." %}</p>
                     {% include "trips/includes/create-trip-cta.html" with id_suffix="-empty" %}
                 </div>

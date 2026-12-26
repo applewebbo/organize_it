@@ -1,5 +1,5 @@
 {% load i18n trip_tags %}
-<div class="p2-detail-header">
+<div class="detail-header">
     <div>
         <div class="flex flex-wrap items-center gap-2">
             <h1 class="font-lora text-2xl font-semibold tracking-tight sm:text-3xl">{{ trip.title }}</h1>
@@ -16,7 +16,7 @@
             {% weather_summary trip %}
         {% endif %}
     </div>
-    <div x-data class="p2-detail-actions">
+    <div x-data class="detail-actions">
         {% with collaborations=trip.collaborations.all %}
             {% if trip.status != 5 %}
                 {% if request.user == trip.author or collaborations %}

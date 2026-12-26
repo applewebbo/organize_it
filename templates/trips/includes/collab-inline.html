@@ -1,6 +1,6 @@
 {% load i18n static trip_tags %}
 <section id="collab-inline"
-         class="p2-surface p2-aside-card"
+         class="surface-panel aside-card"
          hx-get="{% url 'trips:collab-inline' trip.pk %}"
          hx-trigger="collaboratorsModified from:body"
          hx-swap="outerHTML"

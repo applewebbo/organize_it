@@ -1,6 +1,6 @@
 {% load i18n %}
 {% if wizard_available %}
-    <div class="p2-dropdown"
+    <div class="nav-dropdown"
          x-data="{ open: false }"
          :class="{ 'is-open': open }"
          @click.outside="open = false"
@@ -14,9 +14,9 @@
             <i class="ph-bold ph-plus-circle" aria-hidden="true"></i>
             <span>{% translate 'Create a new trip' %}</span>
         </button>
-        <div class="p2-dropdown-menu" role="menu">
+        <div class="nav-dropdown-menu" role="menu">
             <button type="button"
-                    class="p2-dropdown-item"
+                    class="nav-dropdown-item"
                     role="menuitem"
                     hx-get="{% url 'trips:trip-create' %}"
                     hx-target="#dialog"
@@ -26,7 +26,7 @@
                 <span>{% translate 'Standard setup' %}</span>
             </button>
             <a href="{% url 'trips:wizard-start' %}"
-               class="p2-dropdown-item"
+               class="nav-dropdown-item"
                role="menuitem"
                @click="open = false">
                 <i class="ph-bold ph-magic-wand" aria-hidden="true"></i>

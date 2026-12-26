@@ -1,11 +1,11 @@
 {% load i18n trip_tags %}
 {# djlint:off #}
-<ul id="events-list-{{ day.pk }}" class="p2-spine" data-day-id="{{ day.pk }}" data-reorder-url="{% url 'trips:reorder-events' day.pk %}">
+<ul id="events-list-{{ day.pk }}" class="itinerary-spine" data-day-id="{{ day.pk }}" data-reorder-url="{% url 'trips:reorder-events' day.pk %}">
 {# djlint:on #}
 {% for event in day.events.all %}
     {% partialdef single_event inline %}
         <li id="event-{{ event.pk }}"
-            class="p2-node-row"
+            class="node-row"
             data-event-id="{{ event.pk }}"
             data-list-kind="{% if event.category == 3 %}meal{% else %}experience{% endif %}"
             hx-get="{% url 'trips:single-event' event.pk %}"

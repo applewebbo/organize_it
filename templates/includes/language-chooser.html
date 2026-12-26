@@ -1,7 +1,7 @@
 {% load i18n %}
 {% get_current_language as current_language %}
 <button type="button"
-        class="p2-icon-circle text-xs font-bold tracking-tight"
+        class="icon-circle text-xs font-bold tracking-tight"
         title="{% if current_language == 'it' %}{% translate 'Switch to English' %}{% else %}{% translate 'Switch to Italian' %}{% endif %}"
         aria-label="{% if current_language == 'it' %}{% translate 'Switch to English' %}{% else %}{% translate 'Switch to Italian' %}{% endif %}"
         hx-post="{% url 'set_language' %}"

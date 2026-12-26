@@ -1,7 +1,7 @@
 {% load i18n %}
 <div class="flex items-center"
      x-data="themeSwitcher({{ use_system_theme|yesno:'true,false' }})">
-    <label class="p2-icon-circle swap swap-rotate"
+    <label class="icon-circle swap swap-rotate"
            aria-label="{% translate 'Toggle theme' %}">
         <input type="checkbox"
                class="theme-controller"

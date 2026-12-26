@@ -6,16 +6,16 @@
 
 {% block content %}
     <div class="mx-auto max-w-[960px] py-2">
-        <div class="p2-alert p2-alert-info">
+        <div class="callout callout-info">
             <span>
                 <i class="ph-bold ph-share-network" aria-hidden="true"></i>
                 <strong>{% translate "Shared view – read only" %}</strong>
             </span>
         </div>
 
-        <section class="p2-surface mb-4 p-5">
+        <section class="surface-panel mb-4 p-5">
             <div class="flex items-center gap-3.5">
-                <span class="p2-token p2-token-lg p2-token-exp shrink-0">
+                <span class="token token-lg token-exp shrink-0">
                     <i class="ph-bold ph-compass" aria-hidden="true"></i>
                 </span>
                 <div class="min-w-0">
@@ -36,16 +36,16 @@
             </div>
         </section>
 
-        <section class="p2-surface">
+        <section class="surface-panel">
             {% for day in days %}
-                <article class="p2-day-card">
+                <article class="day-card">
                     <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <h2 class="font-lora text-lg font-semibold">
                             {% translate "Day" %} {{ day.number }} · {{ day.date|date:"SHORT_DATE_FORMAT" }}
                         </h2>
                         <div class="flex flex-wrap items-center gap-1.5">
                             {% if day.stay %}
-                                <span class="p2-stat-pill">
+                                <span class="stat-pill">
                                     <i class="ph-bold ph-bed i-xs" aria-hidden="true"></i>
                                     {{ day.stay.name }}{% if day.stay.address %}, {{ day.stay.address }}{% endif %}
                                 </span>
@@ -54,10 +54,10 @@
                         </div>
                     </div>
                     {% if day.events.all %}
-                        <ul class="p2-spine">
+                        <ul class="itinerary-spine">
                             {% for event in day.events.all %}
-                                <li class="p2-node-row">
-                                    <span class="p2-token {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                                <li class="node-row">
+                                    <span class="token {% if event.category == 3 %}token-meal{% else %}token-exp{% endif %}">
                                         <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
                                     </span>
                                     <strong class="truncate text-sm font-semibold">{{ event.name }}</strong>

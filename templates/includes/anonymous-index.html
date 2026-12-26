@@ -1,10 +1,10 @@
 {% load i18n static %}
-<div class="p2-home-stack">
-    <section class="p2-surface p2-showcase">
-        <div class="p2-showcase-photo">
+<div class="home-stack">
+    <section class="surface-panel showcase">
+        <div class="showcase-photo">
             <img src="{% static 'img/hero.jpg' %}" alt="Planner">
         </div>
-        <div class="p2-showcase-body">
+        <div class="showcase-body">
             <div>
                 <span class="tag tag-primary mb-3">{% translate "Trip planning" %}</span>
                 <h1 class="font-lora text-3xl leading-tight font-semibold sm:text-4xl">
@@ -14,9 +14,9 @@
                     {% translate 'Register experiences, stays and transports. Keep links and notes about them. Organize them by day and look at a map to set up your next journey. Share the journey plan with your friends and family.' %}
                 </p>
             </div>
-            <div class="p2-way-tiles">
-                <div class="p2-way-tile">
-                    <span class="p2-token p2-token-sm p2-token-exp">
+            <div class="way-tiles">
+                <div class="way-tile">
+                    <span class="token token-sm token-exp">
                         <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
                     </span>
                     <div>
@@ -24,8 +24,8 @@
                         <span>{% translate "Targeted suggestions on the map" %}</span>
                     </div>
                 </div>
-                <div class="p2-way-tile">
-                    <span class="p2-token p2-token-sm p2-token-meal">
+                <div class="way-tile">
+                    <span class="token token-sm token-meal">
                         <i class="ph-bold ph-users" aria-hidden="true"></i>
                     </span>
                     <div>

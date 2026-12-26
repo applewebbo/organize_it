@@ -33,16 +33,16 @@
             </div>
         </div>
     {% endif %}
-    <div class="p2-home-stack">
-        <section class="p2-surface p2-showcase">
-            <div class="p2-showcase-photo">
+    <div class="home-stack">
+        <section class="surface-panel showcase">
+            <div class="showcase-photo">
                 {% if featured_trip.image %}
                     <img src="{{ featured_trip.image.url }}" alt="{{ featured_trip.title }}" />
                 {% else %}
                     <img src="{% static 'img/trip_generic.jpg' %}" alt="{{ featured_trip.title }}" />
                 {% endif %}
-                <span class="p2-float-status">{{ featured_trip.get_status_display }}</span>
-                <span class="p2-float-chip">
+                <span class="float-status">{{ featured_trip.get_status_display }}</span>
+                <span class="float-chip">
                     {% if featured_weather_day and featured_weather_day.weather_temp_max is not None %}
                         <i class="ph-bold {{ featured_weather_day.weather_icon|default:'ph-sun' }}"
                            aria-hidden="true"></i>
@@ -57,9 +57,9 @@
                     {% endif %}
                 </span>
             </div>
-            <div class="p2-showcase-body">
+            <div class="showcase-body">
                 <div>
-                    <div class="p2-showcase-head">
+                    <div class="showcase-head">
                         <h1>{{ featured_trip.title }}</h1>
                     </div>
                     {% if featured_trip.description %}
@@ -68,14 +68,14 @@
                         </p>
                     {% endif %}
                     {% if arrival_transfer %}
-                        <div class="p2-route-pill">
+                        <div class="route-pill">
                             <div>
                                 <strong>{{ arrival_transfer.origin_code|default:arrival_transfer.origin_name }}</strong>
                                 {% if arrival_transfer.start_time %}
                                     <span class="text-base-content/70 text-xs">{{ arrival_transfer.start_time|time:"H:i" }}</span>
                                 {% endif %}
                             </div>
-                            <div class="p2-route-line">
+                            <div class="route-line">
                                 <i class="ph-bold {% if arrival_transfer.type == 1 %}ph-airplane{% elif arrival_transfer.type == 2 %}ph-train{% elif arrival_transfer.type == 3 %}ph-car{% else %}ph-path{% endif %}"
                                    aria-hidden="true"></i>
                             </div>
@@ -88,9 +88,9 @@
                         </div>
                     {% endif %}
                 </div>
-                <div class="p2-way-tiles">
-                    <div class="p2-way-tile">
-                        <span class="p2-token p2-token-exp"><i class="ph-bold ph-bank" aria-hidden="true"></i></span>
+                <div class="way-tiles">
+                    <div class="way-tile">
+                        <span class="token token-exp"><i class="ph-bold ph-bank" aria-hidden="true"></i></span>
                         <div>
                             <strong>{{ experiences_count }} {% translate 'Experiences' %}</strong>
                             <span>
@@ -98,8 +98,8 @@
                             </span>
                         </div>
                     </div>
-                    <div class="p2-way-tile">
-                        <span class="p2-token p2-token-meal"><i class="ph-bold ph-fork-knife" aria-hidden="true"></i></span>
+                    <div class="way-tile">
+                        <span class="token token-meal"><i class="ph-bold ph-fork-knife" aria-hidden="true"></i></span>
                         <div>
                             <strong>{{ meals_count }} {% translate 'Meals' %}</strong>
                             <span>
@@ -111,8 +111,8 @@
                             </span>
                         </div>
                     </div>
-                    <div class="p2-way-tile">
-                        <span class="p2-token p2-token-stay"><i class="ph-bold ph-bed" aria-hidden="true"></i></span>
+                    <div class="way-tile">
+                        <span class="token token-stay"><i class="ph-bold ph-bed" aria-hidden="true"></i></span>
                         <div>
                             <strong>{{ stays_count }} {% translate 'Stays' %}</strong>
                             <span>
@@ -124,8 +124,8 @@
                             </span>
                         </div>
                     </div>
-                    <div class="p2-way-tile">
-                        <span class="p2-token p2-token-train"><i class="ph-bold ph-check-square-offset" aria-hidden="true"></i></span>
+                    <div class="way-tile">
+                        <span class="token token-train"><i class="ph-bold ph-check-square-offset" aria-hidden="true"></i></span>
                         <div>
                             <strong>{{ checklist_done }}/{{ checklist_total }} {% translate 'Ready' %}</strong>
                             <span>€ {{ expenses_total|floatformat:2 }} {% translate 'recorded' %}</span>
@@ -170,12 +170,12 @@
                         {% blocktranslate with count=nav_trips_count %}All {{ count }} trips →{% endblocktranslate %}
                     </a>
                 </div>
-                <div class="p2-cities-grid">
+                <div class="cities-grid">
                     {% if wizard_draft %}
-                        <div class="p2-city-card">
+                        <div class="city-card">
                             <img src="{% static 'img/trip_generic.jpg' %}" alt="{{ wizard_draft.title }}" />
-                            <div class="p2-city-card-body">
-                                <span class="p2-token p2-token-meal"><i class="ph-bold ph-sparkle" aria-hidden="true"></i></span>
+                            <div class="city-card-body">
+                                <span class="token token-meal"><i class="ph-bold ph-sparkle" aria-hidden="true"></i></span>
                                 <div class="min-w-0 flex-1">
                                     <h3 class="truncate">{{ wizard_draft.title }}</h3>
                                     <div class="text-base-content/70 mt-0.5 text-xs">{% translate 'AI Wizard Draft' %}</div>
@@ -192,14 +192,14 @@
                         </div>
                     {% endif %}
                     {% for trip in upcoming_trips %}
-                        <a href="{% url 'trips:trip-detail' trip.pk %}" class="p2-city-card">
+                        <a href="{% url 'trips:trip-detail' trip.pk %}" class="city-card">
                             {% if trip.image %}
                                 <img src="{{ trip.image.url }}" alt="{{ trip.title }}" />
                             {% else %}
                                 <img src="{% static 'img/trip_generic.jpg' %}" alt="{{ trip.title }}" />
                             {% endif %}
-                            <div class="p2-city-card-body">
-                                <span class="p2-token {% if trip.status == 4 %}p2-token-stay{% else %}p2-token-exp{% endif %}">
+                            <div class="city-card-body">
+                                <span class="token {% if trip.status == 4 %}token-stay{% else %}token-exp{% endif %}">
                                     <i class="ph-bold {% if trip.status == 4 %}ph-check-circle{% else %}ph-compass{% endif %}"
                                        aria-hidden="true"></i>
                                 </span>
@@ -221,11 +221,11 @@
         {% endif %}
     </div>
 {% else %}
-    <div class="p2-home-stack">
+    <div class="home-stack">
         {% if wizard_draft %}
             <section id="other-trips">
                 <h2 class="mb-4 font-lora text-2xl font-semibold">{% translate 'Upcoming destinations & drafts' %}</h2>
-                <div class="p2-cities-grid">
+                <div class="cities-grid">
                     {% include "trips/includes/wizard-draft-card.html" %}
                 </div>
             </section>

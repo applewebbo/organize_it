@@ -1,11 +1,11 @@
 {% load i18n %}
 {# Search input for the global search page. `dom_id` identifies the results container. #}
-<div class="p2-search-field">
+<div class="search-field">
     <input type="search"
            name="q"
            value="{{ query|default:'' }}"
            placeholder="{% translate 'Search trips, stops, restaurants, stays or notes…' %}"
-           class="p2-input"
+           class="field-input"
            autocomplete="off"
            hx-get="{% url 'trips:global-search' %}"
            hx-trigger="input changed delay:300ms, search"
@@ -14,7 +14,7 @@
            hx-indicator="#gs-spinner"
            hx-push-url="true"
            aria-label="{% translate 'Global search' %}" />
-    <i class="ph-bold ph-magnifying-glass p2-search-icon" aria-hidden="true"></i>
+    <i class="ph-bold ph-magnifying-glass search-icon" aria-hidden="true"></i>
     <span id="gs-spinner"
           class="loading loading-spinner loading-xs text-primary htmx-indicator absolute top-1/2 right-9 -translate-y-1/2"
           aria-hidden="true"></span>

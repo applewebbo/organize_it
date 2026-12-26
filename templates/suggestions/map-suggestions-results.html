@@ -35,7 +35,7 @@
                 data-lng="{{ card.lng|unlocalize }}"
                 class="border-base-300 bg-base-100 hover:bg-base-200 rounded-xl border p-3 text-xs transition-colors">
                 <div class="flex items-center gap-2">
-                    <span class="p2-token p2-token-sm {% if card.kind == 'meal' %}p2-token-meal{% elif card.kind == 'stay' %}p2-token-stay{% else %}p2-token-exp{% endif %}"
+                    <span class="token token-sm {% if card.kind == 'meal' %}token-meal{% elif card.kind == 'stay' %}token-stay{% else %}token-exp{% endif %}"
                           title="{{ card.kind|capfirst }}">
                         <i class="ph-bold {{ card.icon }}" aria-hidden="true"></i>
                     </span>

@@ -1,17 +1,17 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
-<div class="p2-footer-wrap">
-    <footer class="p2-footer">
-        <div class="p2-footer-grid">
+<div class="site-footer-wrap">
+    <footer class="site-footer">
+        <div class="site-footer-grid">
             <aside>
                 <div>
-                    <a href="{% url 'trips:home' %}" class="p2-footer-brand">ORGANIZEit!</a>
-                    <p class="p2-footer-tagline text-base-content/70 mt-1 text-sm">
+                    <a href="{% url 'trips:home' %}" class="site-footer-brand">ORGANIZEit!</a>
+                    <p class="site-footer-tagline text-base-content/70 mt-1 text-sm">
                         {% translate 'Organize your next trip, on your own or with others.' %}
                     </p>
                 </div>
                 <div>
-                    <p class="p2-footer-stack text-base-content/60 text-sm">
+                    <p class="site-footer-stack text-base-content/60 text-sm">
                         <i class="ph-bold ph-stack" aria-hidden="true"></i>
                         {% translate 'Built with Django, HTMX & TailwindCSS.' %}
                     </p>
@@ -22,8 +22,8 @@
                 </div>
             </aside>
             <nav aria-label="{% translate 'Footer menu' %}">
-                <p class="p2-footer-menu-title">{% translate 'Menu' %}</p>
-                <ul class="p2-footer-links">
+                <p class="site-footer-menu-title">{% translate 'Menu' %}</p>
+                <ul class="site-footer-links">
                     <li>
                         <a href="{% url 'trips:home' %}">
                             <i class="ph-bold ph-house" aria-hidden="true"></i>{% translate 'Home' %}

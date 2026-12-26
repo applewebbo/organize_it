@@ -49,7 +49,7 @@
     </section>
     <!-- END Trip Header -->
     <!-- Transfers + Stays Route Strip -->
-    <div class="p2-route-strip">
+    <div class="route-strip">
         {% if trip.status != 5 %}
             {% include 'trips/includes/main-transfers.html' %}
         {% endif %}
@@ -57,13 +57,13 @@
     </div>
     <!-- END Transfers + Stays Route Strip -->
     <!-- Main 2-Column Layout: Itinerary + Right Aside -->
-    <div class="p2-detail-cols">
+    <div class="detail-cols">
         <div>
             {% partialdef days inline %}
                 {% include 'trips/includes/events-section.html' %}
             {% endpartialdef days %}
         </div>
-        <aside class="p2-detail-aside">
+        <aside class="detail-aside">
             {% partialdef unpaired inline %}
                 {% include "trips/includes/unpaired-events-card.html" %}
             {% endpartialdef unpaired %}
@@ -85,7 +85,7 @@
                 {% endif %}
             {% endwith %}
             {% if links %}
-                <section class="p2-surface p2-aside-card">
+                <section class="surface-panel aside-card">
                     <h2 class="mb-2 inline-flex items-center gap-1.5 text-sm font-bold">
                         <i class="ph-bold ph-link" aria-hidden="true"></i>
                         {% translate "Useful links" %}

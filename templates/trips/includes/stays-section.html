@@ -1,7 +1,7 @@
 {% load i18n trip_tags %}
 {% stay22_enabled as stay22_on %}
 <section id="stays-section"
-         class="p2-surface p2-route-card"
+         class="surface-panel route-card"
          hx-get="{% url 'trips:stays-section' trip.pk %}"
          hx-target="#stays-section"
          hx-swap="outerHTML"
@@ -66,10 +66,10 @@
     </div>
     {% if stays %}
         {% for stay in stays %}
-            <div class="{% if not forloop.first %}p2-route-divider{% endif %}" x-data>
+            <div class="{% if not forloop.first %}route-divider{% endif %}" x-data>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span class="inline-flex min-w-0 items-center gap-2.5">
-                        <span class="p2-token p2-token-sm p2-token-stay">
+                        <span class="token token-sm token-stay">
                             <i class="ph-bold ph-bed" aria-hidden="true"></i>
                         </span>
                         <span class="min-w-0">
@@ -122,7 +122,7 @@
     {% else %}
         <div class="flex items-center justify-between gap-2 text-sm">
             <span class="text-base-content/70 inline-flex items-center gap-2">
-                <span class="p2-token p2-token-sm p2-token-stay">
+                <span class="token token-sm token-stay">
                     <i class="ph-bold ph-bed" aria-hidden="true"></i>
                 </span>
                 {% translate "No stays added yet." %}

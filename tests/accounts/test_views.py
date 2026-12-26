@@ -69,8 +69,8 @@ class TestProfileView(TestCase):
         assert "backpack.png" in content
         assert "compass.png" in content
         assert "/static/img/avatars/" in content
-        assert "p2-avatar-grid" in content
-        assert "p2-avatar-choice" in content
+        assert "avatar-grid" in content
+        assert "avatar-choice" in content
 
     def test_unauthenticated_get(self):
         # Get the profile view

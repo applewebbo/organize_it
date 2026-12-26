@@ -1,5 +1,5 @@
 {% load i18n trip_tags %}
-<span class="p2-token {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}"
+<span class="token {% if event.category == 3 %}token-meal{% else %}token-exp{% endif %}"
       title="{% if event.category == 3 %}{% translate 'Meal' %}{% if meal_badge %} · {{ meal_badge }}{% endif %}{% else %}{% translate 'Experience' %}{% if event.tag %} · {{ event.tag|capfirst }}{% endif %}{% endif %}">
     <i class="ph-bold ph-{{ icon }}" aria-hidden="true"></i>
 </span>
@@ -47,7 +47,7 @@
         <div class="dropdown dropdown-end hidden sm:inline-block" x-data>
             <button type="button"
                     tabindex="0"
-                    class="p2-icon-circle h-[26px] w-[26px]"
+                    class="icon-circle h-[26px] w-[26px]"
                     title="{% translate 'Event actions' %}"
                     aria-label="{% translate 'Event actions' %}"
                     aria-haspopup="menu">

@@ -1,8 +1,8 @@
 {% load i18n trip_tags %}
-<div class="p2-modal-head">
+<div class="modal-head">
     <h3 id="stay-title" class="truncate">{{ stay.name }}</h3>
     <button type="button"
-            class="p2-icon-circle h-8 w-8 shrink-0"
+            class="icon-circle h-8 w-8 shrink-0"
             x-on:click="openModal = false">
         <i class="ph-bold ph-x i-sm" aria-hidden="true"></i>
         <span class="sr-only">Close modal</span>
@@ -11,7 +11,7 @@
 <div id="stay-details">
     {% if show_preview %}
         <div class="p-4 md:p-5">
-            <div class="p2-alert p2-alert-info">
+            <div class="callout callout-info">
                 <span>
                     <i class="ph-bold ph-info" aria-hidden="true"></i>
                     {% translate 'Review the enriched data below. New information is highlighted in green.' %}

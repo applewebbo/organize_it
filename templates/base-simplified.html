@@ -24,7 +24,7 @@
         <link rel="stylesheet" href="{% static 'icons/phosphor/bold/style.css' %}" />
     </head>
     <body hx-headers:inherited='{"X-CSRFToken": "{{ csrf_token }}"}' class="oi-body min-h-screen">
-        <main class="p2-stage">
+        <main class="app-stage">
             {% block content %}
             {% endblock content %}
         </main>

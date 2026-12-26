@@ -1,44 +1,44 @@
 {% load i18n %}
-<div x-data="wizardStages()" class="p2-form-grid">
+<div x-data="wizardStages()" class="form-grid">
     {% if form.non_field_errors %}
         <div class="alert alert-error alert-soft alert-sm col-span-full">
             <i class="ph-bold ph-warning i-sm" aria-hidden="true"></i>
             <span>{{ form.non_field_errors|join:" " }}</span>
         </div>
     {% endif %}
-    <div class="p2-field col-span-full">
+    <div class="form-field col-span-full">
         <label for="id_wizard_title">{% translate "Title" %}</label>
         <input id="id_wizard_title"
                type="text"
                name="title"
                value="{{ form.title.value|default:'' }}"
                placeholder="{% translate 'Title' %}"
-               class="p2-input"
+               class="field-input"
                required>
         {% if form.title.errors %}<p class="text-error text-sm">{{ form.title.errors|join:" " }}</p>{% endif %}
     </div>
-    <div class="p2-field">
+    <div class="form-field">
         <label for="id_wizard_start_date">{% translate "Start date" %}</label>
         <input id="id_wizard_start_date"
                type="date"
                name="start_date"
                x-model="startDate"
                value="{{ form.start_date.value|default:'' }}"
-               class="p2-input num"
+               class="field-input num"
                required>
     </div>
-    <div class="p2-field">
+    <div class="form-field">
         <label for="id_wizard_end_date">{% translate "End date" %}</label>
         <input id="id_wizard_end_date"
                type="date"
                name="end_date"
                x-model="endDate"
                value="{{ form.end_date.value|default:'' }}"
-               class="p2-input num"
+               class="field-input num"
                required>
         {% if form.end_date.errors %}<p class="text-error text-sm">{{ form.end_date.errors|join:" " }}</p>{% endif %}
     </div>
-    <div class="p2-field col-span-full">
+    <div class="form-field col-span-full">
         <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
             <label class="m-0">{% translate "Stages" %}</label>
             <span class="tag num"
@@ -49,16 +49,16 @@
             <template x-for="(stage, index) in stages" :key="index">
                 <div class="grid grid-cols-[minmax(0,1fr)_92px_auto] items-center gap-2">
                     <input type="text"
-                           class="p2-input"
+                           class="field-input"
                            :placeholder="index === 0 ? '{% translate "Main destination" %}' : '{% translate "Destination" %}'"
                            x-model="stage.destination">
                     <input type="number"
                            min="1"
-                           class="p2-input num"
+                           class="field-input num"
                            :placeholder="'{% translate "Nights" %}'"
                            x-model.number="stage.nights">
                     <button type="button"
-                            class="p2-icon-circle text-error h-8 w-8"
+                            class="icon-circle text-error h-8 w-8"
                             x-show="stages.length > 1"
                             x-on:click="removeStage(index)"
                             aria-label="{% translate 'Remove stage' %}">

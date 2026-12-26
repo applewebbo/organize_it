@@ -18,12 +18,12 @@
      hx-target="#events-section"
      hx-swap="outerHTML"
      hx-trigger="unpairedModified from:body, destinationModified from:body">
-    <section class="p2-surface">
-        <div class="p2-detail-toolbar">
+    <section class="surface-panel">
+        <div class="detail-toolbar">
             <div class="flex flex-wrap items-center gap-3">
                 <h2 class="font-lora text-lg font-semibold">{% translate 'Things to Do' %}</h2>
                 {# Map pill toggle only on desktop (sm+) #}
-                <div role="tablist" class="p2-detail-pill-toggle hidden sm:inline-flex">
+                <div role="tablist" class="detail-pill-toggle hidden sm:inline-flex">
                     <button type="button"
                             role="tab"
                             :class="view === 'list' ? 'btn-primary is-active' : 'btn-ghost'"
@@ -58,8 +58,8 @@
         </div>
 
         {# Persistent shared filter bar (stays above #events-section-inner across HTMX swaps) #}
-        <div class="p2-detail-filters">
-            <div class="p2-day-pills"
+        <div class="detail-filters">
+            <div class="day-pills"
                  role="group"
                  aria-label="{% translate 'Filter by day' %}"
                  data-embed-map-day-filters>
@@ -88,7 +88,7 @@
                     </button>
                 {% endif %}
             </div>
-            <div class="p2-kind-pills"
+            <div class="kind-pills"
                  role="group"
                  aria-label="{% translate 'Filter by type' %}"
                  data-embed-map-type-filters>

@@ -1,5 +1,5 @@
 {% load i18n %}
-<div class="p2-dropdown p2-dropdown-end p2-dropdown-compact"
+<div class="nav-dropdown nav-dropdown-end nav-dropdown-compact"
      x-data="{ open: false }"
      :class="{ 'is-open': open }"
      @click.outside="open = false"
@@ -27,13 +27,13 @@
             <i class="ph-bold ph-arrow-down i-xs" aria-hidden="true"></i>
         {% endif %}
     </button>
-    <div class="p2-dropdown-menu" role="menu">
+    <div class="nav-dropdown-menu" role="menu">
         <a href="{% url 'trips:trip-list' %}{% querystring sort='date_desc' %}"
            hx-get="{% url 'trips:trip-list' %}{% querystring sort='date_desc' %}"
            hx-target="#trips"
            hx-swap="outerHTML"
            hx-push-url="true"
-           class="p2-dropdown-item {% if sort == 'date_desc' or not sort %}is-active{% endif %}"
+           class="nav-dropdown-item {% if sort == 'date_desc' or not sort %}is-active{% endif %}"
            role="menuitem"
            @click="open = false">
             <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
@@ -45,7 +45,7 @@
            hx-target="#trips"
            hx-swap="outerHTML"
            hx-push-url="true"
-           class="p2-dropdown-item {% if sort == 'date_asc' %}is-active{% endif %}"
+           class="nav-dropdown-item {% if sort == 'date_asc' %}is-active{% endif %}"
            role="menuitem"
            @click="open = false">
             <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
@@ -57,7 +57,7 @@
            hx-target="#trips"
            hx-swap="outerHTML"
            hx-push-url="true"
-           class="p2-dropdown-item {% if sort == 'name_asc' %}is-active{% endif %}"
+           class="nav-dropdown-item {% if sort == 'name_asc' %}is-active{% endif %}"
            role="menuitem"
            @click="open = false">
             <i class="ph-bold ph-text-aa" aria-hidden="true"></i>
@@ -69,7 +69,7 @@
            hx-target="#trips"
            hx-swap="outerHTML"
            hx-push-url="true"
-           class="p2-dropdown-item {% if sort == 'name_desc' %}is-active{% endif %}"
+           class="nav-dropdown-item {% if sort == 'name_desc' %}is-active{% endif %}"
            role="menuitem"
            @click="open = false">
             <i class="ph-bold ph-text-aa" aria-hidden="true"></i>

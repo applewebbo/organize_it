@@ -1,7 +1,7 @@
 {% load i18n trip_tags %}
 <div {% if has_results %}x-data="{ kind: 'all' }"{% endif %}>
     {% if has_results %}
-        <section class="p2-surface mb-4 p-4 sm:p-5">
+        <section class="surface-panel mb-4 p-4 sm:p-5">
             <div class="flex flex-wrap gap-1.5">
                 <button type="button"
                         @click="kind = 'all'"
@@ -38,11 +38,11 @@
     {% endif %}
 
     {% if has_results %}
-        <section class="p2-surface overflow-hidden">
+        <section class="surface-panel overflow-hidden">
             {% for event in event_matches %}
                 <div x-show="kind === 'all' || kind === '{% if event.category == 3 %}meal{% else %}experience{% endif %}'"
-                     class="p2-search-row">
-                    <span class="p2-token p2-token-sm {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                     class="search-row">
+                    <span class="token token-sm {% if event.category == 3 %}token-meal{% else %}token-exp{% endif %}">
                         <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
@@ -98,8 +98,8 @@
 
             {% for stay in stay_matches %}
                 <div x-show="kind === 'all' || kind === 'stay'"
-                     class="p2-search-row">
-                    <span class="p2-token p2-token-sm p2-token-stay">
+                     class="search-row">
+                    <span class="token token-sm token-stay">
                         <i class="ph-bold ph-bed" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
@@ -151,8 +151,8 @@
 
             {% for trip in trip_matches %}
                 <div x-show="kind === 'all' || kind === 'trip'"
-                     class="p2-search-row">
-                    <span class="p2-token p2-token-sm p2-token-stay">
+                     class="search-row">
+                    <span class="token token-sm token-stay">
                         <i class="ph-bold ph-compass" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
@@ -185,17 +185,17 @@
             {% endfor %}
         </section>
     {% elif query_too_short %}
-        <section class="p2-surface text-base-content/55 flex flex-col items-center gap-2 py-10 text-center">
+        <section class="surface-panel text-base-content/55 flex flex-col items-center gap-2 py-10 text-center">
             <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
             <p class="text-sm">{% blocktranslate with count=min_query_length %}Type at least {{ count }} characters to search.{% endblocktranslate %}</p>
         </section>
     {% elif query %}
-        <section class="p2-surface text-base-content/55 flex flex-col items-center gap-2 py-10 text-center">
+        <section class="surface-panel text-base-content/55 flex flex-col items-center gap-2 py-10 text-center">
             <i class="ph-bold ph-magnifying-glass i-lg" aria-hidden="true"></i>
             <p class="text-sm">{% translate "No results found." %}</p>
         </section>
     {% else %}
-        <section class="p2-surface p-5" id="gs-examples">
+        <section class="surface-panel p-5" id="gs-examples">
             <p class="text-base-content/60 text-xs font-semibold tracking-wide uppercase">
                 {% translate "Examples of what you can find" %}
             </p>
@@ -207,7 +207,7 @@
                     </div>
                     <div class="flex flex-col gap-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="p2-token p2-token-sm p2-token-stay">
+                            <span class="token token-sm token-stay">
                                 <i class="ph-bold ph-suitcase-simple" aria-hidden="true"></i>
                             </span>
                             <div class="min-w-0 flex-1">
@@ -216,7 +216,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <span class="p2-token p2-token-sm p2-token-stay">
+                            <span class="token token-sm token-stay">
                                 <i class="ph-bold ph-bed" aria-hidden="true"></i>
                             </span>
                             <div class="min-w-0 flex-1">
@@ -233,7 +233,7 @@
                     </div>
                     <div class="flex flex-col gap-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="p2-token p2-token-sm p2-token-exp">
+                            <span class="token token-sm token-exp">
                                 <i class="ph-bold ph-images" aria-hidden="true"></i>
                             </span>
                             <div class="min-w-0 flex-1">
@@ -242,7 +242,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <span class="p2-token p2-token-sm p2-token-meal">
+                            <span class="token token-sm token-meal">
                                 <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
                             </span>
                             <div class="min-w-0 flex-1">

@@ -1,5 +1,5 @@
 {% load i18n trip_tags %}
-<div class="p2-modal-head">
+<div class="modal-head">
     <div class="flex min-w-0 items-center gap-2">
         <h3 id="event-title" class="truncate">{{ event.name }}</h3>
         {% if event.category == 3 and event.type != 0 %}
@@ -20,7 +20,7 @@
             <span class="hidden sm:inline">{{ event.trip.title|truncatechars:24 }}</span>
         </a>
         <button type="button"
-                class="p2-icon-circle h-8 w-8"
+                class="icon-circle h-8 w-8"
                 x-on:click="openModal = false">
             <i class="ph-bold ph-x i-sm" aria-hidden="true"></i>
             <span class="sr-only">Close modal</span>

@@ -11,7 +11,7 @@
 {% block content %}
     <div class="flex flex-col gap-4">
         {# ── Mini-header ── #}
-        <section class="p2-surface flex items-center justify-between gap-4 px-5 py-3.5">
+        <section class="surface-panel flex items-center justify-between gap-4 px-5 py-3.5">
             <h1 class="truncate font-lora text-xl font-semibold tracking-tight sm:text-2xl">{{ trip.title }}</h1>
             <a href="{% url 'trips:trip-detail' trip.pk %}"
                class="btn btn-xs btn-outline shrink-0 gap-1.5"
@@ -22,7 +22,7 @@
         </section>
 
         {# ── Map + sidebar workbench ── #}
-        <section class="p2-surface p2-map-bento">
+        <section class="surface-panel map-bento">
             <aside class="border-base-300 flex flex-col overflow-hidden border-b lg:border-r lg:border-b-0"
                    x-data="{ tab: 'search' }">
                 <div class="border-base-300 border-b p-3.5">
@@ -89,13 +89,13 @@
         </section>
 
         {# ── Events below map ── #}
-        <section class="p2-surface p-5">
+        <section class="surface-panel p-5">
             <div class="mb-3.5 flex items-center gap-2">
                 <h2 class="font-lora text-xl font-semibold">{% translate 'Trip events' %}</h2>
                 <span id="save-spinner"
                       class="loading loading-spinner loading-xs htmx-indicator"></span>
             </div>
-            <div id="events-panel" class="p2-map-events-cols">{% include "trips/partials/map-events-panel.html" %}</div>
+            <div id="events-panel" class="map-events-cols">{% include "trips/partials/map-events-panel.html" %}</div>
         </section>
     </div>
 {% endblock content %}

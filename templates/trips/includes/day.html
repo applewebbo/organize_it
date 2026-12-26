@@ -1,6 +1,6 @@
 {% load i18n trip_tags %}
 <article id="day-{{ day.pk }}"
-         class="p2-day-card"
+         class="day-card"
          data-day-block="{{ day.number }}"
          hx-get="{% url 'trips:day-detail' day.pk %}"
          hx-trigger="dayModified{{ day.pk }} from:body"
@@ -13,7 +13,7 @@
         <div class="flex flex-wrap items-center gap-1.5">
             {% show_day_weather day show_weather as render_day_weather %}
             {% if day.trip.is_multi_destination or render_day_weather %}
-                <span class="p2-stat-pill num">
+                <span class="stat-pill num">
                     {% if day.trip.is_multi_destination %}
                         {% with dest=day.destination|default:day.trip.destination %}{{ dest }}{% endwith %}
                     {% endif %}
@@ -45,12 +45,12 @@
                             hx-target="#dialog"
                             hx-swap="innerHTML"
                             @click="$dispatch('open-modal'); document.activeElement.blur()"
-                            class="p2-stat-pill hover:bg-base-300/70 hidden cursor-pointer transition-colors sm:inline-flex">
+                            class="stat-pill hover:bg-base-300/70 hidden cursor-pointer transition-colors sm:inline-flex">
                         <i class="ph-bold ph-bed i-xs shrink-0" aria-hidden="true"></i>
                         <span class="max-w-44 truncate">{{ day.stay.name }}</span>
                     </button>
                 {% else %}
-                    <span data-list-kind="stay" class="p2-stat-pill hidden sm:inline-flex">
+                    <span data-list-kind="stay" class="stat-pill hidden sm:inline-flex">
                         <i class="ph-bold ph-bed i-xs shrink-0" aria-hidden="true"></i>
                         <span class="max-w-44 truncate">{{ day.stay.name }}</span>
                     </span>

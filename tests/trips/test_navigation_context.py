@@ -130,11 +130,11 @@ def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
     html = response.content.decode()
 
     assert "<span>Trips</span>" in html
-    assert 'class="p2-dock-link' in html
+    assert 'class="dock-link' in html
     assert reverse("admin:index") not in html
     assert 'class="m-bottomnav flex md:hidden"' in html
     assert 'class="is-disabled" aria-disabled="true"' in html
-    assert 'class="p2-footer"' in html
+    assert 'class="site-footer"' in html
 
     # With an IN_PROGRESS trip and staff user, Stops links to trip-detail and Admin appears
     user.is_staff = True

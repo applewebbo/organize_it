@@ -817,7 +817,7 @@ class TestTripEventsMapFragment(TestCase):
             self.reverse("suggestions:plan-day-modal", pk=trip.pk, day_id=day.pk)
             in detail_html
         )
-        assert "p2-map-events-cols" in map_html
+        assert "map-events-cols" in map_html
         assert f'data-map-item-id="event-{exp.pk}"' in map_html
 
 

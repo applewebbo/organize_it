@@ -9,21 +9,21 @@
         </div>
         {% include 'trips/includes/map-offline-placeholder.html' %}
         <div class="border-base-300 mt-4 border-t pt-4" data-embed-map-list>
-            <div class="p2-map-events-cols">
+            <div class="map-events-cols">
                 {% if map.stays %}
                     <div data-embed-map-group="stays">
-                        <div class="p2-map-day-heading">{% translate 'Stays' %}</div>
+                        <div class="map-day-heading">{% translate 'Stays' %}</div>
                         {% for stay in map.stays %}
                             <div data-map-item-id="{{ stay.id }}"
                                  data-map-item-kind="stay"
                                  role="button"
                                  tabindex="0"
-                                 class="embed-map-item p2-map-stop">
-                                <span class="p2-token p2-token-sm p2-token-stay">
+                                 class="embed-map-item map-stop">
+                                <span class="token token-sm token-stay">
                                     <i class="ph-bold ph-bed" aria-hidden="true"></i>
                                 </span>
-                                <span class="p2-map-stop-title">{{ stay.name }}</span>
-                                <span class="p2-map-stop-date num">{{ stay.check_in|default:"" }}</span>
+                                <span class="map-stop-title">{{ stay.name }}</span>
+                                <span class="map-stop-date num">{{ stay.check_in|default:"" }}</span>
                             </div>
                         {% endfor %}
                     </div>
@@ -31,7 +31,7 @@
                 {% for day in map.days %}
                     {% if day.events %}
                         <div data-embed-map-group="day-{{ day.number }}">
-                            <div class="p2-map-day-heading" data-day-color="{{ day.color }}">
+                            <div class="map-day-heading" data-day-color="{{ day.color }}">
                                 {% if day.date_display %}{{ day.date_display }} ·{% endif %}
                                 {% translate 'Day' %} {{ day.number }}
                             </div>
@@ -40,18 +40,18 @@
                                      data-map-item-kind="{{ ev.kind }}"
                                      role="button"
                                      tabindex="0"
-                                     class="embed-map-item p2-map-stop">
+                                     class="embed-map-item map-stop">
                                     {% if ev.kind == 'meal' %}
-                                        <span class="p2-token p2-token-sm p2-token-meal">
+                                        <span class="token token-sm token-meal">
                                             <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
                                         </span>
                                     {% else %}
-                                        <span class="p2-token p2-token-sm p2-token-exp">
+                                        <span class="token token-sm token-exp">
                                             <i class="ph-bold ph-bank" aria-hidden="true"></i>
                                         </span>
                                     {% endif %}
-                                    <span class="p2-map-stop-title">{{ ev.name }}</span>
-                                    <span class="p2-map-stop-date num">{{ ev.duration|default:"" }}</span>
+                                    <span class="map-stop-title">{{ ev.name }}</span>
+                                    <span class="map-stop-date num">{{ ev.duration|default:"" }}</span>
                                 </div>
                             {% endfor %}
                         </div>
@@ -59,24 +59,24 @@
                 {% endfor %}
                 {% if map.unassigned %}
                     <div data-embed-map-group="unassigned">
-                        <div class="p2-map-day-heading">{% translate 'Unassigned' %}</div>
+                        <div class="map-day-heading">{% translate 'Unassigned' %}</div>
                         {% for ev in map.unassigned %}
                             <div data-map-item-id="{{ ev.id }}"
                                  data-map-item-kind="{{ ev.kind }}"
                                  role="button"
                                  tabindex="0"
-                                 class="embed-map-item p2-map-stop">
+                                 class="embed-map-item map-stop">
                                 {% if ev.kind == 'meal' %}
-                                    <span class="p2-token p2-token-sm p2-token-meal">
+                                    <span class="token token-sm token-meal">
                                         <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
                                     </span>
                                 {% else %}
-                                    <span class="p2-token p2-token-sm p2-token-exp">
+                                    <span class="token token-sm token-exp">
                                         <i class="ph-bold ph-bank" aria-hidden="true"></i>
                                     </span>
                                 {% endif %}
-                                <span class="p2-map-stop-title">{{ ev.name }}</span>
-                                <span class="p2-map-stop-date num">{{ ev.duration|default:"" }}</span>
+                                <span class="map-stop-title">{{ ev.name }}</span>
+                                <span class="map-stop-date num">{{ ev.duration|default:"" }}</span>
                             </div>
                         {% endfor %}
                     </div>

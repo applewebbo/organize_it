@@ -1,15 +1,15 @@
 {% load i18n %}
-<ol class="p2-stepper">
-    <li class="p2-step {% if step == 1 %}is-active{% elif step > 1 %}is-done{% endif %}">
-        <span class="p2-step-num">1</span>
+<ol class="wizard-stepper">
+    <li class="wizard-step {% if step == 1 %}is-active{% elif step > 1 %}is-done{% endif %}">
+        <span class="wizard-step-num">1</span>
         <span>{% translate "Basics" %}</span>
     </li>
-    <li class="p2-step {% if step == 2 %}is-active{% elif step > 2 %}is-done{% endif %}">
-        <span class="p2-step-num">2</span>
+    <li class="wizard-step {% if step == 2 %}is-active{% elif step > 2 %}is-done{% endif %}">
+        <span class="wizard-step-num">2</span>
         <span>{% translate "AI planning" %}</span>
     </li>
-    <li class="p2-step {% if step == 3 %}is-active{% elif step > 3 %}is-done{% endif %}">
-        <span class="p2-step-num">3</span>
+    <li class="wizard-step {% if step == 3 %}is-active{% elif step > 3 %}is-done{% endif %}">
+        <span class="wizard-step-num">3</span>
         <span>{% translate "Stays" %}</span>
     </li>
 </ol>

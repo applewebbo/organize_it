@@ -1,7 +1,7 @@
 {% load i18n %}
 <div id="wizard-content">
     {% include "trips/wizard/steps-indicator.html" with step=3 %}
-    <section class="p2-surface p-5 sm:p-6">
+    <section class="surface-panel p-5 sm:p-6">
         <h2 class="font-lora text-xl font-semibold">{% translate "Where will you stay?" %}</h2>
         <p class="text-base-content/65 mt-1 text-sm">
             {% translate "Optionally search accommodation for each stage. You can skip this and add stays later." %}
@@ -11,7 +11,7 @@
                 {% for stage in stages %}
                     <li class="border-base-300 bg-base-100 flex items-center justify-between gap-3 rounded-xl border p-3.5">
                         <div class="flex min-w-0 items-center gap-3">
-                            <span class="p2-token p2-token-sm p2-token-stay shrink-0">
+                            <span class="token token-sm token-stay shrink-0">
                                 <i class="ph-bold ph-bed" aria-hidden="true"></i>
                             </span>
                             <div class="min-w-0">

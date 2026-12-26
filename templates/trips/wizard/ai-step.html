@@ -1,7 +1,7 @@
 {% load i18n %}
 <div id="wizard-content">
     {% include "trips/wizard/steps-indicator.html" with step=2 %}
-    <section class="p2-surface p-5 sm:p-6">
+    <section class="surface-panel p-5 sm:p-6">
         <h2 class="font-lora text-xl font-semibold">{% translate "Draft your itinerary with AI" %}</h2>
         <p class="text-base-content/65 mt-1 text-sm">
             {% blocktranslate with title=trip.title %}Let AI draft a day-by-day plan for <strong>{{ title }}</strong>. You choose which days to keep.{% endblocktranslate %}
@@ -18,7 +18,7 @@
                        maxlength="500"
                        placeholder="{% translate 'Notes for the AI (optional)…' %}"
                        autocomplete="off"
-                       class="p2-input" />
+                       class="field-input" />
                 <button type="submit" class="btn btn-sm btn-outline w-full gap-1.5">
                     <i class="ph-bold ph-magic-wand i-sm htmx-hide-on-request"
                        aria-hidden="true"></i>

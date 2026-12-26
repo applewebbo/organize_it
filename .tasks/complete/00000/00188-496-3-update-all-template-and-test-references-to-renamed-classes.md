@@ -1,0 +1,1 @@
+../../all/00000/00188-496-3-update-all-template-and-test-references-to-renamed-classes.md

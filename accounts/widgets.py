@@ -9,7 +9,7 @@ class AvatarRadioSelect(forms.RadioSelect):
 
     def render(self, name, value, attrs=None, renderer=None):
         attrs = self.build_attrs(attrs or {}, {"name": name})
-        output = ['<div class="p2-avatar-grid">']
+        output = ['<div class="avatar-grid">']
 
         for i, (option_value, option_label) in enumerate(self.choices):
             if option_value:  # Skip empty choice
@@ -22,7 +22,7 @@ class AvatarRadioSelect(forms.RadioSelect):
 
                 output.append(
                     format_html(
-                        '<label for="{}" class="p2-avatar-choice" title="{}">'
+                        '<label for="{}" class="avatar-choice" title="{}">'
                         '<input type="radio" name="{}" value="{}" id="{}" {}>'
                         '<img src="{}" alt="{}">'
                         "</label>",

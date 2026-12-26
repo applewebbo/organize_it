@@ -2,7 +2,7 @@
 {% if days_with_events or unassigned_events %}
     {% for day_data in days_with_events %}
         <div>
-            <div class="p2-map-day-heading">
+            <div class="map-day-heading">
                 {% translate 'Day' %} {{ forloop.counter }}{% if day_data.day.date %} · {{ day_data.day.date|date:"d/m" }}{% endif %}
             </div>
             <ul class="space-y-0.5">
@@ -13,17 +13,17 @@
                         data-address="{{ day_data.stay.address }}"
                         data-lat="{{ day_data.stay.latitude|unlocalize }}"
                         data-lng="{{ day_data.stay.longitude|unlocalize }}"
-                        class="map-sidebar-item p2-map-stop {% if not day_data.stay.latitude %}opacity-50{% endif %}">
-                        <span class="p2-token p2-token-sm p2-token-stay">
+                        class="map-sidebar-item map-stop {% if not day_data.stay.latitude %}opacity-50{% endif %}">
+                        <span class="token token-sm token-stay">
                             <i class="ph-bold ph-bed" aria-hidden="true"></i>
                         </span>
-                        <span class="p2-map-stop-title">
+                        <span class="map-stop-title">
                             {{ day_data.stay.name }}
                             {% if day_data.stay.address %}
                                 <span class="text-base-content/60 block truncate text-[11.5px] font-normal">{{ day_data.stay.address }}</span>
                             {% endif %}
                         </span>
-                        <span class="p2-map-stop-date num">{% translate 'Stay' %}</span>
+                        <span class="map-stop-date num">{% translate 'Stay' %}</span>
                     </li>
                 {% endif %}
                 {% for event in day_data.events %}
@@ -33,17 +33,17 @@
                         data-address="{{ event.address }}"
                         data-lat="{{ event.latitude|unlocalize }}"
                         data-lng="{{ event.longitude|unlocalize }}"
-                        class="map-sidebar-item p2-map-stop {% if not event.latitude %}opacity-50{% endif %}">
-                        <span class="p2-token p2-token-sm {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                        class="map-sidebar-item map-stop {% if not event.latitude %}opacity-50{% endif %}">
+                        <span class="token token-sm {% if event.category == 3 %}token-meal{% else %}token-exp{% endif %}">
                             <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
                         </span>
-                        <span class="p2-map-stop-title">
+                        <span class="map-stop-title">
                             {{ event.name }}
                             {% if event.address %}
                                 <span class="text-base-content/60 block truncate text-[11.5px] font-normal">{{ event.address }}</span>
                             {% endif %}
                         </span>
-                        <span class="p2-map-stop-date num">
+                        <span class="map-stop-date num">
                             {% if event.estimated_duration %}{{ event.estimated_duration|duration_display }}{% endif %}
                         </span>
                     </li>
@@ -53,7 +53,7 @@
     {% endfor %}
     {% if unassigned_events %}
         <div>
-            <div class="p2-map-day-heading text-accent">{% translate 'Unassigned' %}</div>
+            <div class="map-day-heading text-accent">{% translate 'Unassigned' %}</div>
             <ul class="space-y-0.5">
                 {% for event in unassigned_events %}
                     <li data-role="trip-event"
@@ -62,17 +62,17 @@
                         data-address="{{ event.address }}"
                         data-lat="{{ event.latitude|unlocalize }}"
                         data-lng="{{ event.longitude|unlocalize }}"
-                        class="map-sidebar-item p2-map-stop {% if not event.latitude %}opacity-50{% endif %}">
-                        <span class="p2-token p2-token-sm {% if event.category == 3 %}p2-token-meal{% else %}p2-token-exp{% endif %}">
+                        class="map-sidebar-item map-stop {% if not event.latitude %}opacity-50{% endif %}">
+                        <span class="token token-sm {% if event.category == 3 %}token-meal{% else %}token-exp{% endif %}">
                             <i class="ph-bold ph-{{ event|event_icon }}" aria-hidden="true"></i>
                         </span>
-                        <span class="p2-map-stop-title">
+                        <span class="map-stop-title">
                             {{ event.name }}
                             {% if event.address %}
                                 <span class="text-base-content/60 block truncate text-[11.5px] font-normal">{{ event.address }}</span>
                             {% endif %}
                         </span>
-                        <span class="p2-map-stop-date num">
+                        <span class="map-stop-date num">
                             {% if event.estimated_duration %}{{ event.estimated_duration|duration_display }}{% endif %}
                         </span>
                     </li>

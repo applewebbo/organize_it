@@ -33,36 +33,36 @@
             {% include 'includes/navbar.html' %}
             <!-- Desktop Capsule Dock (md+) -->
             {% with url_name=request.resolver_match.url_name %}
-                <header class="p2-dock-wrap hidden md:flex">
-                    <a href="{% url 'trips:home' %}" class="p2-brand-pill">
+                <header class="dock-wrap hidden md:flex">
+                    <a href="{% url 'trips:home' %}" class="brand-pill">
                         <img src="{% static 'img/logo.png' %}" alt="Organize It" />
                         <strong>Organize It</strong>
                     </a>
                     {% if user.is_authenticated %}
-                        <nav class="p2-pill-dock" aria-label="{% translate 'Main navigation' %}">
+                        <nav class="pill-dock" aria-label="{% translate 'Main navigation' %}">
                             <a href="{% url 'trips:home' %}"
-                               class="p2-dock-link {% if url_name == 'home' %}is-active{% endif %}">
+                               class="dock-link {% if url_name == 'home' %}is-active{% endif %}">
                                 <i class="ph-bold ph-house" aria-hidden="true"></i>
                                 <span>{% translate 'Home' %}</span>
                             </a>
                             <a href="{% url 'trips:trip-list' %}"
-                               class="p2-dock-link {% if url_name == 'trip-list' %}is-active{% endif %}">
+                               class="dock-link {% if url_name == 'trip-list' %}is-active{% endif %}">
                                 <i class="ph-bold ph-suitcase-rolling" aria-hidden="true"></i>
                                 <span>{% translate 'Trips' %}</span>
                             </a>
                             <a href="{% url 'trips:global-search' %}"
-                               class="p2-dock-link {% if url_name == 'global-search' %}is-active{% endif %}">
+                               class="dock-link {% if url_name == 'global-search' %}is-active{% endif %}">
                                 <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
                                 <span>{% translate 'Search' %}</span>
                             </a>
                             <a href="{% url 'accounts:profile' %}"
-                               class="p2-dock-link {% if url_name == 'profile' or url_name == 'settings' %}is-active{% endif %}">
+                               class="dock-link {% if url_name == 'profile' or url_name == 'settings' %}is-active{% endif %}">
                                 <i class="ph-bold ph-gear" aria-hidden="true"></i>
                                 <span>{% translate 'Settings' %}</span>
                             </a>
                         </nav>
                     {% endif %}
-                    <div class="p2-dock-actions">
+                    <div class="dock-actions">
                         {% block nav_actions %}
                         {% endblock nav_actions %}
                         {% if user.is_authenticated %}
@@ -78,7 +78,7 @@
                 </header>
             {% endwith %}
             <!-- Main Page Content -->
-            <main class="p2-stage">
+            <main class="app-stage">
                 {% block content %}
                 {% endblock content %}
             </main>

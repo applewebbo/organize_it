@@ -716,9 +716,9 @@ class TestTripDetailView(TestCase):
         assert response.context["experiences_count"] == 1
         assert response.context["meals_count"] == 1
         html = response.content.decode()
-        assert "p2-detail-actions" in html
-        assert "p2-route-strip" in html
-        assert "p2-detail-aside" in html
+        assert "detail-actions" in html
+        assert "route-strip" in html
+        assert "detail-aside" in html
         assert "https://example.com" in html
 
     def test_get_trip_detail_renders_itinerary_toolbar_filters_and_event_dropdown(self):
@@ -734,14 +734,14 @@ class TestTripDetailView(TestCase):
 
         self.response_200(response)
         html = response.content.decode()
-        assert "p2-detail-toolbar" in html
-        assert "p2-detail-filters" in html
-        assert "p2-day-pills" in html
-        assert "p2-kind-pills" in html
+        assert "detail-toolbar" in html
+        assert "detail-filters" in html
+        assert "day-pills" in html
+        assert "kind-pills" in html
         assert 'data-day-filter="unassigned"' in html
-        assert "p2-day-card" in html
-        assert "p2-spine" in html
-        assert "p2-node-row" in html
+        assert "day-card" in html
+        assert "itinerary-spine" in html
+        assert "node-row" in html
         assert self.reverse("trips:event-unpair", pk=exp.pk) in html
         assert self.reverse("trips:event-notes", event_id=exp.pk) in html
         assert self.reverse("trips:enrich-event", event_id=exp.pk) in html
