@@ -1,6 +1,8 @@
 from datetime import date
 from typing import Protocol, runtime_checkable
 
+import httpx
+
 from suggestions.schemas import (
     DayItinerary,
     Suggestion,
@@ -18,17 +20,25 @@ class AISuggestionError(Exception):
     regardless of the underlying provider. ``kind`` classifies the failure so
     the UI can show an appropriate message: a configuration problem (missing or
     invalid key), a provider quota/rate limit, the app's own daily generation
-    cap, or a generic error.
+    cap, a temporary upstream provider outage, or a generic error.
     """
 
     CONFIG = "config"
     QUOTA = "quota"
     RATE_LIMIT = "rate_limit"
+    PROVIDER_UNAVAILABLE = "provider_unavailable"
     GENERIC = "generic"
 
     def __init__(self, message: str, kind: str = GENERIC):
         super().__init__(message)
         self.kind = kind
+
+
+def is_upstream_unavailable(exc: Exception, status_code: object = None) -> bool:
+    """Return True when exc or status_code indicates a transient upstream outage."""
+    if isinstance(exc, (httpx.RequestError, TimeoutError, ConnectionError)):
+        return True
+    return isinstance(status_code, int) and 500 <= status_code < 600
 
 
 @runtime_checkable

@@ -125,6 +125,21 @@ class TestWizardAIGenerate(TestCase):
         assert "/accounts/profile/" in response.content.decode()
 
     @patch("trips.views.wizard.generate_trip_itinerary")
+    def test_provider_unavailable_error_message(self, mock_generate):
+        user = self.make_user("owner@example.com")
+        AICredentialsFactory(user=user)
+        trip = _draft(user)
+        mock_generate.side_effect = AISuggestionError(
+            "503", kind=AISuggestionError.PROVIDER_UNAVAILABLE
+        )
+        with self.login(user):
+            response = self.post("trips:wizard-ai-generate", pk=trip.pk)
+        self.response_200(response)
+        content = response.content.decode()
+        assert "temporarily unavailable" in content
+        assert "/accounts/profile/" not in content
+
+    @patch("trips.views.wizard.generate_trip_itinerary")
     def test_no_days_renders_empty_state(self, mock_generate):
         user = self.make_user("owner@example.com")
         AICredentialsFactory(user=user)

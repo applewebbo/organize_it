@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:33+0100\n"
+"POT-Creation-Date: 2026-12-28 10:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Users"
 msgstr ""
 
-#: accounts/forms.py:19 accounts/models.py:185
+#: accounts/forms.py:19 accounts/models.py:194
 msgid "Message"
 msgstr ""
 
@@ -89,57 +89,61 @@ msgstr ""
 msgid "Body"
 msgstr ""
 
-#: accounts/forms.py:80 accounts/models.py:71
-msgid "First name"
-msgstr ""
-
-#: accounts/forms.py:81 accounts/models.py:77
-msgid "Last name"
-msgstr ""
-
-#: accounts/forms.py:82 accounts/models.py:107
-msgid "Home address"
-msgstr ""
-
-#: accounts/forms.py:83 accounts/models.py:83
+#: accounts/forms.py:63 accounts/forms.py:89 accounts/models.py:85
 msgid "Avatar"
 msgstr ""
 
-#: accounts/forms.py:84 accounts/models.py:92
+#: accounts/forms.py:86 accounts/models.py:73
+msgid "First name"
+msgstr ""
+
+#: accounts/forms.py:87 accounts/models.py:79
+msgid "Last name"
+msgstr ""
+
+#: accounts/forms.py:88 accounts/models.py:108
+msgid "Home address"
+msgstr ""
+
+#: accounts/forms.py:90 accounts/models.py:93
 msgid "Preferred currency"
 msgstr ""
 
-#: accounts/forms.py:85
+#: accounts/forms.py:91
 msgid "Email language"
 msgstr ""
 
-#: accounts/forms.py:86
+#: accounts/forms.py:92
 msgid "Default event view"
 msgstr ""
 
-#: accounts/forms.py:87 accounts/models.py:130
+#: accounts/forms.py:93 accounts/models.py:131
 msgid "Use your device's light/dark system setting."
 msgstr ""
 
-#: accounts/forms.py:88 accounts/models.py:133
+#: accounts/forms.py:94 accounts/models.py:134
 msgid "Show transfer info"
 msgstr ""
 
-#: accounts/forms.py:89 accounts/models.py:138
+#: accounts/forms.py:95 accounts/models.py:139
 msgid "Show weather forecast"
 msgstr "Show weather forecast"
 
-#: accounts/forms.py:90 accounts/models.py:143
+#: accounts/forms.py:96 accounts/models.py:144
 msgid "Daily digest email"
 msgstr ""
 
-#: accounts/forms.py:91
+#: accounts/forms.py:97
 msgid "Favourite trip"
 msgstr ""
 
-#: accounts/forms.py:103 templates/account/profile.html:78
+#: accounts/forms.py:109 templates/account/profile.html:78
 #: trips/forms/transfer.py:475 trips/forms/transfer.py:487
 msgid "Full address (street, city, country)"
+msgstr ""
+
+#: accounts/forms.py:140
+msgid "- Select an option -"
 msgstr ""
 
 #: accounts/managers.py:16
@@ -154,83 +158,81 @@ msgstr ""
 msgid "Superuser must have is_superuser=True."
 msgstr ""
 
-#: accounts/models.py:20
+#: accounts/models.py:22
 msgid "email address"
 msgstr ""
 
-#: accounts/models.py:52 core/settings.py:487
+#: accounts/models.py:54 core/settings.py:487
 msgid "Italian"
 msgstr ""
 
-#: accounts/models.py:53 core/settings.py:488
+#: accounts/models.py:55 core/settings.py:488
 msgid "English"
 msgstr ""
 
-#: accounts/models.py:57 templates/trips/includes/events-section.html:36
+#: accounts/models.py:59 templates/trips/includes/events-section.html:36
 msgid "List"
 msgstr ""
 
-#: accounts/models.py:58 templates/trips/includes/events-section.html:47
-#: templates/trips/trip-list.html:216 templates/trips/trip-list.html:345
-#: templates/trips/trip-list.html:346 templates/trips/trip-map.html:4
+#: accounts/models.py:60 templates/trips/includes/events-section.html:47
 msgid "Map"
 msgstr ""
 
-#: accounts/models.py:99
+#: accounts/models.py:100
 msgid "Default map view"
 msgstr ""
 
-#: accounts/models.py:112
+#: accounts/models.py:113
 msgid ""
 "Used to pre-fill the origin/destination field in car transfers. It is not "
 "shared or used for any other purpose."
 msgstr ""
 
-#: accounts/models.py:120
+#: accounts/models.py:121
 msgid "Language"
 msgstr ""
 
-#: accounts/models.py:128
+#: accounts/models.py:129
 msgid "Use system theme"
 msgstr ""
 
-#: accounts/models.py:135
+#: accounts/models.py:136
 msgid "Show duration and distance info between trip stages."
 msgstr ""
 
-#: accounts/models.py:140
+#: accounts/models.py:141
 msgid "When disabled, weather data is not fetched from the API."
 msgstr ""
 
-#: accounts/models.py:145
+#: accounts/models.py:146
 msgid "Receive a daily summary email of your trip plan during the trip."
 msgstr ""
 
-#: accounts/models.py:148 templates/suggestions/settings.html:20
+#: accounts/models.py:149 templates/suggestions/settings.html:19
 msgid "Enable AI suggestions"
 msgstr ""
 
-#: accounts/models.py:151
+#: accounts/models.py:152
 msgid ""
 "When enabled, the AI suggestions settings and the in-app AI suggestions "
 "features become available."
 msgstr ""
 
-#: accounts/models.py:186
+#: accounts/models.py:195
 msgid "Read"
 msgstr ""
 
-#: accounts/models.py:187
+#: accounts/models.py:196
 #, fuzzy
 #| msgid "Create stage"
 msgid "Created at"
 msgstr "Create stage"
 
-#: accounts/models.py:198
+#: accounts/models.py:207
 msgid "Notification"
 msgstr ""
 
-#: accounts/models.py:199
+#: accounts/models.py:208
 msgid "Notifications"
 msgstr ""
 
@@ -258,36 +260,36 @@ msgstr ""
 
 #: core/settings.py:181 core/settings.py:186
 #: templates/admin/stats_dashboard.html:56 templates/base.html:51
-#: templates/cotton/quick_guide.html:18 templates/includes/footer.html:34
+#: templates/cotton/quick_guide.html:16 templates/includes/footer.html:34
 #: templates/includes/navbar.html:51
 #: templates/trips/global-search-results.html:16
 msgid "Trips"
 msgstr ""
 
-#: core/settings.py:191 templates/cotton/quick_guide.html:32
+#: core/settings.py:191 templates/cotton/quick_guide.html:28
 #: templates/trips/trip-pdf.html:221
 msgid "Days"
 msgstr ""
 
-#: core/settings.py:196 templates/cotton/quick_guide.html:60
+#: core/settings.py:196 templates/cotton/quick_guide.html:52
 #: templates/includes/auth-index.html:95
 #: templates/suggestions/ai-kind-filter.html:11
 #: templates/trips/global-search-results.html:22
-#: templates/trips/includes/events-section.html:160
+#: templates/trips/includes/events-section.html:106
 #: templates/trips/trip-list.html:131 templates/trips/trip-list.html:192
 msgid "Experiences"
 msgstr ""
 
-#: core/settings.py:201 templates/cotton/quick_guide.html:74
+#: core/settings.py:201 templates/cotton/quick_guide.html:64
 #: templates/includes/auth-index.html:104
 #: templates/suggestions/ai-kind-filter.html:20
 #: templates/trips/global-search-results.html:28
-#: templates/trips/includes/events-section.html:167
+#: templates/trips/includes/events-section.html:113
 #: templates/trips/trip-list.html:131 templates/trips/trip-list.html:196
 msgid "Meals"
 msgstr ""
 
-#: core/settings.py:206 templates/cotton/quick_guide.html:46
+#: core/settings.py:206 templates/cotton/quick_guide.html:40
 #: templates/includes/auth-index.html:117
 #: templates/suggestions/ai-kind-filter.html:29
 #: templates/trips/global-search-results.html:34
@@ -563,6 +565,10 @@ msgstr ""
 msgid "Day plan stops"
 msgstr ""
 
+#: suggestions/views.py:139 templates/suggestions/settings.html:28
+msgid "AI settings saved successfully"
+msgstr ""
+
 #: templates/account/email_confirm.html:4
 #: templates/account/email_confirm.html:8
 msgid "Confirm Email Address"
@@ -685,8 +691,8 @@ msgstr ""
 msgid "Personal Settings"
 msgstr ""
 
-#: templates/account/profile.html:16 templates/account/profile.html:202
-#: templates/suggestions/settings.html:133 templates/trips/event-notes.html:30
+#: templates/account/profile.html:16 templates/account/profile.html:204
+#: templates/suggestions/settings.html:146 templates/trips/event-notes.html:30
 #: templates/trips/expense-create.html:29
 #: templates/trips/expense-modify.html:31
 #: templates/trips/experience-create-unpaired.html:35
@@ -887,14 +893,12 @@ msgstr ""
 
 #: templates/cotton/dropdown.html:20 templates/cotton/event.html:3
 #: templates/trips/global-search-results.html:65
-#: templates/trips/includes/events-section.html:86
 #: templates/trips/includes/unpaired-events-card.html:34 trips/models.py:609
 msgid "Experience"
 msgstr ""
 
 #: templates/cotton/dropdown.html:29 templates/cotton/event.html:3
 #: templates/trips/global-search-results.html:65
-#: templates/trips/includes/events-section.html:96
 #: templates/trips/includes/unpaired-events-card.html:43 trips/models.py:610
 msgid "Meal"
 msgstr ""
@@ -929,7 +933,7 @@ msgid "Event actions"
 msgstr "Events"
 
 #: templates/cotton/event.html:65
-#: templates/suggestions/map-suggestions-results.html:74
+#: templates/suggestions/map-suggestions-results.html:78
 #: templates/trips/arrival-transfer-modal.html:17
 #: templates/trips/departure-transfer-modal.html:17
 #: templates/trips/includes/expenses-card.html:72
@@ -937,7 +941,8 @@ msgstr "Events"
 msgid "Details"
 msgstr ""
 
-#: templates/cotton/event.html:74 templates/trips/event-detail.html:93
+#: templates/cotton/event.html:74 templates/suggestions/settings.html:46
+#: templates/trips/event-detail.html:93
 #: templates/trips/includes/_expense-cost-row.html:12
 #: templates/trips/includes/note.html:9
 #: templates/trips/includes/trip-header-card.html:45
@@ -962,7 +967,7 @@ msgid "Move day"
 msgstr ""
 
 #: templates/cotton/event.html:128
-#: templates/suggestions/plan-day-results.html:96
+#: templates/suggestions/plan-day-results.html:100
 #: templates/trips/event-modal.html:26
 msgid "Unpair"
 msgstr ""
@@ -985,52 +990,52 @@ msgstr ""
 msgid "Learn about the key concepts to start organizing your perfect trip."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:21
+#: templates/cotton/quick_guide.html:19
 msgid ""
 "A trip is your main container for organizing a journey. Each trip has a "
 "destination, dates, and can include multiple days of activities."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:35
+#: templates/cotton/quick_guide.html:31
 msgid ""
 "Days are automatically generated based on your trip dates. Each day can "
 "contain multiple events like experiences, meals, and transfers."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:49
+#: templates/cotton/quick_guide.html:43
 msgid ""
 "Stays are your accommodations during the trip. Add hotels, apartments, "
 "hostels, or any place where you'll be staying."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:63
+#: templates/cotton/quick_guide.html:55
 msgid ""
 "Experiences are activities, tours, museums, walks, and any memorable moment "
 "during your trip."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:77
+#: templates/cotton/quick_guide.html:67
 msgid ""
 "Meals help you plan where to eat during your trip. Add restaurants, cafes, "
 "street food spots, or any dining experience."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:89 templates/trips/trip-pdf.html:238
+#: templates/cotton/quick_guide.html:76 templates/trips/trip-pdf.html:238
 #: trips/models.py:426
 msgid "Main Transfers"
 msgstr ""
 
-#: templates/cotton/quick_guide.html:92
+#: templates/cotton/quick_guide.html:79
 msgid ""
 "Main transfers are your arrival and departure journeys. Add flight, train, "
 "or other transport details to reach your destination and return home."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:103
+#: templates/cotton/quick_guide.html:88
 msgid "AI Suggestions"
 msgstr "AI Suggestions"
 
-#: templates/cotton/quick_guide.html:106
+#: templates/cotton/quick_guide.html:91
 #, fuzzy
 #| msgid ""
 #| "Get AI-generated ideas for places to visit, eat, and stay — tailored to "
@@ -1045,11 +1050,11 @@ msgstr ""
 "preferences and grounded on real places. Bring your own provider key (Google "
 "Gemini or Mistral AI)."
 
-#: templates/cotton/quick_guide.html:118
+#: templates/cotton/quick_guide.html:100
 msgid "Day Planning"
 msgstr "Day Planning"
 
-#: templates/cotton/quick_guide.html:121
+#: templates/cotton/quick_guide.html:103
 msgid ""
 "Let the AI plan a whole day for you — an ordered set of stops you can review "
 "and apply. Add to, unpair, or replace the events already on the day."
@@ -1057,11 +1062,11 @@ msgstr ""
 "Let the AI plan a whole day for you — an ordered set of stops you can review "
 "and apply. Add to, unpair, or replace the events already on the day."
 
-#: templates/cotton/quick_guide.html:132
+#: templates/cotton/quick_guide.html:112
 msgid "Shared Expenses"
 msgstr "Shared Expenses"
 
-#: templates/cotton/quick_guide.html:135
+#: templates/cotton/quick_guide.html:115
 msgid ""
 "Track who paid for what and split shared costs among participants. See who "
 "owes whom with simplified settlements, with support for families and "
@@ -1071,85 +1076,85 @@ msgstr ""
 "owes whom with simplified settlements, with support for families and "
 "children."
 
-#: templates/cotton/quick_guide.html:146
+#: templates/cotton/quick_guide.html:124
 msgid "Collaboration"
 msgstr "Collaboration"
 
-#: templates/cotton/quick_guide.html:149
+#: templates/cotton/quick_guide.html:127
 msgid ""
 "Invite friends or family to co-edit your trip. Each collaborator gets a "
 "unique color badge on their contributions so you can see who added what."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:161
+#: templates/cotton/quick_guide.html:136
 #: templates/includes/anonymous-index.html:32
 msgid "Sharing"
 msgstr ""
 
-#: templates/cotton/quick_guide.html:164
+#: templates/cotton/quick_guide.html:139
 msgid ""
 "Share a read-only view of your trip with anyone via a secure magic link — no "
 "account required to view."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:175 templates/trips/checklist.html:4
+#: templates/cotton/quick_guide.html:148 templates/trips/checklist.html:4
 #: templates/trips/includes/checklist-card.html:7
 msgid "Checklist"
 msgstr ""
 
-#: templates/cotton/quick_guide.html:178
+#: templates/cotton/quick_guide.html:151
 msgid ""
 "Keep a pre-departure to-do list for each trip and get an optional email "
 "reminder days before leaving."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:189
+#: templates/cotton/quick_guide.html:160
 #: templates/trips/includes/attachments-card.html:7
 msgid "Documents"
 msgstr ""
 
-#: templates/cotton/quick_guide.html:192
+#: templates/cotton/quick_guide.html:163
 msgid ""
 "Attach PDFs and images — tickets, vouchers, reservations — to your trip, "
 "stays, transfers and events."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:203
+#: templates/cotton/quick_guide.html:172
 msgid "PDF Export"
 msgstr ""
 
-#: templates/cotton/quick_guide.html:206
+#: templates/cotton/quick_guide.html:175
 msgid ""
 "Download a complete offline PDF of your itinerary, with optional attachments "
 "embedded for travelling without connectivity."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:218
+#: templates/cotton/quick_guide.html:184
 msgid "Calendar Sync"
 msgstr ""
 
-#: templates/cotton/quick_guide.html:221
+#: templates/cotton/quick_guide.html:187
 msgid ""
 "Subscribe to your trip from any calendar app via a private iCal feed — "
 "updates flow through automatically."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:232
+#: templates/cotton/quick_guide.html:196
 #: templates/trips/email/daily_digest_body.html:49
 msgid "Weather"
 msgstr "Weather"
 
-#: templates/cotton/quick_guide.html:235
+#: templates/cotton/quick_guide.html:199
 msgid ""
 "See a day-by-day forecast on your trip and receive a summary email a few "
 "days before departure to help you pack."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:247
+#: templates/cotton/quick_guide.html:208
 msgid "Install & Offline"
 msgstr "Install & Offline"
 
-#: templates/cotton/quick_guide.html:250
+#: templates/cotton/quick_guide.html:211
 #, fuzzy
 #| msgid ""
 #| "Install Organize It as an app on your phone or desktop, and keep trips "
@@ -1161,11 +1166,11 @@ msgstr ""
 "Install Organize It as an app on your phone or desktop, and keep trips you "
 "have already opened readable even when you lose connectivity."
 
-#: templates/cotton/quick_guide.html:257
+#: templates/cotton/quick_guide.html:217
 msgid "Want to learn more? Check out our comprehensive documentation."
 msgstr ""
 
-#: templates/cotton/quick_guide.html:264
+#: templates/cotton/quick_guide.html:224
 msgid "Read Documentation"
 msgstr ""
 
@@ -1261,10 +1266,11 @@ msgid "Open itinerary"
 msgstr "Itinerary"
 
 #: templates/includes/auth-index.html:144
-#, fuzzy
-#| msgid "Open trip"
-msgid "Open map"
-msgstr "Open trip"
+#: templates/trips/includes/events-section.html:55
+#: templates/trips/trip-list.html:216 templates/trips/trip-list.html:345
+#: templates/trips/trip-list.html:346 templates/trips/trip-map.html:4
+msgid "Explore & AI"
+msgstr ""
 
 #: templates/includes/auth-index.html:151
 msgid "Toggle guide visibility"
@@ -1421,7 +1427,7 @@ msgstr ""
 #: templates/suggestions/ai-map-actions.html:12
 #: templates/suggestions/plan-day-top.html:40
 #: templates/suggestions/suggestion-modal.html:39
-#: templates/trips/wizard/ai-results.html:84
+#: templates/trips/wizard/ai-results.html:95
 msgid "Regenerate"
 msgstr ""
 
@@ -1464,24 +1470,32 @@ msgid ""
 "You have reached the daily AI suggestion limit. Please try again tomorrow."
 msgstr ""
 
-#: templates/suggestions/map-suggestions-results.html:17
+#: templates/suggestions/map-suggestions-results.html:18
+#: templates/suggestions/plan-day-results.html:17
+#: templates/trips/wizard/ai-results.html:14
+msgid ""
+"The AI provider is temporarily unavailable or overloaded. Please try again "
+"in a few minutes."
+msgstr ""
+
+#: templates/suggestions/map-suggestions-results.html:21
 msgid "Something went wrong while generating suggestions. Please try again."
 msgstr ""
 
-#: templates/suggestions/map-suggestions-results.html:25
+#: templates/suggestions/map-suggestions-results.html:29
 msgid "Your last suggestions"
 msgstr "Your last suggestions"
 
-#: templates/suggestions/map-suggestions-results.html:59
-#: templates/suggestions/map-suggestions-results.html:60
+#: templates/suggestions/map-suggestions-results.html:63
+#: templates/suggestions/map-suggestions-results.html:64
 msgid "Add to trip"
 msgstr "Add to trip"
 
-#: templates/suggestions/map-suggestions-results.html:83
+#: templates/suggestions/map-suggestions-results.html:87
 msgid "Generate suggestions for your trip"
 msgstr ""
 
-#: templates/suggestions/map-suggestions-results.html:88
+#: templates/suggestions/map-suggestions-results.html:92
 msgid "No suggestions found"
 msgstr "No suggestions found"
 
@@ -1505,7 +1519,7 @@ msgstr "Select days"
 #: templates/trips/includes/day-selector.html:17
 #: templates/trips/includes/day.html:11
 #: templates/trips/includes/events-map-fragment.html:36
-#: templates/trips/includes/events-section.html:132
+#: templates/trips/includes/events-section.html:78
 #: templates/trips/move-event-day-modal.html:20
 #: templates/trips/partials/map-events-panel.html:6
 #: templates/trips/shared-trip-detail.html:44 templates/trips/trip-pdf.html:288
@@ -1513,25 +1527,25 @@ msgstr "Select days"
 msgid "Day"
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:16
-#: templates/trips/wizard/ai-results.html:13
+#: templates/suggestions/plan-day-results.html:20
+#: templates/trips/wizard/ai-results.html:17
 msgid "Something went wrong while generating the itinerary. Please try again."
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:47
-#: templates/suggestions/plan-day-results.html:48
+#: templates/suggestions/plan-day-results.html:51
+#: templates/suggestions/plan-day-results.html:52
 msgid "Already in this day"
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:63
+#: templates/suggestions/plan-day-results.html:67
 msgid "Learn more"
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:72
+#: templates/suggestions/plan-day-results.html:76
 msgid "This day already has events"
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:80
+#: templates/suggestions/plan-day-results.html:84
 #: templates/trips/checklist.html:46
 #: templates/trips/includes/checklist-card.html:25
 #: templates/trips/includes/collab-inline.html:23
@@ -1542,24 +1556,24 @@ msgstr ""
 msgid "Add"
 msgstr "Add"
 
-#: templates/suggestions/plan-day-results.html:88
+#: templates/suggestions/plan-day-results.html:92
 msgid "Overwrite"
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:101
+#: templates/suggestions/plan-day-results.html:105
 msgid "The day's current events will be moved to the unassigned list."
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:106
+#: templates/suggestions/plan-day-results.html:110
 msgid "The day's current events will be deleted."
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:114
+#: templates/suggestions/plan-day-results.html:118
 msgid "Apply day"
 msgstr ""
 
-#: templates/suggestions/plan-day-results.html:120
-#: templates/trips/wizard/ai-results.html:97
+#: templates/suggestions/plan-day-results.html:124
+#: templates/trips/wizard/ai-results.html:108
 msgid "No itinerary generated"
 msgstr ""
 
@@ -1600,8 +1614,6 @@ msgstr ""
 
 #: templates/suggestions/plan-day-top.html:18
 #: templates/trips/includes/day.html:74
-#: templates/trips/includes/events-section.html:62
-#: templates/trips/includes/events-section.html:64
 msgid "Plan day"
 msgstr ""
 
@@ -1612,12 +1624,8 @@ msgstr ""
 msgid "AI suggestions"
 msgstr ""
 
-#: templates/suggestions/settings.html:23
+#: templates/suggestions/settings.html:39
 msgid "A key is already configured."
-msgstr ""
-
-#: templates/suggestions/settings.html:33
-msgid "AI settings saved successfully"
 msgstr ""
 
 #: templates/suggestions/suggestion-added.html:5
@@ -2208,7 +2216,7 @@ msgstr ""
 #: templates/trips/expense-settings.html:33
 #: templates/trips/includes/_participant-chip.html:21
 #: templates/trips/includes/events-map-fragment.html:62
-#: templates/trips/includes/events-section.html:141
+#: templates/trips/includes/events-section.html:87
 #: templates/trips/includes/unpaired-events-card.html:11
 #: templates/trips/partials/map-events-panel.html:56 trips/utils/maps.py:118
 msgid "Unassigned"
@@ -2368,8 +2376,8 @@ msgid "Global Search"
 msgstr ""
 
 #: templates/trips/global-search-results.html:10
-#: templates/trips/includes/events-section.html:124
-#: templates/trips/includes/events-section.html:153
+#: templates/trips/includes/events-section.html:70
+#: templates/trips/includes/events-section.html:99
 #: templates/trips/trip-list.html:34
 msgid "All"
 msgstr ""
@@ -2755,25 +2763,15 @@ msgstr "No events with location to display on the map."
 msgid "Things to Do"
 msgstr "Things to Do"
 
-#: templates/trips/includes/events-section.html:75
-#, fuzzy
-#| msgid "Reorder event"
-msgid "New event"
-msgstr "Reorder event"
-
-#: templates/trips/includes/events-section.html:105
-msgid "Search on map & AI"
-msgstr ""
-
-#: templates/trips/includes/events-section.html:118
+#: templates/trips/includes/events-section.html:64
 msgid "Filter by day"
 msgstr ""
 
-#: templates/trips/includes/events-section.html:147
+#: templates/trips/includes/events-section.html:93
 msgid "Filter by type"
 msgstr ""
 
-#: templates/trips/includes/events-section.html:183
+#: templates/trips/includes/events-section.html:129
 msgid "Map view is not available on mobile devices."
 msgstr "Map view is not available on mobile devices."
 
@@ -3746,38 +3744,38 @@ msgid ""
 "You have reached the daily AI generation limit. Please try again tomorrow."
 msgstr ""
 
-#: templates/trips/wizard/ai-results.html:20
-#: templates/trips/wizard/ai-results.html:101
+#: templates/trips/wizard/ai-results.html:24
+#: templates/trips/wizard/ai-results.html:112
 #: templates/trips/wizard/ai-step.html:34
 msgid "Skip this step"
 msgstr ""
 
-#: templates/trips/wizard/ai-results.html:33
+#: templates/trips/wizard/ai-results.html:37
 msgid "Keep the days you like; uncheck any you want to skip."
 msgstr ""
 
-#: templates/trips/wizard/ai-results.html:44
+#: templates/trips/wizard/ai-results.html:48
 #, python-format
 msgid "Day %(n)s"
 msgstr ""
 
-#: templates/trips/wizard/ai-results.html:48
+#: templates/trips/wizard/ai-results.html:52
 #, python-format
 msgid "%(counter)s stop"
 msgid_plural "%(counter)s stops"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/trips/wizard/ai-results.html:69
+#: templates/trips/wizard/ai-results.html:80
 msgid "No stops proposed for this day."
 msgstr ""
 
-#: templates/trips/wizard/ai-results.html:90
+#: templates/trips/wizard/ai-results.html:101
 msgid "Keep selected days"
 msgstr ""
 
 #: templates/trips/wizard/ai-step.html:5
-msgid "AI day planning"
+msgid "Draft your itinerary with AI"
 msgstr ""
 
 #: templates/trips/wizard/ai-step.html:7
@@ -4578,6 +4576,16 @@ msgstr ""
 #, python-brace-format
 msgid "No images found for '{query}'"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Open trip"
+#~ msgid "Open map"
+#~ msgstr "Open trip"
+
+#, fuzzy
+#~| msgid "Reorder event"
+#~ msgid "New event"
+#~ msgstr "Reorder event"
 
 #~ msgid "Weather forecast"
 #~ msgstr "Weather forecast"

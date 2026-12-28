@@ -4,7 +4,7 @@ from datetime import date
 from google import genai
 from google.genai import types
 
-from suggestions.ai.base import AISuggestionError
+from suggestions.ai.base import AISuggestionError, is_upstream_unavailable
 from suggestions.prompts import build_day_prompt, build_prompt, build_trip_prompt
 from suggestions.schemas import (
     DayItinerary,
@@ -37,6 +37,8 @@ def _error_kind(exc: Exception) -> str:
         or "PERMISSION_DENIED" in text
     ):
         return AISuggestionError.CONFIG
+    if is_upstream_unavailable(exc, code) or "UNAVAILABLE" in text:
+        return AISuggestionError.PROVIDER_UNAVAILABLE
     return AISuggestionError.GENERIC
 
 

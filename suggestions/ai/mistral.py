@@ -4,7 +4,7 @@ from datetime import date
 from mistralai.client import Mistral
 from pydantic import BaseModel
 
-from suggestions.ai.base import AISuggestionError
+from suggestions.ai.base import AISuggestionError, is_upstream_unavailable
 from suggestions.prompts import build_day_prompt, build_prompt, build_trip_prompt
 from suggestions.schemas import (
     DayItinerary,
@@ -42,6 +42,8 @@ def _error_kind(exc: Exception) -> str:
         return AISuggestionError.QUOTA
     if status in (400, 401, 403):
         return AISuggestionError.CONFIG
+    if is_upstream_unavailable(exc, status):
+        return AISuggestionError.PROVIDER_UNAVAILABLE
     return AISuggestionError.GENERIC
 
 

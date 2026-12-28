@@ -1,6 +1,7 @@
 from datetime import date
 from unittest.mock import MagicMock, patch
 
+import httpx
 import pytest
 
 from suggestions.ai.base import AISuggestionError
@@ -108,6 +109,41 @@ class TestGeminiProvider:
         with pytest.raises(AISuggestionError) as exc_info:
             provider.generate(CONTEXT, PREFS)
         assert exc_info.value.kind == AISuggestionError.CONFIG
+
+    @patch("suggestions.ai.gemini.genai.Client")
+    def test_generate_classifies_503_unavailable_error(self, mock_client_cls):
+        mock_client = mock_client_cls.return_value
+        mock_client.models.generate_content.side_effect = _ApiError(
+            "503 UNAVAILABLE: This model is currently experiencing high demand.",
+            code=503,
+        )
+
+        provider = GeminiProvider("api-key")
+        with pytest.raises(AISuggestionError) as exc_info:
+            provider.generate(CONTEXT, PREFS)
+        assert exc_info.value.kind == AISuggestionError.PROVIDER_UNAVAILABLE
+
+    @patch("suggestions.ai.gemini.genai.Client")
+    def test_generate_classifies_unavailable_text_without_code(self, mock_client_cls):
+        mock_client = mock_client_cls.return_value
+        mock_client.models.generate_content.side_effect = _ApiError(
+            "UNAVAILABLE: high demand"
+        )
+
+        provider = GeminiProvider("api-key")
+        with pytest.raises(AISuggestionError) as exc_info:
+            provider.generate(CONTEXT, PREFS)
+        assert exc_info.value.kind == AISuggestionError.PROVIDER_UNAVAILABLE
+
+    @patch("suggestions.ai.gemini.genai.Client")
+    def test_generate_classifies_timeout_as_unavailable(self, mock_client_cls):
+        mock_client = mock_client_cls.return_value
+        mock_client.models.generate_content.side_effect = httpx.ReadTimeout("timed out")
+
+        provider = GeminiProvider("api-key")
+        with pytest.raises(AISuggestionError) as exc_info:
+            provider.generate(CONTEXT, PREFS)
+        assert exc_info.value.kind == AISuggestionError.PROVIDER_UNAVAILABLE
 
     @patch("suggestions.ai.gemini.genai.Client")
     def test_generate_raises_on_empty(self, mock_client_cls):
@@ -263,6 +299,28 @@ class TestMistralProvider:
         with pytest.raises(AISuggestionError) as exc_info:
             provider.generate(CONTEXT, PREFS)
         assert exc_info.value.kind == AISuggestionError.CONFIG
+
+    @patch("suggestions.ai.mistral.Mistral")
+    def test_generate_classifies_5xx_unavailable_error(self, mock_client_cls):
+        mock_client = mock_client_cls.return_value
+        mock_client.chat.parse.side_effect = _SdkError(
+            "service unavailable", status_code=503
+        )
+
+        provider = MistralProvider("api-key")
+        with pytest.raises(AISuggestionError) as exc_info:
+            provider.generate(CONTEXT, PREFS)
+        assert exc_info.value.kind == AISuggestionError.PROVIDER_UNAVAILABLE
+
+    @patch("suggestions.ai.mistral.Mistral")
+    def test_generate_classifies_connect_error_as_unavailable(self, mock_client_cls):
+        mock_client = mock_client_cls.return_value
+        mock_client.chat.parse.side_effect = httpx.ConnectError("connection failed")
+
+        provider = MistralProvider("api-key")
+        with pytest.raises(AISuggestionError) as exc_info:
+            provider.generate(CONTEXT, PREFS)
+        assert exc_info.value.kind == AISuggestionError.PROVIDER_UNAVAILABLE
 
     @patch("suggestions.ai.mistral.Mistral")
     def test_generate_raises_on_empty(self, mock_client_cls):

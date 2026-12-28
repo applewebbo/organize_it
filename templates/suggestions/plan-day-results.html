@@ -12,6 +12,10 @@
                 <p>{% translate "You have reached the AI provider usage limit. Please try again later." %}</p>
             {% elif error_kind == 'rate_limit' %}
                 <p>{% translate "You have reached the daily AI suggestion limit. Please try again tomorrow." %}</p>
+            {% elif error_kind == 'provider_unavailable' %}
+                <p>
+                    {% translate "The AI provider is temporarily unavailable or overloaded. Please try again in a few minutes." %}
+                </p>
             {% else %}
                 <p>{% translate "Something went wrong while generating the itinerary. Please try again." %}</p>
             {% endif %}

@@ -226,6 +226,22 @@ class TestGenerateDayView(TestCase):
         assert "/accounts/profile/" in content
 
     @patch("suggestions.views.generate_day_itinerary")
+    def test_provider_unavailable_error_message(self, mock_generate):
+        user = self.make_user("user@example.com")
+        trip = TripFactory(author=user)
+        mock_generate.side_effect = AISuggestionError(
+            "503", kind=AISuggestionError.PROVIDER_UNAVAILABLE
+        )
+        with self.login(user):
+            response = self.post(
+                "suggestions:generate-day", pk=trip.pk, day_id=trip.days.first().pk
+            )
+        self.response_200(response)
+        content = response.content.decode()
+        assert "temporarily unavailable" in content
+        assert "/accounts/profile/" not in content
+
+    @patch("suggestions.views.generate_day_itinerary")
     def test_no_itinerary(self, mock_generate):
         user = self.make_user("user@example.com")
         trip = TripFactory(author=user)

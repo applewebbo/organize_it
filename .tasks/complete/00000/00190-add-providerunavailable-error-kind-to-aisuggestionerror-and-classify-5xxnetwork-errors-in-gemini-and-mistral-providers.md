@@ -1,0 +1,1 @@
+../../all/00000/00190-add-providerunavailable-error-kind-to-aisuggestionerror-and-classify-5xxnetwork-errors-in-gemini-and-mistral-providers.md
