@@ -4,7 +4,11 @@
         <div class="companion-live-box md:hidden">
             <div class="companion-live-head">
                 <strong>
-                    {% blocktranslate with dest=in_progress_day.destination|default:featured_trip.destination num=in_progress_day.number %}Today in {{ dest }} · Day {{ num }}{% endblocktranslate %}
+                    {% if featured_trip.status == 3 %}
+                        {% blocktranslate with dest=in_progress_day.destination|default:featured_trip.destination num=in_progress_day.number %}Today in {{ dest }} · Day {{ num }}{% endblocktranslate %}
+                    {% else %}
+                        {% blocktranslate with dest=in_progress_day.destination|default:featured_trip.destination num=in_progress_day.number %}Next in {{ dest }} · Day {{ num }}{% endblocktranslate %}
+                    {% endif %}
                 </strong>
                 <a href="{% url 'trips:trip-detail' featured_trip.pk %}"
                    class="badge badge-soft badge-primary font-semibold">{% translate 'Stops' %}</a>

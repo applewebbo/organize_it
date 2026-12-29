@@ -12,6 +12,7 @@ urlpatterns = [
         name="mark-notification-read",
     ),
     path("update-theme/", views.update_theme, name="update_theme"),
+    path("focus-trip/", views.set_focus_trip, name="set-focus-trip"),
     path(
         "autocomplete-home-address/",
         views.autocomplete_home_address,

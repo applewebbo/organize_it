@@ -67,10 +67,12 @@
             {% partialdef unpaired inline %}
                 {% include "trips/includes/unpaired-events-card.html" %}
             {% endpartialdef unpaired %}
-            <div id="expenses-card-container"
-                 hx-get="{% url 'trips:expenses-card' trip.pk %}"
-                 hx-trigger="load, expensesModified from:body"
-                 hx-swap="innerHTML"></div>
+            {% if nav_expenses_enabled %}
+                <div id="expenses-card-container"
+                     hx-get="{% url 'trips:expenses-card' trip.pk %}"
+                     hx-trigger="load, expensesModified from:body"
+                     hx-swap="innerHTML"></div>
+            {% endif %}
             <div id="checklist-card-container"
                  hx-get="{% url 'trips:checklist-card' trip.pk %}"
                  hx-trigger="load, checklistModified from:body"

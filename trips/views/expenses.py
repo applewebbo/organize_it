@@ -157,11 +157,34 @@ def participant_toggle_child(request, pk):
 
 
 @login_required
+def trip_expenses(request, pk):
+    """Dedicated trip expenses page with + New expense at top and settings below."""
+    trip = get_object_or_404(accessible_trips_qs(request.user), pk=pk)
+    ensure_expense_participants(trip)
+    summary = build_expense_summary(trip)
+    expenses = trip.expenses.select_related("payer__family_unit").all()
+    is_editor = editable_trips_qs(request.user).filter(pk=trip.pk).exists()
+    settings_form = ExpenseSettingsForm(instance=trip) if is_editor else None
+    context = {
+        "trip": trip,
+        "summary": summary,
+        "expenses": expenses,
+        "user_net": _user_net(trip, request.user, summary),
+        "is_editor": is_editor,
+        "settings_form": settings_form,
+    }
+    if is_editor:
+        context.update(_config_context(trip))
+    return TemplateResponse(request, "trips/expenses.html", context)
+
+
+@login_required
 def expenses_card(request, trip_pk):
     """Lazy summary card shown inside the trip detail (any participant)."""
     trip = get_object_or_404(accessible_trips_qs(request.user), pk=trip_pk)
-    context = {"trip": trip}
-    if trip.expenses_enabled:
+    expenses_enabled = get_profile(request.user).expenses_enabled
+    context = {"trip": trip, "expenses_enabled": expenses_enabled}
+    if expenses_enabled:
         ensure_expense_participants(trip)
         summary = build_expense_summary(trip)
         context["summary"] = summary

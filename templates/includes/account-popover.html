@@ -24,6 +24,31 @@
             <span class="min-w-0 truncate">{{ user_display_name }}</span>
         </div>
         <div class="nav-dropdown-sep"></div>
+        {% if nav_focus_trips %}
+            <div class="nav-dropdown-label">{% translate 'Focus trip' %}</div>
+            {% for focus_candidate in nav_focus_trips %}
+                <form action="{% url 'accounts:set-focus-trip' %}"
+                      method="post"
+                      class="w-full">
+                    {% csrf_token %}
+                    <input type="hidden" name="trip_id" value="{{ focus_candidate.pk }}" />
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+                    <button type="submit"
+                            class="nav-dropdown-item {% if nav_focus_trip and nav_focus_trip.pk == focus_candidate.pk %}is-active{% endif %}"
+                            role="menuitem">
+                        <i class="ph-bold ph-compass shrink-0" aria-hidden="true"></i>
+                        <span class="min-w-0 truncate">{{ focus_candidate.title }}</span>
+                    </button>
+                </form>
+            {% endfor %}
+            <div class="nav-dropdown-sep"></div>
+        {% endif %}
+        <a href="{% url 'accounts:profile' %}"
+           class="nav-dropdown-item"
+           role="menuitem">
+            <i class="ph-bold ph-gear" aria-hidden="true"></i>
+            <span>{% translate 'Settings' %}</span>
+        </a>
         {% if user.is_staff %}
             <a href="{% url 'admin:index' %}" class="nav-dropdown-item" role="menuitem">
                 <i class="ph-bold ph-shield-check" aria-hidden="true"></i>

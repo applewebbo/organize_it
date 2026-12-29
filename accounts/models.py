@@ -153,6 +153,14 @@ class Profile(models.Model):
             "suggestions features become available."
         ),
     )
+    expenses_enabled = models.BooleanField(
+        _("Enable expense tracking"),
+        default=False,
+        help_text=_(
+            "When enabled, expense tracking is available in trip details and "
+            "mobile navigation."
+        ),
+    )
 
     def save(self, *args, **kwargs):
         old = Profile.objects.filter(pk=self.pk).first()

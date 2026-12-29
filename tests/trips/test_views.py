@@ -1,6 +1,6 @@
 import datetime
 import tempfile
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -86,8 +86,9 @@ class TestHomeView(TestCase):
 
     def test_get_with_fav_trip_and_days(self):
         user = self.make_user("user")
+        start = date.today() + timedelta(days=10)
         fav_trip = TripFactory(
-            author=user, start_date=date(2024, 1, 1), end_date=date(2024, 1, 3)
+            author=user, start_date=start, end_date=start + timedelta(days=2)
         )
         user.profile.fav_trip = fav_trip
         user.profile.save()
@@ -101,6 +102,21 @@ class TestHomeView(TestCase):
         self.response_200(response)
         assert response.context["fav_trip"] == fav_trip
         assert len(response.context["fav_trip"].days.all()) == 3
+        assert response.context["in_progress_day"] == day
+        assert "Next in" in response.content.decode()
+
+    def test_get_with_fav_trip_without_dates(self):
+        user = self.make_user("user")
+        fav_trip = TripFactory(author=user, start_date=None, end_date=None)
+        user.profile.fav_trip = fav_trip
+        user.profile.save()
+
+        with self.login(user):
+            response = self.get("trips:home")
+
+        self.response_200(response)
+        assert response.context["fav_trip"] == fav_trip
+        assert response.context["in_progress_day"] is None
 
     def test_home_query_count_is_stable_with_more_events(self):
         """N+1 guard: home query count must not grow with events/stays per day."""

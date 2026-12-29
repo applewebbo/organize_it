@@ -20,7 +20,8 @@ class TestGlobalSearchView(TestCase):
         self.response_200(response)
         assertTemplateUsed(response, "trips/global-search-page.html")
         assert 'id="gs-examples"' in response.rendered_content
-        assert "Viaggio Reale Segreto" not in response.rendered_content
+        main_html = response.rendered_content.split('<main class="app-stage">', 1)[1]
+        assert "Viaggio Reale Segreto" not in main_html
 
     def test_short_query_renders_hint_and_no_results(self):
         user = self.make_user("user")
@@ -29,7 +30,8 @@ class TestGlobalSearchView(TestCase):
             response = self.get("trips:global-search", data={"q": "R"})
         self.response_200(response)
         assertTemplateUsed(response, "trips/global-search-page.html")
-        assert "Roma" not in response.rendered_content
+        main_html = response.rendered_content.split('<main class="app-stage">', 1)[1]
+        assert "Roma" not in main_html
         assert "Type at least 2 characters to search." in response.rendered_content
         assert "No results found." not in response.rendered_content
 
@@ -40,8 +42,9 @@ class TestGlobalSearchView(TestCase):
         with self.login(user):
             response = self.get("trips:global-search", data={"q": "roma"})
         self.response_200(response)
-        assert "Vacanze a Roma" in response.rendered_content
-        assert "Weekend a Milano" not in response.rendered_content
+        main_html = response.rendered_content.split('<main class="app-stage">', 1)[1]
+        assert "Vacanze a Roma" in main_html
+        assert "Weekend a Milano" not in main_html
 
     def test_matches_event_name(self):
         user = self.make_user("user")

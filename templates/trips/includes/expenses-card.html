@@ -7,31 +7,17 @@
                 {% translate "Expenses" %}
             </h2>
             <div class="flex items-center gap-2">
-                {% if trip.expenses_enabled %}
-                    <button type="button"
-                            class="btn btn-ghost btn-sm gap-1"
-                            hx-get="{% url 'trips:expense-settings' trip.pk %}"
-                            hx-target="#dialog"
-                            @click="$dispatch('open-modal'); document.activeElement.blur()"
-                            aria-label="{% translate 'Expense settings' %}">
+                {% if expenses_enabled %}
+                    <a href="{% url 'trips:trip-expenses' trip.pk %}"
+                       class="btn btn-ghost btn-sm gap-1"
+                       aria-label="{% translate 'Expense settings' %}">
                         <i class="ph-bold ph-gear i-md"></i>
                         <span class="hidden sm:inline">{% translate "Settings" %}</span>
-                    </button>
+                    </a>
                 {% endif %}
-                <label class="flex cursor-pointer items-center gap-2">
-                    <span class="hidden text-sm font-medium sm:inline">{% translate "Enable" %}</span>
-                    <input type="checkbox"
-                           name="expenses_enabled"
-                           class="toggle toggle-primary"
-                           hx-post="{% url 'trips:expense-toggle' trip.pk %}"
-                           hx-target="#expenses-card-container"
-                           hx-swap="innerHTML"
-                           hx-trigger="change"
-                           {% if trip.expenses_enabled %}checked{% endif %} />
-                </label>
             </div>
         </div>
-        {% if not trip.expenses_enabled %}
+        {% if not expenses_enabled %}
             <p class="text-base-content/50 mt-1 text-center text-xs italic sm:text-left">
                 {% translate "Track who paid for what and split shared costs among participants." %}
             </p>

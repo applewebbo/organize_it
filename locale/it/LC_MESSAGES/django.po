@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 10:06+0100\n"
+"POT-Creation-Date: 2026-12-28 10:14+0100\n"
 "PO-Revision-Date: 2026-01-27 15:19+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -78,7 +78,7 @@ msgstr "Invia email"
 msgid "Users"
 msgstr "Utenti"
 
-#: accounts/forms.py:19 accounts/models.py:194
+#: accounts/forms.py:19 accounts/models.py:202
 msgid "Message"
 msgstr "Messaggio"
 
@@ -90,60 +90,64 @@ msgstr "Oggetto"
 msgid "Body"
 msgstr "Testo"
 
-#: accounts/forms.py:63 accounts/forms.py:89 accounts/models.py:85
+#: accounts/forms.py:63 accounts/forms.py:90 accounts/models.py:85
 msgid "Avatar"
 msgstr "Immagine profilo"
 
-#: accounts/forms.py:86 accounts/models.py:73
+#: accounts/forms.py:87 accounts/models.py:73
 msgid "First name"
 msgstr "Nome"
 
-#: accounts/forms.py:87 accounts/models.py:79
+#: accounts/forms.py:88 accounts/models.py:79
 msgid "Last name"
 msgstr "Cognome"
 
-#: accounts/forms.py:88 accounts/models.py:108
+#: accounts/forms.py:89 accounts/models.py:108
 msgid "Home address"
 msgstr "Indirizzo di casa"
 
-#: accounts/forms.py:90 accounts/models.py:93
+#: accounts/forms.py:91 accounts/models.py:93
 msgid "Preferred currency"
 msgstr "Valuta preferita"
 
-#: accounts/forms.py:91
+#: accounts/forms.py:92
 msgid "Email language"
 msgstr "Lingua email"
 
-#: accounts/forms.py:92
+#: accounts/forms.py:93
 msgid "Default event view"
 msgstr "Vista eventi di default"
 
-#: accounts/forms.py:93 accounts/models.py:131
+#: accounts/forms.py:94 accounts/models.py:131
 msgid "Use your device's light/dark system setting."
 msgstr "Usa le impostazioni di sistema per il tema chiaro/scuro."
 
-#: accounts/forms.py:94 accounts/models.py:134
+#: accounts/forms.py:95 accounts/models.py:134
 msgid "Show transfer info"
 msgstr "Mostra info trasferimenti"
 
-#: accounts/forms.py:95 accounts/models.py:139
+#: accounts/forms.py:96 accounts/models.py:139
 msgid "Show weather forecast"
 msgstr "Mostra meteo"
 
-#: accounts/forms.py:96 accounts/models.py:144
+#: accounts/forms.py:97 accounts/models.py:144
 msgid "Daily digest email"
 msgstr "Email riepilogo giornaliero"
 
-#: accounts/forms.py:97
-msgid "Favourite trip"
-msgstr "Viaggio preferito"
+#: accounts/forms.py:98 accounts/models.py:157
+msgid "Enable expense tracking"
+msgstr "Attiva tracciamento spese"
 
-#: accounts/forms.py:109 templates/account/profile.html:78
+#: accounts/forms.py:99 templates/includes/account-popover.html:28
+msgid "Focus trip"
+msgstr "Viaggio attivo"
+
+#: accounts/forms.py:111 templates/account/profile.html:78
 #: trips/forms/transfer.py:475 trips/forms/transfer.py:487
 msgid "Full address (street, city, country)"
 msgstr "Indirizzo completo (via, città, paese)"
 
-#: accounts/forms.py:140
+#: accounts/forms.py:145
 msgid "- Select an option -"
 msgstr "- Seleziona un'opzione -"
 
@@ -225,23 +229,31 @@ msgstr ""
 "Quando attivo, le impostazioni dei suggerimenti AI e le funzionalità di "
 "suggerimenti AI nell'app diventano disponibili."
 
-#: accounts/models.py:195
+#: accounts/models.py:160
+msgid ""
+"When enabled, expense tracking is available in trip details and mobile "
+"navigation."
+msgstr ""
+"Se attivato, il tracciamento spese è disponibile nei dettagli del viaggio e "
+"nella navigazione mobile."
+
+#: accounts/models.py:203
 msgid "Read"
 msgstr "Letta"
 
-#: accounts/models.py:196
+#: accounts/models.py:204
 msgid "Created at"
 msgstr "Creata il"
 
-#: accounts/models.py:207
+#: accounts/models.py:215
 msgid "Notification"
 msgstr "Notifica"
 
-#: accounts/models.py:208
+#: accounts/models.py:216
 msgid "Notifications"
 msgstr "Notifiche"
 
-#: accounts/views.py:47
+#: accounts/views.py:50
 msgid "Settings modified succesfully"
 msgstr "Impostazioni salvate"
 
@@ -264,7 +276,7 @@ msgstr "Statistiche"
 #: core/settings.py:181 core/settings.py:186
 #: templates/admin/stats_dashboard.html:56 templates/base.html:51
 #: templates/cotton/quick_guide.html:16 templates/includes/footer.html:34
-#: templates/includes/navbar.html:51
+#: templates/includes/navbar.html:62 templates/includes/navbar.html:69
 #: templates/trips/global-search-results.html:16
 msgid "Trips"
 msgstr "Viaggi"
@@ -275,7 +287,7 @@ msgid "Days"
 msgstr "Giorni"
 
 #: core/settings.py:196 templates/cotton/quick_guide.html:52
-#: templates/includes/auth-index.html:95
+#: templates/includes/auth-index.html:99
 #: templates/suggestions/ai-kind-filter.html:11
 #: templates/trips/global-search-results.html:22
 #: templates/trips/includes/events-section.html:106
@@ -284,7 +296,7 @@ msgid "Experiences"
 msgstr "Esperienze"
 
 #: core/settings.py:201 templates/cotton/quick_guide.html:64
-#: templates/includes/auth-index.html:104
+#: templates/includes/auth-index.html:108
 #: templates/suggestions/ai-kind-filter.html:20
 #: templates/trips/global-search-results.html:28
 #: templates/trips/includes/events-section.html:113
@@ -293,7 +305,7 @@ msgid "Meals"
 msgstr "Pasti"
 
 #: core/settings.py:206 templates/cotton/quick_guide.html:40
-#: templates/includes/auth-index.html:117
+#: templates/includes/auth-index.html:121
 #: templates/suggestions/ai-kind-filter.html:29
 #: templates/trips/global-search-results.html:34
 #: templates/trips/includes/events-map-fragment.html:15
@@ -304,8 +316,10 @@ msgstr "Pasti"
 msgid "Stays"
 msgstr "Soggiorni"
 
-#: core/settings.py:211 templates/trips/expenses-modal.html:4
-#: templates/trips/expenses-modal.html:21
+#: core/settings.py:211 templates/includes/navbar.html:46
+#: templates/trips/expenses-modal.html:4 templates/trips/expenses-modal.html:21
+#: templates/trips/expenses.html:4 templates/trips/expenses.html:35
+#: templates/trips/expenses.html:64
 #: templates/trips/includes/expenses-card.html:7
 msgid "Expenses"
 msgstr "Spese"
@@ -713,7 +727,7 @@ msgstr "La tua password è stata cambiata."
 msgid "Personal Settings"
 msgstr "Impostazioni"
 
-#: templates/account/profile.html:16 templates/account/profile.html:204
+#: templates/account/profile.html:16 templates/account/profile.html:218
 #: templates/suggestions/settings.html:146 templates/trips/event-notes.html:30
 #: templates/trips/expense-create.html:29
 #: templates/trips/expense-modify.html:31
@@ -884,7 +898,7 @@ msgstr "Navigazione principale"
 msgid "Home"
 msgstr "Home"
 
-#: templates/base.html:56 templates/includes/navbar.html:56
+#: templates/base.html:56 templates/includes/navbar.html:20
 #: templates/trips/experience-create.html:32
 #: templates/trips/global-search-page.html:5
 #: templates/trips/meal-create.html:32
@@ -894,9 +908,9 @@ msgstr "Home"
 msgid "Search"
 msgstr "Cerca"
 
-#: templates/base.html:61 templates/includes/footer.html:40
-#: templates/includes/navbar.html:20
-#: templates/trips/includes/expenses-card.html:18
+#: templates/base.html:61 templates/includes/account-popover.html:50
+#: templates/includes/footer.html:40 templates/includes/navbar.html:89
+#: templates/trips/includes/expenses-card.html:15
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -957,7 +971,7 @@ msgstr "Ottieni indicazioni"
 #: templates/suggestions/map-suggestions-results.html:78
 #: templates/trips/arrival-transfer-modal.html:17
 #: templates/trips/departure-transfer-modal.html:17
-#: templates/trips/includes/expenses-card.html:72
+#: templates/trips/includes/expenses-card.html:58
 #: templates/trips/trip-list.html:235
 msgid "Details"
 msgstr "Dettagli"
@@ -1136,7 +1150,8 @@ msgstr ""
 "Condividi una vista in sola lettura del tuo viaggio con chiunque tramite un "
 "magic link sicuro — nessun account richiesto per visualizzare."
 
-#: templates/cotton/quick_guide.html:148 templates/trips/checklist.html:4
+#: templates/cotton/quick_guide.html:148 templates/includes/navbar.html:51
+#: templates/includes/navbar.html:57 templates/trips/checklist.html:4
 #: templates/trips/includes/checklist-card.html:7
 msgid "Checklist"
 msgstr "Checklist"
@@ -1225,11 +1240,11 @@ msgstr "Leggi la documentazione"
 msgid "Account menu"
 msgstr "Menu account"
 
-#: templates/includes/account-popover.html:30
+#: templates/includes/account-popover.html:55
 msgid "Admin"
 msgstr "Admin"
 
-#: templates/includes/account-popover.html:39 templates/includes/footer.html:47
+#: templates/includes/account-popover.html:64 templates/includes/footer.html:47
 msgid "Logout"
 msgstr "Esci"
 
@@ -1268,85 +1283,89 @@ msgstr "Collabora o invia link solo lettura"
 msgid "Get started"
 msgstr "Parti da qui"
 
-#: templates/includes/auth-index.html:7
+#: templates/includes/auth-index.html:8
 #, python-format
 msgid "Today in %(dest)s · Day %(num)s"
 msgstr "Oggi a %(dest)s · Giorno %(num)s"
 
-#: templates/includes/auth-index.html:10 templates/includes/navbar.html:40
-#: templates/includes/navbar.html:45
+#: templates/includes/auth-index.html:10
+#, python-format
+msgid "Next in %(dest)s · Day %(num)s"
+msgstr "Prossimo a %(dest)s · Giorno %(num)s"
+
+#: templates/includes/auth-index.html:14 templates/includes/navbar.html:40
 msgid "Stops"
 msgstr "Tappe"
 
-#: templates/includes/auth-index.html:97
+#: templates/includes/auth-index.html:101
 #, python-format
 msgid "%(days)s days planned"
 msgstr "%(days)s giorni pianificati"
 
-#: templates/includes/auth-index.html:107
+#: templates/includes/auth-index.html:111
 #, python-format
 msgid "%(count)s unassigned"
 msgstr "%(count)s da assegnare"
 
-#: templates/includes/auth-index.html:109
+#: templates/includes/auth-index.html:113
 msgid "All scheduled"
 msgstr "Tutto programmato"
 
-#: templates/includes/auth-index.html:122
+#: templates/includes/auth-index.html:126
 msgid "No stays yet"
 msgstr "Nessun soggiorno"
 
-#: templates/includes/auth-index.html:130
+#: templates/includes/auth-index.html:134
 msgid "Ready"
 msgstr "Pronto"
 
-#: templates/includes/auth-index.html:131
+#: templates/includes/auth-index.html:135
 msgid "recorded"
 msgstr "registrate"
 
-#: templates/includes/auth-index.html:139
+#: templates/includes/auth-index.html:143
 msgid "Open itinerary"
 msgstr "Apri itinerario"
 
-#: templates/includes/auth-index.html:144
+#: templates/includes/auth-index.html:148
 #: templates/trips/includes/events-section.html:55
 #: templates/trips/trip-list.html:216 templates/trips/trip-list.html:345
 #: templates/trips/trip-list.html:346 templates/trips/trip-map.html:4
 msgid "Explore & AI"
 msgstr "Esplora & AI"
 
-#: templates/includes/auth-index.html:151
+#: templates/includes/auth-index.html:155
 msgid "Toggle guide visibility"
 msgstr "Attiva/disattiva la visibilità della guida"
 
-#: templates/includes/auth-index.html:155
+#: templates/includes/auth-index.html:159
 msgid "Hide Guide"
 msgstr "Nascondi guida"
 
-#: templates/includes/auth-index.html:157
+#: templates/includes/auth-index.html:161
 msgid "Quick Guide"
 msgstr "Guida rapida"
 
-#: templates/includes/auth-index.html:168
-#: templates/includes/auth-index.html:227
+#: templates/includes/auth-index.html:172
+#: templates/includes/auth-index.html:231
 msgid "Upcoming destinations & drafts"
 msgstr "Prossime destinazioni e bozze"
 
-#: templates/includes/auth-index.html:170
+#: templates/includes/auth-index.html:174
 #, python-format
 msgid "All %(count)s trips →"
 msgstr "Tutti i %(count)s viaggi →"
 
-#: templates/includes/auth-index.html:181
+#: templates/includes/auth-index.html:185
 msgid "AI Wizard Draft"
 msgstr "Bozza Wizard AI"
 
-#: templates/includes/auth-index.html:184
+#: templates/includes/auth-index.html:188
 #: templates/trips/includes/wizard-draft-card.html:23
 msgid "Continue"
 msgstr "Continua"
 
-#: templates/includes/auth-index.html:187
+#: templates/includes/auth-index.html:191
 #: templates/trips/includes/wizard-draft-card.html:20
 #: templates/trips/trip-list.html:269 templates/trips/trip-list.html:270
 msgid "Discard"
@@ -1427,6 +1446,10 @@ msgstr "Chiudi"
 #: templates/includes/navbar.html:30
 msgid "Mobile navigation"
 msgstr "Navigazione mobile"
+
+#: templates/includes/navbar.html:75 templates/includes/navbar.html:83
+msgid "New trip"
+msgstr "Nuovo viaggio"
 
 #: templates/includes/theme-switcher.html:5
 msgid "Toggle theme"
@@ -2272,6 +2295,7 @@ msgid "Linked to"
 msgstr "Collegata a"
 
 #: templates/trips/expense-modify.html:7 templates/trips/expenses-modal.html:90
+#: templates/trips/expenses.html:136
 msgid "Edit expense"
 msgstr "Modifica spesa"
 
@@ -2279,16 +2303,17 @@ msgstr "Modifica spesa"
 msgid "Delete this expense?"
 msgstr "Eliminare questa spesa?"
 
-#: templates/trips/expense-settings.html:4
-#: templates/trips/includes/expenses-card.html:16
+#: templates/trips/expense-settings.html:4 templates/trips/expenses.html:165
+#: templates/trips/includes/expenses-card.html:13
 msgid "Expense settings"
 msgstr "Impostazioni spese"
 
-#: templates/trips/expense-settings.html:19 trips/forms/expense.py:17
+#: templates/trips/expense-settings.html:19 templates/trips/expenses.html:175
+#: trips/forms/expense.py:17
 msgid "Trip currency"
 msgstr "Valuta del viaggio"
 
-#: templates/trips/expense-settings.html:27
+#: templates/trips/expense-settings.html:27 templates/trips/expenses.html:184
 msgid ""
 "Add everyone in the 'Participants' section first — the people added there "
 "appear below. Group couples and assign children to a parent."
@@ -2296,7 +2321,7 @@ msgstr ""
 "Aggiungi prima tutti nella sezione «Chi partecipa»: le persone aggiunte lì "
 "compaiono qui sotto. Raggruppa le coppie e assegna i bambini a un genitore."
 
-#: templates/trips/expense-settings.html:33
+#: templates/trips/expense-settings.html:33 templates/trips/expenses.html:190
 #: templates/trips/includes/_participant-chip.html:21
 #: templates/trips/includes/events-map-fragment.html:62
 #: templates/trips/includes/events-section.html:87
@@ -2305,19 +2330,20 @@ msgstr ""
 msgid "Unassigned"
 msgstr "Non assegnati"
 
-#: templates/trips/expense-settings.html:51
+#: templates/trips/expense-settings.html:51 templates/trips/expenses.html:208
 msgid "Delete family unit"
 msgstr "Elimina nucleo"
 
-#: templates/trips/expense-settings.html:69 trips/forms/expense.py:31
+#: templates/trips/expense-settings.html:69 templates/trips/expenses.html:226
+#: trips/forms/expense.py:31
 msgid "Family name"
 msgstr "Nome del nucleo"
 
-#: templates/trips/expense-settings.html:74
+#: templates/trips/expense-settings.html:74 templates/trips/expenses.html:231
 msgid "e.g. Rossi"
 msgstr "es. Rossi"
 
-#: templates/trips/expense-settings.html:77
+#: templates/trips/expense-settings.html:77 templates/trips/expenses.html:234
 msgid "Add family"
 msgstr "Aggiungi nucleo"
 
@@ -2325,11 +2351,11 @@ msgstr "Aggiungi nucleo"
 msgid "Save settings"
 msgstr "Salva impostazioni"
 
-#: templates/trips/expenses-modal.html:16
+#: templates/trips/expenses-modal.html:16 templates/trips/expenses.html:59
 msgid "Balances"
 msgstr "Saldi"
 
-#: templates/trips/expenses-modal.html:26
+#: templates/trips/expenses-modal.html:26 templates/trips/expenses.html:69
 msgid "Totals"
 msgstr "Totali"
 
@@ -2341,36 +2367,72 @@ msgstr ""
 "Alcuni bambini non sono assegnati a un nucleo con un adulto, quindi la loro "
 "quota non viene addebitata a un genitore. Assegnali nelle impostazioni spese."
 
-#: templates/trips/expenses-modal.html:49
-#: templates/trips/includes/expenses-card.html:63
+#: templates/trips/expenses-modal.html:49 templates/trips/expenses.html:93
+#: templates/trips/includes/expenses-card.html:49
 msgid "Everyone is settled up."
 msgstr "Sono tutti in pari."
 
-#: templates/trips/expenses-modal.html:55
+#: templates/trips/expenses-modal.html:55 templates/trips/expenses.html:99
 #: templates/trips/includes/collab-modal-list.html:25
 msgid "Participant"
 msgstr "Partecipante"
 
-#: templates/trips/expenses-modal.html:56
+#: templates/trips/expenses-modal.html:56 templates/trips/expenses.html:100
 msgid "Paid"
 msgstr "Pagato"
 
-#: templates/trips/expenses-modal.html:57
+#: templates/trips/expenses-modal.html:57 templates/trips/expenses.html:101
 msgid "Share"
 msgstr "Quota"
 
-#: templates/trips/expenses-modal.html:58
+#: templates/trips/expenses-modal.html:58 templates/trips/expenses.html:102
 msgid "Balance"
 msgstr "Saldo"
 
 #: templates/trips/expenses-modal.html:97
-#: templates/trips/expenses-modal.html:111
+#: templates/trips/expenses-modal.html:111 templates/trips/expenses.html:143
 msgid "No expenses yet."
 msgstr "Ancora nessuna spesa."
 
 #: templates/trips/expenses-modal.html:101
 msgid "By day"
 msgstr "Per giorno"
+
+#: templates/trips/expenses.html:20
+#: templates/trips/includes/expenses-card.html:66
+msgid "New expense"
+msgstr "Nuova spesa"
+
+#: templates/trips/expenses.html:40
+#: templates/trips/includes/expenses-card.html:27
+msgid "Total"
+msgstr "Totale"
+
+#: templates/trips/expenses.html:45
+#: templates/trips/includes/expenses-card.html:32
+msgid "Your balance"
+msgstr "Il tuo saldo"
+
+#: templates/trips/expenses.html:77
+msgid ""
+"Some children are not assigned to a family unit with an adult, so their "
+"share is not charged to a parent. Assign them in the expense settings below."
+msgstr ""
+"Alcuni bambini non sono assegnati a un nucleo con un adulto, quindi la loro "
+"quota non viene addebitata a un genitore. Assegnali nelle impostazioni spese "
+"qui sotto."
+
+#: templates/trips/expenses.html:150
+msgid "Total spent"
+msgstr "Totale speso"
+
+#: templates/trips/expenses.html:155
+msgid "Average per adult"
+msgstr "Media per adulto"
+
+#: templates/trips/expenses.html:178
+msgid "Save currency"
+msgstr "Salva valuta"
 
 #: templates/trips/experience-create-unpaired.html:9
 #: templates/trips/experience-create.html:9
@@ -2419,7 +2481,7 @@ msgstr "Data di fine"
 
 #: templates/trips/forms/wizard-basics-form.html:43
 #: templates/trips/includes/trip-header-card.html:31
-msgid "Stages"
+msgid "Destinations"
 msgstr "Destinazioni"
 
 #: templates/trips/forms/wizard-basics-form.html:53
@@ -2852,26 +2914,10 @@ msgid "Map view is not available on mobile devices."
 msgstr "La vista mappa non è disponibile su dispositivi mobili."
 
 #: templates/trips/includes/expenses-card.html:22
-msgid "Enable"
-msgstr "Attiva"
-
-#: templates/trips/includes/expenses-card.html:36
 msgid "Track who paid for what and split shared costs among participants."
 msgstr ""
 "Tieni traccia di chi ha pagato e dividi le spese condivise tra i "
 "partecipanti."
-
-#: templates/trips/includes/expenses-card.html:41
-msgid "Total"
-msgstr "Totale"
-
-#: templates/trips/includes/expenses-card.html:46
-msgid "Your balance"
-msgstr "Il tuo saldo"
-
-#: templates/trips/includes/expenses-card.html:80
-msgid "New expense"
-msgstr "Nuova spesa"
 
 #: templates/trips/includes/experience-preview.html:16
 #: templates/trips/includes/experience-preview.html:27
@@ -3122,8 +3168,8 @@ msgid "Experiences & Restaurants"
 msgstr "Esperienze e Ristoranti"
 
 #: templates/trips/includes/trip-destinations-modal.html:4
-msgid "Trip Stages"
-msgstr "Tappe del viaggio"
+msgid "Trip Destinations"
+msgstr "Destinazioni del viaggio"
 
 #: templates/trips/includes/trip-destinations-modal.html:28
 msgid "No days remaining"
@@ -3160,8 +3206,8 @@ msgstr[0] "%(c)s pasto"
 msgstr[1] "%(c)s pasti"
 
 #: templates/trips/includes/trip-header-card.html:29
-msgid "Manage stages"
-msgstr "Gestisci tappe"
+msgid "Manage destinations"
+msgstr "Gestisci destinazioni"
 
 #: templates/trips/includes/trip-header-card.html:43
 msgid "Edit trip"
@@ -3663,7 +3709,7 @@ msgstr "Questo viaggio è stato archiviato e non può essere modificato."
 msgid "Unarchive"
 msgstr "Riapri"
 
-#: templates/trips/trip-detail.html:91
+#: templates/trips/trip-detail.html:93
 msgid "Useful links"
 msgstr "Link utili"
 
@@ -4639,47 +4685,59 @@ msgstr "Trasferimento eliminata correttamente"
 msgid "Transfer saved successfully!"
 msgstr "Trasferimento salvato con successo!"
 
-#: trips/views/trips.py:537
+#: trips/views/trips.py:544
 #, python-format
 msgid "<strong>%(title)s</strong> added successfully"
 msgstr "<strong>%(title)s</strong> aggiunta correttamente"
 
-#: trips/views/trips.py:560
+#: trips/views/trips.py:567
 #, python-format
 msgid "<strong>%(title)s</strong> deleted successfully"
 msgstr "<strong>%(title)s</strong> eliminata correttamente"
 
-#: trips/views/trips.py:611
+#: trips/views/trips.py:618
 #, python-format
 msgid "<strong>%(title)s</strong> updated successfully"
 msgstr "<strong>%(title)s</strong> modificata correttamente"
 
-#: trips/views/trips.py:637
+#: trips/views/trips.py:644
 #, python-format
 msgid "<strong>%(title)s</strong> archived successfully"
 msgstr "<strong>%(title)s</strong> archiviata correttamente"
 
-#: trips/views/trips.py:652
+#: trips/views/trips.py:659
 #, python-format
 msgid "<strong>%(title)s</strong> unarchived successfully"
 msgstr "<strong>%(title)s</strong> riaperta correttamente"
 
-#: trips/views/trips.py:686
+#: trips/views/trips.py:693
 msgid "Start date must be after today."
 msgstr "La data di inizio deve essere successiva a quella di oggi."
 
-#: trips/views/trips.py:690
+#: trips/views/trips.py:697
 msgid "Start date cannot be after end date."
 msgstr "La data di inizio deve essere successiva a quella di fine."
 
-#: trips/views/trips.py:730
+#: trips/views/trips.py:737
 msgid "Please enter a destination first"
 msgstr "Per favore compila prima il campo destinazione"
 
-#: trips/views/trips.py:740
+#: trips/views/trips.py:747
 #, python-brace-format
 msgid "No images found for '{query}'"
 msgstr "Nessuna immagine trovata per '{query}'"
+
+#~ msgid "Stages"
+#~ msgstr "Destinazioni"
+
+#~ msgid "Enable"
+#~ msgstr "Attiva"
+
+#~ msgid "Trip Stages"
+#~ msgstr "Tappe del viaggio"
+
+#~ msgid "Manage stages"
+#~ msgstr "Gestisci tappe"
 
 #~ msgid "New event"
 #~ msgstr "Nuovo evento"
@@ -4689,9 +4747,6 @@ msgstr "Nessuna immagine trovata per '{query}'"
 
 #~ msgid "Attachment"
 #~ msgstr "Allegato"
-
-#~ msgid "New stop"
-#~ msgstr "Nuova tappa"
 
 #~ msgid "Date (newest first)"
 #~ msgstr "Data (più recente prima)"

@@ -309,6 +309,49 @@ class TestAutocompleteHomeAddressView(TestCase):
         self.response_200(response)
         assert response.context["found"] is False
 
+
+class TestSetFocusTripView(TestCase):
+    def test_set_and_clear_focus_trip(self):
+        user = self.make_user("user")
+        trip = TripFactory(author=user, status=1, wizard_completed=True)
+        with self.login(user):
+            response = self.post(
+                "accounts:set-focus-trip",
+                data={"trip_id": trip.pk, "next": "/trips/list"},
+            )
+        self.response_302(response)
+        assert response["Location"] == "/trips/list"
+        assert Profile.objects.get(user=user).fav_trip == trip
+
+        with self.login(user):
+            response_clear = self.post(
+                "accounts:set-focus-trip",
+                data={"trip_id": "", "next": "https://evil.example/"},
+            )
+        self.response_302(response_clear)
+        assert response_clear["Location"] == self.reverse("trips:home")
+        assert Profile.objects.get(user=user).fav_trip is None
+
+    def test_rejects_completed_or_inaccessible_trip(self):
+        from datetime import date
+
+        user = self.make_user("user")
+        other = self.make_user("other")
+        completed = TripFactory(
+            author=user,
+            start_date=date(2024, 1, 1),
+            end_date=date(2024, 1, 3),
+            wizard_completed=True,
+        )
+        foreign = TripFactory(author=other, status=1, wizard_completed=True)
+        with self.login(user):
+            self.response_404(
+                self.post("accounts:set-focus-trip", data={"trip_id": completed.pk})
+            )
+            self.response_404(
+                self.post("accounts:set-focus-trip", data={"trip_id": foreign.pk})
+            )
+
     def test_returns_not_found_on_api_error(self):
         user = self.make_user("user")
         with self.login(user):

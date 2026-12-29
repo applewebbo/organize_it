@@ -135,13 +135,20 @@ def _build_home_showcase_context(context: dict) -> dict:
     featured_days = list(featured_trip.days.all())
     in_progress_day = None
     in_progress_first_event = None
-    if featured_trip.status == Trip.Status.IN_PROGRESS and featured_days:
-        today = date.today()
-        in_progress_day = next(
-            (d for d in featured_days if d.date == today), featured_days[0]
-        )
-        day_events = list(in_progress_day.events.all())
-        in_progress_first_event = day_events[0] if day_events else None
+    if featured_days:
+        if featured_trip.status == Trip.Status.IN_PROGRESS:
+            today = date.today()
+            in_progress_day = next(
+                (d for d in featured_days if d.date == today), featured_days[0]
+            )
+        elif featured_trip.status in (
+            Trip.Status.NOT_STARTED,
+            Trip.Status.IMPENDING,
+        ):
+            in_progress_day = featured_days[0]
+        if in_progress_day is not None:
+            day_events = list(in_progress_day.events.all())
+            in_progress_first_event = day_events[0] if day_events else None
 
     featured_weather_day = in_progress_day or (
         featured_days[0] if featured_days else None

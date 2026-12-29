@@ -1,16 +1,19 @@
 from allauth.account.views import PasswordResetView
 from django.contrib import messages
+from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
+from trips.models import Trip
 from trips.services import GooglePlacesClient, GooglePlacesError
 
 from .forms import ProfileUpdateForm
-from .models import Notification, Profile
+from .models import Notification, Profile, get_profile
 
 
 class PrefilledPasswordResetView(PasswordResetView):
@@ -81,6 +84,36 @@ def mark_notification_read(request, pk):
     notification.is_read = True
     notification.save(update_fields=["is_read"])
     return HttpResponse(status=204)
+
+
+@require_POST
+def set_focus_trip(request):
+    """Set or clear the user's active focus trip from the account popover."""
+    profile = get_profile(request.user)
+    trip_id = request.POST.get("trip_id", "").strip()
+    if trip_id:
+        trip = get_object_or_404(
+            Trip.objects.filter(
+                Q(author=request.user) | Q(collaborators=request.user),
+                status__in=(
+                    Trip.Status.NOT_STARTED,
+                    Trip.Status.IMPENDING,
+                    Trip.Status.IN_PROGRESS,
+                ),
+                wizard_completed=True,
+            ).distinct(),
+            pk=trip_id,
+        )
+        profile.fav_trip = trip
+    else:
+        profile.fav_trip = None
+    profile.save(update_fields=["fav_trip"])
+    next_url = request.POST.get("next", "").strip()
+    if not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        next_url = reverse("trips:home")
+    return redirect(next_url)
 
 
 @require_POST

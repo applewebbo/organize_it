@@ -1,0 +1,1 @@
+../../all/00000/00192-497-5-update-tests-run-lint-and-100-coverage-gate.md

@@ -70,6 +70,7 @@ from trips.views.expenses import (
     family_unit_create,
     family_unit_delete,
     participant_toggle_child,
+    trip_expenses,
 )
 from trips.views.global_search import global_search
 from trips.views.ical import calendar_feed_settings, export_trip_ical
@@ -306,6 +307,7 @@ __all__ = [
     "expense_delete",
     "expenses_card",
     "expenses_modal",
+    "trip_expenses",
     "expense_toggle",
     # global search
     "global_search",

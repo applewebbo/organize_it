@@ -80,6 +80,7 @@ class ProfileUpdateForm(forms.ModelForm):
             "show_transfer_info",
             "show_weather",
             "notify_daily_digest",
+            "expenses_enabled",
             "fav_trip",
         )
         labels = {
@@ -94,7 +95,8 @@ class ProfileUpdateForm(forms.ModelForm):
             "show_transfer_info": _("Show transfer info"),
             "show_weather": _("Show weather forecast"),
             "notify_daily_digest": _("Daily digest email"),
-            "fav_trip": _("Favourite trip"),
+            "expenses_enabled": _("Enable expense tracking"),
+            "fav_trip": _("Focus trip"),
         }
         widgets = {
             "first_name": forms.TextInput(
@@ -127,6 +129,9 @@ class ProfileUpdateForm(forms.ModelForm):
             "notify_daily_digest": forms.CheckboxInput(
                 attrs={"class": "checkbox checkbox-sm"}
             ),
+            "expenses_enabled": forms.CheckboxInput(
+                attrs={"class": "checkbox checkbox-sm"}
+            ),
             "fav_trip": forms.Select(attrs={"class": "select select-bordered w-full"}),
             "home_address_latitude": forms.HiddenInput(),
             "home_address_longitude": forms.HiddenInput(),
@@ -141,9 +146,15 @@ class ProfileUpdateForm(forms.ModelForm):
         if self.instance and self.instance.user_id:
             fav_trip_field.queryset = (
                 Trip.objects.filter(
-                    Q(author=self.instance.user) | Q(collaborators=self.instance.user)
+                    Q(author=self.instance.user) | Q(collaborators=self.instance.user),
+                    status__in=(
+                        Trip.Status.NOT_STARTED,
+                        Trip.Status.IMPENDING,
+                        Trip.Status.IN_PROGRESS,
+                    ),
+                    wizard_completed=True,
                 )
-                .exclude(status=Trip.Status.ARCHIVED)
+                .order_by("start_date", "pk")
                 .distinct()
             )
         else:

@@ -66,15 +66,24 @@ def _fetch_featured_trip(trip_pk):
 
 
 def get_trips(user):
-    """Get the trips for the home page with favourite trip and latest/others"""
+    """Get the trips for the home page with focus trip and latest/others"""
     profile = get_profile(user)
+    active_statuses = (
+        Trip.Status.NOT_STARTED,
+        Trip.Status.IMPENDING,
+        Trip.Status.IN_PROGRESS,
+    )
     fav_trip = profile.fav_trip
+    if fav_trip and (
+        fav_trip.status not in active_statuses or not fav_trip.wizard_completed
+    ):
+        fav_trip = None
 
     # Check user preference for default view
     default_view = profile.default_map_view
     show_map = default_view == "map"
 
-    # If there's a favorite trip, fetch it with full prefetch for detail view
+    # If there's a focus trip, fetch it with full prefetch for detail view
     if fav_trip:
         fav_trip = _fetch_featured_trip(fav_trip.pk)
         unpaired_events = list(fav_trip.all_events.filter(day__isnull=True))

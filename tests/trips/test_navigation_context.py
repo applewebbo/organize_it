@@ -20,6 +20,9 @@ def test_navigation_anonymous_and_missing_user():
     assert navigation(request_no_user) == {
         "nav_trips_count": 0,
         "nav_in_progress_trip": None,
+        "nav_focus_trip": None,
+        "nav_focus_trips": [],
+        "nav_expenses_enabled": False,
         "nav_wizard_available": False,
     }
 
@@ -28,6 +31,9 @@ def test_navigation_anonymous_and_missing_user():
     assert navigation(request_anon) == {
         "nav_trips_count": 0,
         "nav_in_progress_trip": None,
+        "nav_focus_trip": None,
+        "nav_focus_trips": [],
+        "nav_expenses_enabled": False,
         "nav_wizard_available": False,
     }
 
@@ -85,6 +91,9 @@ def test_navigation_authenticated_counts_and_in_progress_trip():
     ctx = navigation(request)
     assert ctx["nav_trips_count"] == 2
     assert ctx["nav_in_progress_trip"].pk == in_progress.pk
+    assert ctx["nav_focus_trip"].pk == in_progress.pk
+    assert len(ctx["nav_focus_trips"]) == 2
+    assert ctx["nav_expenses_enabled"] is False
     assert ctx["nav_wizard_available"] is False
 
     AICredentials.objects.create(
@@ -103,12 +112,13 @@ def test_navigation_constant_query_count(django_assert_num_queries):
     request = rf.get("/")
     request.user = user
 
-    with django_assert_num_queries(3):
+    with django_assert_num_queries(4):
         navigation(request)
 
     for _ in range(10):
         TripFactory(author=user, status=Trip.Status.NOT_STARTED, wizard_completed=True)
 
+    # Profile is cached after first call, so subsequent calls do 3 queries
     with django_assert_num_queries(3):
         ctx = navigation(request)
     assert ctx["nav_trips_count"] == 11
@@ -117,14 +127,24 @@ def test_navigation_constant_query_count(django_assert_num_queries):
 def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
     today = date.today()
     user = UserFactory(is_staff=False)
-    TripFactory(
+    client.force_login(user)
+
+    # No present/future trip -> fallback global bottom nav (Home, Trips, New trip, Settings)
+    response_empty = client.get(reverse("trips:trip-list"))
+    assert response_empty.status_code == 200
+    html_empty = response_empty.content.decode()
+    assert 'class="m-bottomnav flex md:hidden"' in html_empty
+    assert "<span>New trip</span>" in html_empty
+    assert "<span>Settings</span>" in html_empty
+    assert 'class="is-disabled"' not in html_empty
+
+    # Upcoming trip with expenses disabled -> Home, Stops, Checklist, Trips
+    upcoming = TripFactory(
         author=user,
         start_date=today + timedelta(days=30),
         end_date=today + timedelta(days=33),
         wizard_completed=True,
     )
-    client.force_login(user)
-
     response = client.get(reverse("trips:trip-list"))
     assert response.status_code == 200
     html = response.content.decode()
@@ -132,13 +152,16 @@ def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
     assert "<span>Trips</span>" in html
     assert 'class="dock-link' in html
     assert reverse("admin:index") not in html
-    assert 'class="m-bottomnav flex md:hidden"' in html
-    assert 'class="is-disabled" aria-disabled="true"' in html
+    assert reverse("trips:trip-detail", args=[upcoming.pk]) in html
+    assert reverse("trips:trip-checklist", args=[upcoming.pk]) in html
+    assert reverse("trips:trip-expenses", args=[upcoming.pk]) not in html
     assert 'class="site-footer"' in html
 
-    # With an IN_PROGRESS trip and staff user, Stops links to trip-detail and Admin appears
+    # Expenses enabled on profile + IN_PROGRESS focus trip + staff user
     user.is_staff = True
     user.save()
+    user.profile.expenses_enabled = True
+    user.profile.save()
     active = TripFactory(
         author=user,
         start_date=today,
@@ -148,6 +171,8 @@ def test_shell_renders_desktop_dock_and_mobile_nav_states(client):
 
     response_staff = client.get(reverse("trips:trip-list"))
     html_staff = response_staff.content.decode()
-    assert "<span>Trips</span>" in html_staff
     assert reverse("admin:index") in html_staff
     assert reverse("trips:trip-detail", args=[active.pk]) in html_staff
+    assert reverse("trips:trip-expenses", args=[active.pk]) in html_staff
+    assert reverse("trips:trip-checklist", args=[active.pk]) in html_staff
+    assert reverse("accounts:set-focus-trip") in html_staff

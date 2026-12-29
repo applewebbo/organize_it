@@ -39,6 +39,8 @@ class TestExpensesCard:
 
     def test_enabled_shows_totals_and_user_net(self, authenticated_user, trip_factory):
         user, client = authenticated_user
+        user.profile.expenses_enabled = True
+        user.profile.save()
         trip = trip_factory(author=user, expenses_enabled=True)
         _setup_expense(trip, user)
         url = reverse("trips:expenses-card", args=[trip.pk])
@@ -66,6 +68,8 @@ class TestExpensesCard:
         author = user_factory()
         trip = trip_factory(author=author, expenses_enabled=True)
         child_user, client = authenticated_user
+        child_user.profile.expenses_enabled = True
+        child_user.profile.save()
         TripCollaboration.objects.create(
             trip=trip,
             user=child_user,
@@ -144,4 +148,44 @@ class TestExpensesModal:
         user, client = authenticated_user
         other = trip_factory(author=user_factory(), expenses_enabled=True)
         url = reverse("trips:expenses-modal", args=[other.pk])
+        assert client.get(url).status_code == 404
+
+
+class TestTripExpensesPage:
+    def test_editor_sees_summary_and_settings(self, authenticated_user, trip_factory):
+        user, client = authenticated_user
+        trip = trip_factory(author=user)
+        _setup_expense(trip, user)
+        url = reverse("trips:trip-expenses", args=[trip.pk])
+        response = client.get(url)
+        assert response.status_code == 200
+        content = response.content.decode()
+        assert "New expense" in content
+        assert "Expense settings" in content
+        assert "Dinner" in content
+
+    def test_non_editor_collaborator_hides_settings(
+        self, authenticated_user, trip_factory, user_factory
+    ):
+        collab_user, client = authenticated_user
+        owner = user_factory()
+        trip = trip_factory(author=owner)
+        TripCollaboration.objects.create(
+            trip=trip,
+            user=collab_user,
+            can_edit=False,
+            color=TripCollaboration.next_free_color(trip),
+            added_by=owner,
+        )
+        url = reverse("trips:trip-expenses", args=[trip.pk])
+        response = client.get(url)
+        assert response.status_code == 200
+        content = response.content.decode()
+        assert "New expense" in content
+        assert "Expense settings" not in content
+
+    def test_stranger_404(self, authenticated_user, trip_factory, user_factory):
+        user, client = authenticated_user
+        other = trip_factory(author=user_factory())
+        url = reverse("trips:trip-expenses", args=[other.pk])
         assert client.get(url).status_code == 404

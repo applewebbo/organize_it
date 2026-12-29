@@ -365,6 +365,7 @@ urlpatterns += [
         name="checklist-card",
     ),
     path("trips/<int:pk>/checklist/", views.trip_checklist, name="trip-checklist"),
+    path("trips/<int:pk>/expenses/", views.trip_expenses, name="trip-expenses"),
     path(
         "trips/<int:trip_pk>/checklist/add/",
         views.checklist_item_add,

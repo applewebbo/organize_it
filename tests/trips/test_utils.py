@@ -1,5 +1,5 @@
 import time as time_module
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -313,10 +313,11 @@ class TestGetTrips(TestCase):
         self.assertNotIn(fav_trip, context["other_trips"])
 
     def test_get_trips_fav_with_prefetch(self):
-        """Test favorite trip has proper prefetch for days and events."""
+        """Test focus trip has proper prefetch for days and events."""
         profile = self.user.profile
+        start = date.today() + timedelta(days=10)
         fav_trip = TripFactory(
-            author=self.user, start_date=date(2024, 1, 1), end_date=date(2024, 1, 3)
+            author=self.user, start_date=start, end_date=start + timedelta(days=2)
         )
         profile.fav_trip = fav_trip
         profile.save()

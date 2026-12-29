@@ -196,6 +196,20 @@
                                 <div class="text-error text-sm">{{ profile_form.notify_daily_digest.errors }}</div>
                             {% endif %}
                         </div>
+                        <div>
+                            <label class="switch-row">
+                                {{ profile_form.expenses_enabled }}
+                                <span>
+                                    <span class="switch-title">{{ profile_form.expenses_enabled.label }}</span>
+                                    {% if profile_form.expenses_enabled.help_text %}
+                                        <span class="switch-help">{{ profile_form.expenses_enabled.help_text }}</span>
+                                    {% endif %}
+                                </span>
+                            </label>
+                            {% if profile_form.expenses_enabled.errors %}
+                                <div class="text-error text-sm">{{ profile_form.expenses_enabled.errors }}</div>
+                            {% endif %}
+                        </div>
                     </div>
 
                     <div class="mt-5 flex justify-end">
