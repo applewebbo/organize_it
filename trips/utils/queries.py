@@ -1,3 +1,4 @@
+from django.core.cache import cache
 from django.db.models import Max, Min, Prefetch, Q
 from django.shortcuts import get_object_or_404
 
@@ -85,8 +86,13 @@ def get_trips(user):
 
     # If there's a focus trip, fetch it with full prefetch for detail view
     if fav_trip:
-        fav_trip = _fetch_featured_trip(fav_trip.pk)
-        unpaired_events = list(fav_trip.all_events.filter(day__isnull=True))
+        try:
+            fav_trip = _fetch_featured_trip(fav_trip.pk)
+            unpaired_events = list(fav_trip.all_events.filter(day__isnull=True))
+        except Trip.DoesNotExist:
+            cache.delete(f"profile_{user.pk}")
+            fav_trip = None
+            unpaired_events = None
     else:
         unpaired_events = None
 

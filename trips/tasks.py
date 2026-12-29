@@ -107,12 +107,7 @@ def populate_trips():
     """
     try:
         logger.info("Starting populate_trips task")
-        if settings.DEBUG:
-            management.call_command("populate_trips", "--settings=trips.settings.dev")
-        else:
-            management.call_command(
-                "populate_trips", "--settings=trips.settings.production"
-            )
+        management.call_command("populate_trips")
         logger.info("Task populate_trips completed successfully")
         return "Trips populated successfully"
     except Exception as e:

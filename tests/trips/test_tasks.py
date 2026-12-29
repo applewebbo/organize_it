@@ -4,8 +4,13 @@ from datetime import date, timedelta
 from unittest.mock import patch
 
 import pytest
+from django.core.cache import cache
+from django.core.management import call_command
 
+from accounts.models import Profile
+from tests.accounts.factories import UserFactory
 from tests.trips.factories import ExperienceFactory, StayFactory
+from trips.models import Event, Link, MainTransferConnection, Stay, Trip
 from trips.tasks import (
     _get_day_coords,
     auto_select_trip_cover,
@@ -13,6 +18,7 @@ from trips.tasks import (
     download_trip_unsplash_photo,
     download_trip_wikimedia_photo,
     fetch_weather_for_active_trips,
+    populate_trips,
 )
 
 pytestmark = pytest.mark.django_db
@@ -620,3 +626,38 @@ class TestCalculateDayTransfer:
         last_day.refresh_from_db()
         assert last_day.transfer_to_home_duration is None
         assert last_day.transfer_to_home_distance is None
+
+
+def test_populate_trips_command_seeds_modern_fields(settings):
+    """populate_trips enables expenses on profiles, seeds new fields, and clears cache."""
+    settings.UNSPLASH_ACCESS_KEY = "test-key"
+    user = UserFactory()
+    cache.set(f"profile_{user.pk}", user.profile)
+
+    with (
+        patch("trips.management.commands.populate_trips.calculate_day_transfer"),
+        patch(
+            "trips.management.commands.populate_trips.auto_select_trip_cover"
+        ) as mock_cover,
+    ):
+        call_command("populate_trips")
+
+    profile = Profile.objects.get(user=user)
+    assert profile.expenses_enabled is True
+    assert profile.fav_trip is None
+    assert cache.get(f"profile_{user.pk}") is None
+    assert Trip.objects.exists()
+    assert Stay.objects.filter(board=Stay.BoardType.BREAKFAST).exists()
+    assert Event.objects.filter(day__isnull=True).exists()
+    assert Link.objects.exists()
+    assert MainTransferConnection.objects.exists()
+    assert mock_cover.called
+
+
+def test_populate_trips_task_calls_command_without_legacy_settings():
+    """trips.tasks.populate_trips invokes the management command cleanly."""
+    with patch("trips.tasks.management.call_command") as mock_call:
+        result = populate_trips()
+
+    mock_call.assert_called_once_with("populate_trips")
+    assert result == "Trips populated successfully"

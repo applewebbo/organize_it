@@ -17,6 +17,7 @@ from tests.trips.factories import (
     StayFactory,
     TripFactory,
 )
+from trips.models import Trip
 from trips.utils import (
     build_day_map_data,
     build_trip_map_data,
@@ -543,6 +544,23 @@ class TestGetTrips(TestCase):
         context = get_trips(self.user)
         assert context["arrival_transfer"] is None
         assert context["departure_transfer"] is None
+
+    def test_get_trips_stale_cached_fav_trip_falls_back_to_latest(self):
+        """Stale cached Profile.fav_trip pointing to a deleted trip falls back cleanly."""
+        deleted_trip = TripFactory(author=self.user)
+        other_trip = TripFactory(author=self.user)
+        profile = self.user.profile
+        profile.fav_trip = deleted_trip
+        profile.save()
+
+        # Populate profile cache, then delete the trip bypassing cache invalidation
+        get_trips(self.user)
+        Trip.objects.filter(pk=deleted_trip.pk).delete()
+
+        context = get_trips(self.user)
+        assert context["fav_trip"] is None
+        assert context["latest_trip"] == other_trip
+        assert cache.get(f"profile_{self.user.pk}") is None
 
 
 class TestCacheKey(TestCase):
