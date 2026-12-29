@@ -461,3 +461,16 @@ class TestPrefilledPasswordReset(TestCase):
         )
         self.response_200(response)
         assert b"<script>x</script>" not in response.content
+
+
+class TestProfileStickySaveButton(TestCase):
+    def test_profile_renders_single_sticky_save_button(self):
+        """Profile page has a single sticky Save button linked to #profile-form."""
+        user = self.make_user("user")
+        with self.login(user):
+            response = self.get("accounts:profile")
+        self.response_200(response)
+        html = response.content.decode()
+        assert "sticky bottom-20" in html
+        assert 'form="profile-form"' in html
+        assert html.count("ph-floppy-disk") == 1

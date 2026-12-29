@@ -6,15 +6,9 @@
 
 {% block content %}
     <div class="mx-auto mb-5 max-w-[1040px]">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <h1 class="font-lora text-2xl font-semibold sm:text-3xl">{% translate "Personal Settings" %}</h1>
-                <p class="text-base-content/60 mt-0.5 text-sm">{{ request.user.email }}</p>
-            </div>
-            <button type="submit" form="profile-form" class="btn btn-sm btn-primary gap-1.5">
-                <i class="ph-bold ph-floppy-disk i-sm" aria-hidden="true"></i>
-                {% translate "Save" %}
-            </button>
+        <div class="mb-5">
+            <h1 class="font-lora text-2xl font-semibold sm:text-3xl">{% translate "Personal Settings" %}</h1>
+            <p class="text-base-content/60 mt-0.5 text-sm">{{ request.user.email }}</p>
         </div>
 
         <div class="flex flex-col gap-5">
@@ -211,13 +205,6 @@
                             {% endif %}
                         </div>
                     </div>
-
-                    <div class="mt-5 flex justify-end">
-                        <button type="submit" class="btn btn-sm btn-primary gap-1.5">
-                            <i class="ph-bold ph-floppy-disk i-sm" aria-hidden="true"></i>
-                            {% translate "Save" %}
-                        </button>
-                    </div>
                 </section>
             </form>
 
@@ -229,6 +216,18 @@
                     <span class="loading loading-spinner loading-md"></span>
                 </div>
             </div>
+        </div>
+
+        <div class="pointer-events-none sticky bottom-20 z-20 mt-4 flex justify-end md:bottom-6"
+             x-data="{ saving: false, async saveAll() { if (this.saving) return; this.saving = true; const aiForm = document.querySelector('#ai-settings form'); if (aiForm) { try { const resp = await fetch(aiForm.getAttribute('hx-post'), { method: 'POST', body: new FormData(aiForm), headers: { 'HX-Request': 'true' } }); const html = await resp.text(); if (html.includes('text-error') || html.includes('alert-error')) { const container = document.getElementById('ai-settings'); if (container) { container.outerHTML = html; htmx.process(document.getElementById('ai-settings')); document.getElementById('ai-settings').scrollIntoView({ behavior: 'smooth', block: 'center' }); } this.saving = false; return; } } catch (e) {} } document.getElementById('profile-form').requestSubmit(); } }">
+            <button type="submit"
+                    form="profile-form"
+                    @click.prevent="saveAll()"
+                    :disabled="saving"
+                    class="btn btn-sm btn-primary pointer-events-auto gap-1.5 shadow-lg">
+                <i class="ph-bold ph-floppy-disk i-sm" aria-hidden="true"></i>
+                {% translate "Save" %}
+            </button>
         </div>
     </div>
 {% endblock content %}
